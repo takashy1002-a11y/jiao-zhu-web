@@ -607,18 +607,35 @@ function buildTiles(){
  makeInst(inst.floor.hall||[],geoBox(1,1,1),brickMat(0xcbb693),false);
  makeInst(inst.floor.gate||[],geoBox(1,1,1),brickMat(0xd8c8a8),false);
  makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb4d8,0x1c3448),false);
- // dig markers: floating red 3D pickaxe
+ // dig markers: big floating red 3D pickaxe (鋤頭) — thick diagonal handle,
+ // wide curved double-pointed head, readable silhouette from gameplay camera
  G.marked.forEach((v,k)=>{const[x,z]=k.split(",").map(Number);
-  const g=new THREE.Group();g.position.set(x,1.95,z);g.userData.marker=true;tileGroup.add(g);
-  const red=MAT(0xd81f12,0x660000),redD=MAT(0xa8150c,0x440000);
-  const handle=cyl(0.065,0.075,1.2,red,0,0,0,g,9);handle.rotation.z=0.72;
-  sph(0.1,redD,-0.4,-0.42,0,g);
-  const head=torus(0.46,0.085,red,0.2,0.44,0,g,Math.PI*0.95,0,0,-0.35);
-  cone(0.09,0.34,red,-0.24,0.62,0,g,7,0,0,1.15);
-  cone(0.09,0.34,red,0.62,0.3,0,g,7,0,0,-1.5);
-  const ring=torus(0.42,0.035,MAT(0xff5544,0x771100),0,-0.78,0,g,Math.PI*2,Math.PI/2);
-  ring.castShadow=false;
-  g.userData.baseY=1.95;markers.push(g);});
+  const g=new THREE.Group();g.position.set(x,2.18,z);g.userData.marker=true;tileGroup.add(g);
+  const headMat=new THREE.MeshStandardMaterial({color:0xd81a0c,emissive:0x7a0d03,emissiveIntensity:0.35,roughness:0.55,metalness:0.08});
+  const handleMat=new THREE.MeshStandardMaterial({color:0xb81a0e,emissive:0x5f0a03,emissiveIntensity:0.4,roughness:0.7,metalness:0.05});
+  const gripMat=new THREE.MeshStandardMaterial({color:0xf0441e,emissive:0x8f1c05,emissiveIntensity:0.4,roughness:0.6});
+  // curved double-pointed pick head as an extruded crescent silhouette
+  const hs=new THREE.Shape();
+  hs.moveTo(-0.92,0.18);
+  hs.quadraticCurveTo(-0.45,0.86,0.12,0.92);
+  hs.quadraticCurveTo(0.68,0.88,0.98,0.1);
+  hs.quadraticCurveTo(0.55,0.42,0.08,0.46);
+  hs.quadraticCurveTo(-0.45,0.44,-0.92,0.18);
+  const headGeo=new THREE.ExtrudeGeometry(hs,{depth:0.2,bevelEnabled:true,bevelThickness:0.035,bevelSize:0.035,bevelSegments:1,curveSegments:14});
+  headGeo.translate(0,0,-0.1);
+  const head=new THREE.Mesh(headGeo,headMat);
+  head.position.set(0.18,0.34,0);head.rotation.z=-0.14;head.castShadow=true;g.add(head);
+  addOutline(head,1.045);
+  // thick diagonal handle from lower-left grip up into the head centre
+  const handle=cyl(0.085,0.1,1.62,handleMat,-0.14,-0.12,0,g,12);
+  handle.rotation.z=-0.62;addOutline(handle,1.06);
+  // collar where handle meets head + grip bands + end knob
+  const collar=cyl(0.15,0.15,0.3,gripMat,0.3,0.62,0,g,12);collar.rotation.z=-0.62;
+  [-0.58,-0.4,-0.22].forEach(t=>{
+   const band=cyl(0.115,0.115,0.09,gripMat,-0.14+Math.sin(0.62)*t,-0.12+Math.cos(0.62)*t,0,g,12);
+   band.rotation.z=-0.62;});
+  sph(0.14,gripMat,-0.62,-0.78,0,g);
+  g.userData.baseY=2.18;g.userData.mats=[headMat,handleMat,gripMat];markers.push(g);});
 }
 let markers=[];
 function rebuildTiles(){markers=[];buildTiles();}
@@ -1579,8 +1596,11 @@ function updateDayNight(dt){
  fill.intensity=0.32-night*0.14;
  hemi.intensity=0.66-night*0.34;sun.intensity=0.68-night*0.52;
  fireLight.intensity=1.6+night*1.4+Math.sin(G.time*9)*0.25;
- markers.forEach((m,i)=>{m.position.y=m.userData.baseY+Math.sin(G.time*3+i)*0.12;
-  m.rotation.y=G.time*1.6+i;const s=1+night*0.45;m.scale.setScalar(s);});
+ markers.forEach((m,i)=>{m.position.y=m.userData.baseY+Math.sin(G.time*2.6+i*1.3)*0.1;
+  m.rotation.y=Math.sin(G.time*1.7+i*1.3)*0.38;
+  m.rotation.z=Math.sin(G.time*2.1+i*1.3)*0.07;
+  m.scale.setScalar(0.72*(1+night*0.22));
+  (m.userData.mats||[]).forEach(mt=>mt.emissiveIntensity=0.45+night*1.5);});
  // music desired
  const want=!G.started?null:(G.waveState==="fight"?"battle":(night>=0.5?"night":"day"));
  if(want!==curTrack){curTrack=want;
@@ -2022,6 +2042,10 @@ spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();setT
  }else if(shot==="full"){
   rebuildTiles();
   cam={yaw:-Math.PI/4,pitch:0.73,dist:38,tx:14.5,tz:9.5};camGoal=null;applyCam();
+ }else if(shot==="pickaxe"){
+  [[10,11],[10,13],[19,12]].forEach(p=>G.marked.set(p[0]+","+p[1],true));
+  rebuildTiles();
+  cam={yaw:0,pitch:0.62,dist:11.5,tx:14.5,tz:12.4};camGoal=null;applyCam();
  }
  resize();applyCam();updateHUD();
 })();
