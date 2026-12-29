@@ -2,21 +2,22 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>教主大人守總壇</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Noto Serif TC","Songti TC","PMingLiU","Noto Sans TC",serif;color:#2b2118;
+@font-face{font-family:"Jiaozhu Serif TC";src:url(assets/jiaozhu-serif-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jiaozhu Serif TC";src:url(assets/jiaozhu-serif-bold.woff2) format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+body{margin:0;font-family:"Jiaozhu Serif TC","Noto Serif TC","Songti TC","STSongti-TC","PMingLiU",serif;color:#2b2118;
 background:radial-gradient(ellipse at 20% 0%,rgba(90,100,110,.20),transparent 55%),radial-gradient(ellipse at 85% 15%,rgba(70,90,80,.16),transparent 50%),linear-gradient(180deg,#f6efdd,#efe2c8 55%,#e9d9ba)}
-#login{position:fixed;inset:0;z-index:50;overflow:hidden;background:#1c1712}
-#login .bgblur{position:absolute;inset:-40px;background:url(assets/login.jpg) center/cover;filter:blur(24px) brightness(.75)}
-#login img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#login .bgblur{pointer-events:none}
-#login .title{z-index:2;position:absolute;top:4%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px #000}
-#login .title h1{margin:0;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,7vw,64px);letter-spacing:.14em}
-#login .seal{display:inline-block;background:#b3311f;color:#fff;padding:2px 10px;border-radius:4px;font-size:clamp(13px,2.6vw,20px);margin-top:8px;letter-spacing:.3em}
-#startBtn{z-index:2;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#b3311f;color:#fff;border:3px solid #f6d9a8;border-radius:16px;font-size:clamp(22px,5vw,34px);font-weight:700;padding:14px 54px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-#startBtn:active{transform:translateX(-50%) scale(.97)}
+#login{position:fixed;inset:0;z-index:50;overflow:hidden;background:#1c1712;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.6vh,16px);padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 18px)}
+#login .bgblur{position:absolute;inset:-40px;background:url(assets/login.jpg) center/cover;filter:blur(24px) brightness(.72);pointer-events:none}
+#login img.main{order:2;position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 28px rgba(0,0,0,.45))}
+#login .title{order:1;z-index:2;position:relative;width:100%;text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px #000}
+#login .title h1{margin:0;font-family:"Jiaozhu Serif TC","Noto Serif TC","Songti TC","STSongti-TC","PMingLiU",serif;font-weight:900;font-size:clamp(28px,8.2vw,64px);letter-spacing:.05em;white-space:nowrap;line-height:1.15}
+#login .seal{display:inline-block;vertical-align:middle;background:#b3311f;color:#fff;padding:3px 9px;border-radius:4px;font-size:.4em;font-weight:700;margin-left:.35em;letter-spacing:.18em;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#startBtn{order:4;z-index:2;position:relative;flex:0 0 auto;white-space:nowrap;background:#b3311f;color:#fff;border:3px solid #f6d9a8;border-radius:16px;font-size:clamp(22px,6vw,34px);font-weight:900;letter-spacing:.08em;line-height:1.2;padding:13px 48px;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+#startBtn:active{transform:scale(.97)}
 #hud{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center}
 .chip{background:linear-gradient(180deg,#fffaf0,#f3e6c8);border:1.5px solid #8a6d45;box-shadow:inset 0 0 0 2px #fff8ec,0 1px 3px rgba(60,40,20,.25);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
 button{font-family:inherit;cursor:pointer}
@@ -62,11 +63,82 @@ textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid #c9ab72;
 #selected{margin:2px 10px;color:#777;font-size:13px;min-height:18px}
 #pausebadge{position:absolute;right:10px;top:8px;background:rgba(255,248,236,.92);border-radius:8px;padding:4px 10px;font-weight:700;display:none;z-index:7}
 .room{border-top:5px solid #999}
-#login .subtitle{margin-top:8px;color:#ffe9b0;font-weight:700;letter-spacing:.3em;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-#login .intro{position:absolute;bottom:15%;left:0;right:0;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.9);z-index:2;padding:0 16px}
+#login .subtitle{margin-top:7px;color:#ffe9b0;font-size:clamp(13px,3.7vw,20px);font-weight:700;letter-spacing:.1em;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#login .intro{order:3;position:relative;z-index:2;flex:0 0 auto;max-width:94vw;text-align:center;color:#fff;font-size:clamp(14px,4vw,19px);font-weight:700;line-height:1.5;letter-spacing:.03em;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 #longring{position:absolute;width:54px;height:54px;border-radius:50%;border:5px solid rgba(179,49,31,.25);display:none;pointer-events:none;z-index:6;transform:translate(-50%,-50%);align-items:center;justify-content:center;font-weight:800;color:#b3311f;background:rgba(255,248,236,.7)}
 input[type=range]{width:90px;vertical-align:middle}
-@media(max-width:640px){#gl{height:54vh}.chip{font-size:12px;padding:4px 9px}}
+@media(max-width:640px){#gl{height:54vh}.chip{font-size:12px;padding:4px 9px}
+#hud{gap:5px;padding:7px}.hbtn{font-size:13px;padding:6px 9px;min-height:38px;white-space:nowrap}
+#firebar{flex-wrap:wrap;font-size:13px}#earlyBtn{font-size:12px;padding:6px 8px}
+.tool{flex:1 1 30%;min-width:0;font-size:14px;min-height:46px;padding:6px 2px;white-space:nowrap}
+.room{flex:1 1 46%;min-width:0;font-size:14px}
+#hint{font-size:11px;max-width:68vw}#cambtns button{min-width:38px;min-height:38px;font-size:13px}
+.panel h3{letter-spacing:.1em}}
+@media(orientation:landscape) and (max-height:540px){#login{gap:5px;padding-top:calc(env(safe-area-inset-top,0px) + 7px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 9px)}
+#login .title h1{font-size:clamp(26px,6.2vh,44px)}#login .subtitle{margin-top:3px;font-size:clamp(12px,3vh,17px)}
+#login .intro{font-size:clamp(13px,3.2vh,17px)}#startBtn{font-size:clamp(20px,5vh,28px);padding:9px 42px}}
+
+/* mobile fit pass */
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.hbtn,.tool,.room,.sbtn,#cambtns button,#summonBtn,#againBtn{min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#volchip{min-height:44px}input[type=range]{height:32px}
+.sbtn{padding:10px 14px;white-space:nowrap}
+textarea{font-size:16px}
+.floater{font-size:15px}
+#endbox .card{width:min(92vw,440px);max-height:88dvh;overflow:auto;padding:24px 20px}
+#endbox h2{font-size:clamp(26px,7vw,34px);line-height:1.25}
+@media(max-width:640px){
+ #login .bgblur{filter:blur(22px) brightness(.58)}
+ #login img.main{flex:0 0 auto;width:100%;aspect-ratio:16/9;margin:auto 0;border:2px solid rgba(246,217,168,.7);border-radius:14px}
+ #hud{gap:5px;padding:calc(env(safe-area-inset-top,0px) + 6px) 7px 5px}
+ .chip{font-size:12.5px;padding:4px 9px;min-height:34px}
+ .hbtn{font-size:13px;padding:6px 10px;min-height:44px}
+ #restartBtn{order:9}#volchip{order:10;flex:1 1 100%;justify-content:center}
+ #volchip input[type=range]{flex:1;max-width:190px}
+ #dayprog{width:30px}
+ #firebar{margin:2px 8px 6px;gap:6px;font-size:13.5px;white-space:nowrap}
+ #firetrack{min-width:36px}#earlyBtn{font-size:13px;padding:6px 10px}
+ #gl{height:46dvh}
+ #msg{font-size:14.5px;line-height:1.45;margin:6px 10px 4px}
+ #selected{font-size:12.5px}
+ #tools{gap:5px;padding:0 7px}
+ .tool{flex:1 1 17%;min-width:0;font-size:13.5px;min-height:48px;padding:5px 1px}
+ #toolhint{font-size:13px;line-height:1.5}
+ #rooms{gap:6px;padding:7px}
+ .room{flex:1 1 46%;min-width:0;font-size:14.5px;min-height:58px}
+ #cambtns{gap:4px;right:6px;bottom:6px}
+ #cambtns button{min-width:44px;min-height:44px;font-size:13px;padding:4px 6px}
+ .panel{margin:9px 7px;padding:12px;font-size:15px;line-height:1.65}
+ .row{gap:7px}.sbtn{flex:1 1 44%;font-size:14.5px}
+ #summonBtn{font-size:15.5px;line-height:1.4}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #hud{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:5px;padding:calc(env(safe-area-inset-top,0px) + 5px) 8px 4px;scrollbar-width:none}
+ #hud::-webkit-scrollbar{display:none}
+ #hud>*{flex:0 0 auto}
+ .chip{font-size:12.5px;padding:4px 9px;min-height:36px}
+ .hbtn{font-size:13px;padding:6px 10px;min-height:44px}
+ #volchip{order:0;flex:0 0 auto}
+ #firebar{margin:1px 8px 5px;font-size:13.5px;white-space:nowrap}
+ #earlyBtn{font-size:13px;padding:6px 12px}
+ #gl{height:54dvh}
+ #msg{font-size:14px;margin:5px 10px 3px}
+ #tools{gap:5px;padding:0 8px}
+ .tool{flex:1 1 17%;min-width:0;font-size:14px;min-height:46px;padding:5px 2px}
+ .room{flex:1 1 30%;min-width:0;min-height:56px}
+ #cambtns button{min-width:44px;min-height:44px}
+ .sbtn{flex:0 1 auto}
+}
+
+.note .txt{min-width:0}.note .sbtn{flex:0 0 auto}
+.hist .sbtn{flex:0 0 auto}
+@media(max-width:640px){.row .sbtn{flex:1 1 44%}.note{flex-wrap:wrap}.note .txt{flex:1 1 100%}}
+@media(orientation:landscape) and (max-height:540px){
+ #hud{flex-wrap:wrap;overflow:visible}
+ #gl{height:45dvh}
+ #volchip input[type=range]{width:110px}
+}
 </style>
 </head>
 <body>
@@ -88,10 +160,10 @@ input[type=range]{width:90px;vertical-align:middle}
   <button class="hbtn" id="speedBtn">1× 速度</button>
   <button class="hbtn on" id="musicBtn">🎵 音樂開</button>
   <button class="hbtn" id="sfxBtn">🔇 音效關</button>
-  <span class="chip">🔊 音量 <input type="range" id="vol" min="0" max="150" value="100"> <span id="volv">100%</span></span>
+  <span class="chip" id="volchip">🔊 音量 <input type="range" id="vol" min="0" max="150" value="100"> <span id="volv">100%</span></span>
   <button class="hbtn" id="restartBtn">↻ 重開</button>
 </div>
-<div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn">提前迎戰（獎勵銀子）</button></div>
+<div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
   <div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
@@ -319,7 +391,7 @@ function signBoard(text,hex,w,h){const k=text+hex;
   _signCache[k]=new THREE.MeshStandardMaterial({map:canvasTex(256,112,(g)=>{
    g.fillStyle="#3a2a1a";g.fillRect(0,0,256,112);g.fillStyle=css;g.fillRect(7,7,242,98);
    g.strokeStyle="#f6d9a8";g.lineWidth=4;g.strokeRect(12,12,232,88);
-   g.font="bold 52px 'Noto Sans TC','PingFang TC',sans-serif";g.textAlign="center";g.textBaseline="middle";
+   g.font="900 52px 'Jiaozhu Serif TC','Noto Serif TC','Songti TC',serif";g.textAlign="center";g.textBaseline="middle";
    g.fillStyle="#fff8ec";g.fillText(text,128,58);})});}
  const g2=new THREE.Group();
  const board=new THREE.Mesh(geoBox(w||0.78,h||0.34,0.06),_signCache[k]);
@@ -339,7 +411,7 @@ function lantern(x,y,z,parent,scale,color){
 
 function textSprite(text,color,scale){
  const c=document.createElement("canvas");c.width=256;c.height=80;const g=c.getContext("2d");
- g.font="bold 44px 'Noto Sans TC',sans-serif";g.textAlign="center";g.textBaseline="middle";
+ g.font="900 44px 'Jiaozhu Serif TC','Noto Serif TC','Songti TC',serif";g.textAlign="center";g.textBaseline="middle";
  g.lineWidth=8;g.strokeStyle="rgba(255,248,236,.92)";g.strokeText(text,128,42);g.fillStyle=color||"#2b2118";g.fillText(text,128,42);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
  sp.scale.set(2.2*(scale||1),0.69*(scale||1),1);return sp;
@@ -1040,10 +1112,10 @@ function updateHUD(){
  G.silverCap=700+roomCount("vault")*150;
  $("silver").textContent="銀子 "+Math.floor(G.silver)+" / "+G.silverCap;
  const c=t=>countType(t);
- $("dcount").textContent="弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）";
+ $("dcount").textContent=innerWidth<900?("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人"):("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）");
  $("waveinfo").textContent=G.waveState==="fight"?("第 "+G.wave+" 波交戰中・正派剩 "+(G.enemies.length+G.spawnQueue.length)+" 人"):
   G.waveState==="done"?"五波全數打退":("下一波（第 "+(G.wave+1)+" 波）"+Math.ceil(G.waveTimer)+" 秒");
- $("diginfo").textContent="⛏ 挖礦速度 "+Math.round(digSpeedMul()*100)+"%（挖礦廠 "+roomCount("mine")+" 格）";
+ $("diginfo").textContent=innerWidth<900?("⛏ 挖速 "+Math.round(digSpeedMul()*100)+"%"):("⛏ 挖礦速度 "+Math.round(digSpeedMul()*100)+"%（挖礦廠 "+roomCount("mine")+" 格）");
  $("firehp").textContent=Math.ceil(G.fire)+" / "+G.fireMax;
  $("firefill").style.width=Math.max(0,G.fire/G.fireMax*100)+"%";
  $("goals").innerHTML=GOALS.map((g,i)=>'<li class="'+(g.check()?"done":"")+'">'+(g.check()?"☑ ":"☐ ")+g.t+"</li>").join("");
@@ -2054,6 +2126,7 @@ spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();setT
  }
  resize();applyCam();updateHUD();
 })();
+if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('900 52px "Jiaozhu Serif TC"'),document.fonts.load('700 16px "Jiaozhu Serif TC"')]).then(()=>{Object.keys(_signCache).forEach(k=>delete _signCache[k]);rebuildTiles();}).catch(()=>{});}
 requestAnimationFrame(loop);
 </script>
 </body>
