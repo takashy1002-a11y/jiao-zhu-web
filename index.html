@@ -272,6 +272,55 @@ body:not(.landscape) .grid2{order:9}body:not(.landscape) .panel{order:10}
  #startBtn{padding:6px 30px}
  .chip{min-height:26px;padding:2px 7px}
 }
+
+/* tight2: visibly shorter buttons/cards, hug text (user: previous pass still looked tall) */
+#rooms{gap:4px;padding:4px 6px}
+.room{padding:2px 6px;font-size:11.5px;line-height:1.15;min-height:0;border-top-width:3px;border-radius:7px;white-space:nowrap}
+.room small{display:block;margin-top:0;font-size:10px;line-height:1.2;white-space:normal}
+.dot{width:8px;height:8px;margin-right:3px}
+.tool,.hbtn{font-size:11px;line-height:1.15;min-height:33px;height:33px;padding:1px 6px;border-radius:7px}
+.tool{padding:1px 1px}
+#earlyBtn{font-size:11px;min-height:33px;height:33px;padding:1px 8px}
+#cambtns button{font-size:11px;min-width:33px;min-height:33px;height:33px;padding:1px 4px;border-radius:7px;line-height:1.1}
+.sbtn{font-size:11px;line-height:1.15;min-height:33px;height:33px;padding:1px 8px;border-radius:7px}
+.chip{font-size:10.5px;line-height:1.15;min-height:24px;height:24px;padding:1px 6px}
+#volchip{min-height:24px;height:24px}
+#volchip input[type=range]{height:18px}
+#summonBtn{font-size:12px;line-height:1.2;min-height:34px;padding:3px 8px;border-radius:8px}
+#againBtn{font-size:14px!important;line-height:1.2;min-height:34px;height:34px;padding:3px 20px!important}
+#startBtn{padding:5px 30px}
+.panel{padding:7px 9px;font-size:12px;line-height:1.4}
+.panel h3{font-size:13px;line-height:1.2;margin:0 0 4px;padding-bottom:2px}
+#goals{line-height:1.4}
+#recruit{line-height:1.45!important}
+#toolhint{line-height:1.35;margin-top:3px}
+#msg{line-height:1.3}
+.row{gap:4px;margin:4px 0}
+textarea{min-height:44px;padding:6px 8px}
+.note{padding:4px 0}
+.hist{padding:4px 6px;margin:4px 0}
+#hud{gap:3px}
+#tools{gap:4px}
+@media(max-width:640px){
+ .room{font-size:11.5px;padding:2px 6px}
+ .room small{font-size:10px}
+ .tool,.hbtn,#earlyBtn{font-size:11px;min-height:33px;height:33px;padding-top:1px;padding-bottom:1px}
+ #cambtns button{min-width:33px;min-height:33px;height:33px;padding:1px 4px}
+ .sbtn{min-height:33px;height:33px;padding:1px 8px}
+ .chip{min-height:24px;height:24px;padding:1px 6px}
+ #summonBtn{min-height:34px;padding:3px 8px}
+ #startBtn{padding:5px 30px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .room{font-size:11.5px;padding:2px 6px;white-space:nowrap}
+ .room small{font-size:10px}
+ .tool,.hbtn,#earlyBtn{font-size:11px;min-height:33px;height:33px;padding-top:1px;padding-bottom:1px}
+ #cambtns button{min-width:33px;min-height:33px;height:33px;padding:1px 4px}
+ .sbtn{min-height:33px;height:33px;padding:1px 8px}
+ .chip{min-height:24px;height:24px;padding:1px 6px}
+ #summonBtn{min-height:34px;padding:3px 8px}
+ #startBtn{padding:4px 26px}
+}
 </style>
 </head>
 <body>
@@ -351,12 +400,12 @@ const $=id=>document.getElementById(id);
 const W=30,H=20;
 const FIREX=14.5,FIREZ=12.5;
 const ROOMS={
- dorm:{name:"弟子房",cost:20,color:0x8b5cf6,css:"#8b5cf6",glyph:"眠",desc:"弟子睡覺回復體力與血量"},
- canteen:{name:"膳堂",cost:25,color:0xf06438,css:"#f06438",glyph:"食",desc:"弟子吃飯回復飽食"},
- vault:{name:"藏寶閣",cost:35,color:0xf2b705,css:"#f2b705",glyph:"銀",desc:"每格銀子上限 +150"},
- train:{name:"練功場",cost:40,color:0x12b886,css:"#12b886",glyph:"練",desc:"弟子練功升級變強"},
- library:{name:"藏經閣",cost:60,color:0x2f7fe0,css:"#2f7fe0",glyph:"經",desc:"吸引刀客、毒師與毒醫聖女投靠"},
- mine:{name:"挖礦廠",cost:45,color:0x455a64,css:"#455a64",glyph:"礦",desc:"每格全體挖礦速度 +12%（上限 +120%）"}
+ dorm:{name:"弟子房",cost:20,color:0x8b5cf6,css:"#8b5cf6",glyph:"眠",desc:"睡覺回復體力血量"},
+ canteen:{name:"膳堂",cost:25,color:0xf06438,css:"#f06438",glyph:"食",desc:"吃飯回復飽食"},
+ vault:{name:"藏寶閣",cost:35,color:0xf2b705,css:"#f2b705",glyph:"銀",desc:"銀子上限+150/格"},
+ train:{name:"練功場",cost:40,color:0x12b886,css:"#12b886",glyph:"練",desc:"練功升級變強"},
+ library:{name:"藏經閣",cost:60,color:0x2f7fe0,css:"#2f7fe0",glyph:"經",desc:"招刀客・毒師・聖女"},
+ mine:{name:"挖礦廠",cost:45,color:0x455a64,css:"#455a64",glyph:"礦",desc:"挖速+12%/格・上限+120%"}
 };
 const TYPES={
  zayi:{name:"雜役弟子",hp:70,atk:5,spd:1.9,range:0.95,cd:1,salary:2,body:0x8a6d4b,hat:"巾"},
@@ -1837,7 +1886,7 @@ const roomsEl=$("rooms");
 Object.entries(ROOMS).forEach(([k,R])=>{
  const b=document.createElement("button");b.className="room"+(k==="dorm"?" on":"");
  b.dataset.room=k;b.style.borderTopColor=R.css;
- b.innerHTML='<span class="dot" style="background:'+R.css+'"></span>'+R.glyph+"・"+R.name+" "+R.cost+"銀/格<small>"+R.desc+"（已有 <span data-roomcount>0</span> 格）</small>";
+ b.innerHTML='<span class="dot" style="background:'+R.css+'"></span>'+R.glyph+"・"+R.name+" "+R.cost+"銀/格<small>"+R.desc+"・已有<span data-roomcount>0</span>格</small>";
  b.onclick=()=>{G.roomSel=k;document.querySelectorAll(".room").forEach(x=>x.classList.remove("on"));b.classList.add("on");};
  roomsEl.appendChild(b);
 });
