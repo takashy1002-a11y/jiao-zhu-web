@@ -321,6 +321,8 @@ textarea{min-height:44px;padding:6px 8px}
  #summonBtn{min-height:34px;padding:3px 8px}
  #startBtn{padding:4px 26px}
 }
+.vermark{position:absolute;right:10px;bottom:8px;z-index:3;color:#ffe9b0;font-size:12px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.9);pointer-events:none}
+#verhud{position:absolute;right:8px;top:8px;z-index:6;background:rgba(43,33,24,.72);color:#ffe9b0;border:1px solid rgba(246,217,168,.7);border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:.05em;pointer-events:none}
 </style>
 </head>
 <body>
@@ -330,6 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
+  <div class="vermark">v2026.12.30</div>
 </div>
 
 <div id="hud">
@@ -348,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2026.12.30</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -408,17 +411,17 @@ const ROOMS={
  mine:{name:"挖礦廠",cost:45,color:0x455a64,css:"#455a64",glyph:"礦",desc:"挖速+12%/格・上限+120%"}
 };
 const TYPES={
- zayi:{name:"雜役弟子",hp:70,atk:5,spd:1.9,range:0.95,cd:1,salary:2,body:0x8a6d4b,hat:"巾"},
+ zayi:{name:"雜役弟子",hp:70,atk:5,spd:1.9,range:0.95,cd:1,salary:2,body:0x7a5230,hat:"巾"},
  waimen:{name:"外門弟子",hp:105,atk:11,spd:1.8,range:0.95,cd:1,salary:4,body:0x4a2028,hat:"帶"},
  daoke:{name:"刀客",hp:150,atk:18,spd:1.85,range:0.95,cd:1,salary:8,body:0x2e2440,hat:"笠"},
  dushi:{name:"毒師",hp:90,atk:8,spd:1.75,range:3.6,cd:1,salary:8,body:0x6d28a8,hat:"毒"},
  shengnv:{name:"毒醫聖女",hp:95,atk:4,spd:1.8,range:3.8,cd:1,salary:8,body:0x241a33,hat:"紗",healer:true},
  bukuai:{name:"捕快",hp:55,atk:6,spd:1.35,range:0.95,cd:1,body:0xa8231c,hat:"官",shout:"官府辦案！"},
  gaibang:{name:"丐幫弟子",hp:48,atk:5,spd:1.6,range:0.95,cd:1,body:0x6e5a3e,hat:"破",shout:"打狗棒法！"},
- xiake:{name:"俠客",hp:95,atk:10,spd:1.55,range:0.95,cd:1,body:0xe8e2d4,hat:"劍",shout:"剷除魔教！"},
- wudang:{name:"武當道士",hp:85,atk:12,spd:1.45,range:2.6,cd:1,body:0xdfe6ea,hat:"道",shout:"太極劍法！"},
+ xiake:{name:"俠客",hp:95,atk:10,spd:1.55,range:0.95,cd:1,body:0xd8cdb2,hat:"劍",shout:"剷除魔教！"},
+ wudang:{name:"武當道士",hp:85,atk:12,spd:1.45,range:2.6,cd:1,body:0xb9c9d4,hat:"道",shout:"太極劍法！"},
  shaolin:{name:"少林武僧",hp:155,atk:13,spd:1.4,range:0.95,cd:1,body:0xe07b24,hat:"僧",shout:"阿彌陀佛！"},
- baicao:{name:"百草仙子",hp:78,atk:5,spd:1.55,range:3.6,cd:1,body:0xcfe4dd,hat:"蓮",healer:true,shout:"諸位莫慌，我來療傷！"},
+ baicao:{name:"百草仙子",hp:78,atk:5,spd:1.55,range:3.6,cd:1,body:0x9fd4c2,hat:"蓮",healer:true,shout:"諸位莫慌，我來療傷！"},
  mengzhu:{name:"武林盟主",hp:680,atk:19,spd:1.25,range:1.05,cd:1,body:0x2c4a8a,hat:"盟",big:1.45,shout:"今日必滅魔教！"},
  jiaozhu:{name:"教主本尊",hp:9999,atk:55,spd:2.7,range:2.3,cd:0.55,salary:0,body:0x1c1214,hat:"冠",big:1.6}
 };
@@ -459,13 +462,13 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 if(renderer.outputEncoding!==undefined)renderer.outputEncoding=THREE.sRGBEncoding;
 if(THREE.ACESFilmicToneMapping)renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.0;
+renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3ead8);
-scene.fog=new THREE.Fog(0xeee4cd,42,105);
+scene.fog=new THREE.Fog(0xe9dcbc,48,118);
 const camera=new THREE.PerspectiveCamera(46,1.6,0.1,200);
-const hemi=new THREE.HemisphereLight(0xfff3da,0x5d6a72,0.66);scene.add(hemi);
+const hemi=new THREE.HemisphereLight(0xfff0d0,0x46525e,0.58);scene.add(hemi);
 const fill=new THREE.DirectionalLight(0xbcd2e8,0.32);fill.position.set(-20,16,-14);scene.add(fill);
-const sun=new THREE.DirectionalLight(0xffe8c0,0.68);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+const sun=new THREE.DirectionalLight(0xffdfae,0.92);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=20;sun.shadow.camera.bottom=-20;
 sun.shadow.camera.far=80;sun.target.position.set(14.5,0,10);scene.add(sun);scene.add(sun.target);
 const fireLight=new THREE.PointLight(0xff7722,1.6,16);fireLight.position.set(FIREX,2.2,FIREZ);scene.add(fireLight);
@@ -518,23 +521,23 @@ function canvasTex(w,h,draw){const cv=document.createElement("canvas");cv.width=
 let _inkTex=null,_brickTex=null,_woodTex=null;
 function inkRockMat(variant){
  if(!_inkTex){_inkTex=[0,1,2].map(v=>canvasTex(128,128,(g)=>{
-  g.fillStyle=["#35495e","#2e4155","#3c5067"][v];g.fillRect(0,0,128,128);
-  for(let i=0;i<9;i++){g.fillStyle=["rgba(52,70,90,.13)","rgba(175,198,215,.12)","rgba(100,128,120,.10)"][i%3];
+  g.fillStyle=["#2c3e52","#24364a","#33465c"][v];g.fillRect(0,0,128,128);
+  for(let i=0;i<14;i++){g.fillStyle=["rgba(18,30,46,.30)","rgba(150,180,205,.20)","rgba(80,120,95,.20)"][i%3];
    g.beginPath();const x=(i*41+v*23)%128,y=(i*59+v*11)%128;
    g.moveTo(x,y);g.lineTo(x+34,y+10);g.lineTo(x+18,y+38);g.lineTo(x-14,y+24);g.closePath();g.fill();}
   for(let i=0;i<30;i++){const x=(i*47+v*31)%128,y=(i*73+v*17)%128,r=6+(i*13)%26;
    const gr=g.createRadialGradient(x,y,1,x,y,r);
-   gr.addColorStop(0,i%2?"rgba(20,32,48,.22)":"rgba(215,228,238,.14)");
+   gr.addColorStop(0,i%2?"rgba(10,20,34,.38)":"rgba(200,220,238,.20)");
    gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
   // rock strata layers (ink-wash sedimentary bands)
   for(let i=0;i<5;i++){const y=14+i*26+(v*7)%9;
-   g.strokeStyle="rgba(16,26,40,"+(0.16+ (i%2)*0.1)+")";g.lineWidth=3.2;
+   g.strokeStyle="rgba(8,16,28,"+(0.30+ (i%2)*0.14)+")";g.lineWidth=4.2;
    g.beginPath();g.moveTo(0,y);
    g.bezierCurveTo(36,y-6,84,y+7,128,y-3);g.stroke();
    g.strokeStyle="rgba(205,222,235,.13)";g.lineWidth=1.6;
    g.beginPath();g.moveTo(0,y+4);g.bezierCurveTo(40,y-2,88,y+10,128,y+1);g.stroke();}
-  g.strokeStyle="rgba(14,24,38,.22)";g.lineWidth=1.6;
-  for(let i=0;i<3;i++){g.beginPath();let x=(i*37+v*19)%128,y=0;g.moveTo(x,y);
+  g.strokeStyle="rgba(6,12,22,.45)";g.lineWidth=2.4;
+  for(let i=0;i<5;i++){g.beginPath();let x=(i*37+v*19)%128,y=0;g.moveTo(x,y);
    while(y<128){y+=18;x+=((i*29+y)%17)-8;g.lineTo(x,y);}g.stroke();}
  }));}
  const k="ink"+variant;
@@ -545,7 +548,7 @@ function brickMat(tint){const k="brick"+tint;
   g.fillStyle="#5d6d7a";g.fillRect(0,0,128,128);
   for(let r=0;r<4;r++)for(let c=0;c<2;c++){const x=c*64+(r%2?32:0)-32,y=r*32;
    const grd=g.createLinearGradient(x,y,x+64,y+32);
-   grd.addColorStop(0,(r+c)%2?"#8fa3b2":"#9db0bd");grd.addColorStop(1,(r+c)%2?"#71879a":"#7e95a8");
+   grd.addColorStop(0,(r+c)%2?"#7e97ab":"#8ea6b8");grd.addColorStop(1,(r+c)%2?"#5d7488":"#6b8296");
    g.fillStyle=grd;g.fillRect(x+2,y+2,60,28);
    g.strokeStyle="rgba(34,48,62,.75)";g.lineWidth=2.5;g.strokeRect(x+2,y+2,60,28);
    g.fillStyle="rgba(255,255,255,.16)";g.fillRect(x+4,y+4,56,5);}
@@ -628,7 +631,7 @@ ground.receiveShadow=true;scene.add(ground);
  for(let i=0;i<9;i++){const x=-20+i*9.5,z=-24-(i%3)*5,h=7+(i*37%5);
   const m=cone(5.2,h,MAT(i%2?0x46586c:0x52667c),x,h/2-0.6,z-8,scene,7);
   m.castShadow=false;}
- for(let i=0;i<52;i++){const x=-9+rnd()*48,z=-7+rnd()*34;
+ for(let i=0;i<96;i++){const x=-12+rnd()*54,z=-9+rnd()*38;
   if(x>-1.5&&x<30.5&&z>-1.5&&z<20.5)continue;
   const kind=rnd();
   if(kind<0.34){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(0.45+rnd()*0.85),inkRockMat(i%3));
@@ -638,7 +641,7 @@ ground.receiveShadow=true;scene.add(ground);
     for(let l=0;l<3;l++)cone(0.16,0.62,0x4c9455,bx+(rnd()-0.5)*0.5,bh-0.25-l*0.4,bz+(rnd()-0.5)*0.5,scene,6,0.9,0,(rnd()-0.5)*1.6);}}
   else{cyl(0.09,0.17,1.15,0x4e3826,x,0.57,z,scene,8);
    [[1.05,1.25],[0.82,1.62],[0.56,1.96]].forEach((L,li)=>{
-    const c=cone(L[0],0.62,li%2?0x2f6b4a:0x27603f,x,L[1],z,scene,9);c.scale.z=0.82;c.castShadow=false;});}}
+    const c=cone(L[0]*1.25,0.72,li%2?0x256b45:0x1d5a3a,x,L[1],z,scene,9);c.scale.z=0.82;c.castShadow=false;});}}
 })();
 // ink-wash backdrop: layered mountains, bamboo silhouettes, moon & stars
 let moonSprite,starSprite;
@@ -660,7 +663,7 @@ let moonSprite,starSprite;
  });
  const bg=new THREE.Mesh(new THREE.PlaneGeometry(150,37),
   new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,fog:false}));
- bg.position.set(14.5,8,-40);bg.scale.set(0.85,0.72,1);bg.material.opacity=0.62;scene.add(bg);
+ bg.position.set(14.5,9,-40);bg.scale.set(1.0,0.9,1);bg.material.opacity=0.85;scene.add(bg);
  const moonTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,8,64,64,62);
   gr.addColorStop(0,"rgba(255,246,214,1)");gr.addColorStop(0.42,"rgba(255,238,190,.95)");
   gr.addColorStop(0.55,"rgba(255,238,190,.28)");gr.addColorStop(1,"rgba(255,238,190,0)");
@@ -753,6 +756,14 @@ function roomFurniture(type,x,z,g,variant){
  box(0.98,0.05,0.08,ac,x,0.16,z-0.46,g);box(0.98,0.05,0.08,ac,x,0.16,z+0.46,g);
  box(0.08,0.05,0.98,ac,x-0.46,0.16,z,g);box(0.08,0.05,0.98,ac,x+0.46,0.16,z,g);
  lantern(x+0.36,0.72,z-0.36,g,0.82,ac===0xd9a514?0xc22e1c:ac);
+ // corner bamboo cluster + room-colour banner flag (open, no occlusion)
+ if(variant%2===0){for(let b=0;b<3;b++){const bx=x-0.38+b*0.09,bz=z+0.38-b*0.05,bh=0.85+b*0.22;
+   cyl(0.028,0.038,bh,0x3e7d46,bx,0.2+bh/2,bz,g,7);
+   cone(0.1,0.4,0x4c9455,bx+0.08,0.2+bh-0.12,bz,g,6,0.7,0,0.7);
+   cone(0.09,0.34,0x5da864,bx-0.08,0.2+bh-0.3,bz,g,6,0.7,0,-0.8);}}
+ cyl(0.03,0.035,1.05,0x4a3420,x+0.42,0.72,z+0.4,g,7);
+ box(0.3,0.44,0.03,ac,x+0.27,1.02,z+0.4,g,0,0,0.06);
+ box(0.3,0.07,0.035,0xf6d9a8,x+0.27,1.22,z+0.4,g);
  if(variant===0){const sb=signBoard(R.name,ac,0.72,0.32);
   sb.position.set(x-0.28,0.52,z-0.34);sb.rotation.y=0.18;g.add(sb);}
  const v=variant%3;
@@ -857,9 +868,9 @@ function buildTiles(){
  for(let z=0;z<H;z++)for(let x=0;x<W;x++){
   const t=G.tiles[z][x];
   if(t.t==="rock"||t.t==="silver"){
-   const hgt=1.18+((x*31+z*47)%20)/100;
-   pushInst(inst.rock[(x*7+z*13)%3],x,hgt/2,z,0,((x*7+z*11)%4)*Math.PI/2,0,0.99,hgt,0.99,{kind:"tile",x,z});
-   pushInst(inst.cap[(x+z+1)%3],x,hgt+0.03,z,0,((x+z)%4)*Math.PI/2,0,0.96,0.1,0.96,{kind:"tile",x,z});
+   const hgt=1.22+((x*31+z*47)%62)/100;
+   pushInst(inst.rock[(x*7+z*13)%3],x,hgt/2,z,0,((x*7+z*11)%4)*Math.PI/2,0,1.0,hgt,1.0,{kind:"tile",x,z});
+   pushInst(inst.cap[(x+z+1)%3],x,hgt+0.06,z,0,((x+z)%4)*Math.PI/2,0,0.82,0.16,0.82,{kind:"tile",x,z});
    const tileRef={kind:"tile",x,z};
    if((x*11+z*7)%5===0){pushInst(inst.moss,x+0.28,hgt+0.06,z-0.24,0,(x+z)%3,0,1.5,0.42,1.05,tileRef);
     pushInst(inst.moss,x-0.3,hgt+0.05,z+0.3,0,(x*3+z)%3,0,1.05,0.36,0.85,tileRef);}
@@ -870,8 +881,8 @@ function buildTiles(){
    if(t.t==="silver"){
     for(let i=0;i<4;i++){const cx=x-0.32+((x*13+z*7+i*29)%64)/100,
        cz=z-0.32+((x*7+z*17+i*23)%64)/100,ch=0.34+((i*37+x)%22)/100;
-     pushInst(inst.crystal,cx,hgt+ch/2-0.04,cz,((i*23)%10-5)/14,0,((i*31)%10-5)/14,
-       1,ch/0.4,1,{kind:"tile",x,z});}
+     pushInst(inst.crystal,cx,hgt+ch/2-0.02,cz,((i*23)%10-5)/14,0,((i*31)%10-5)/14,
+       1.1,ch/0.4,1.1,{kind:"tile",x,z});}
     pushInst(inst.spark,x+0.2,hgt+0.42,z-0.14,0.6,0.8,0,1,1.7,1,{kind:"tile",x,z});
     pushInst(inst.spark,x-0.24,hgt+0.3,z+0.22,0.2,1.9,0.5,0.7,1.2,0.7,{kind:"tile",x,z});
    }
@@ -896,14 +907,14 @@ function buildTiles(){
   im.userData.pickList=list.map(e=>e.tile);
   tileGroup.add(im);pickMeshes.push(im);};
  for(let v=0;v<3;v++){makeInst(inst.rock[v],geoBox(1,1,1),inkRockMat(v),true);
-  makeInst(inst.cap[v],geoBox(1,1,1),MAT([0x2d3f53,0x27394d,0x33465c][v]),false);}
+  makeInst(inst.cap[v],geoBox(1,1,1),MAT([0x22344a,0x1c2e42,0x283c54][v]),false);}
  makeInst(inst.floor.floor||[],geoBox(1,1,1),brickMat(0xffffff),false);
  makeInst(inst.floor.hall||[],geoBox(1,1,1),brickMat(0xcbb693),false);
  makeInst(inst.floor.gate||[],geoBox(1,1,1),brickMat(0xd8c8a8),false);
- makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0xa9cbe8,0x2a4a6a),false);
+ makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb8dc,0x2a4a6e),false);
  makeInst(inst.moss,geoSph(0.17),MAT(0x5d9a5e),false);
  makeInst(inst.grass,new THREE.ConeGeometry(0.07,0.42,6),MAT(0x5d9a5e),false);
- makeInst(inst.chunk,new THREE.DodecahedronGeometry(0.15),inkRockMat(2),true);
+ makeInst(inst.chunk,new THREE.DodecahedronGeometry(0.15),inkRockMat(1),true);
  makeInst(inst.spark,new THREE.OctahedronGeometry(0.09),MAT(0xffffff,0x99bbdd),false);
  // dig markers: big floating red 3D pickaxe (鋤頭) — thick diagonal handle,
  // wide curved double-pointed head, readable silhouette from gameplay camera
@@ -960,11 +971,21 @@ function weaponMesh(kind,accent){
   torus(0.055,0.016,accent||0xa8231c,0,1.18,0,w,Math.PI*2,Math.PI/2);
   cyl(0.055,0.04,0.14,0x9fb0c0,0,-0.44,0,w,8);
  }else if(kind==="pick"){
-  cyl(0.045,0.055,1.05,0x8a6d4b,0,0.32,0,w,8);
-  torus(0.4,0.055,0x8d9299,0.05,0.82,0,w,Math.PI*0.95,0,0,-0.3);
-  cone(0.06,0.3,0xa8adb5,-0.32,0.98,0,w,7,0,0,1.2);
-  cone(0.06,0.3,0xa8adb5,0.4,0.7,0,w,7,0,0,-1.45);
-  torus(0.06,0.016,0xa8231c,0,0.72,0,w,Math.PI*2,Math.PI/2);
+  // brown wooden handle + dark steel curved double-pointed head (not a pale crescent)
+  const handle=cyl(0.05,0.06,1.15,0x7a4a26,0,0.3,0,w,9);
+  torus(0.062,0.018,0xa8231c,0,0.68,0,w,Math.PI*2,Math.PI/2);
+  torus(0.062,0.018,0x5a3418,0,-0.05,0,w,Math.PI*2,Math.PI/2);
+  sph(0.07,0x5a3418,0,-0.3,0,w);
+  const hs=new THREE.Shape();
+  hs.moveTo(-0.52,0.02);hs.quadraticCurveTo(-0.28,0.34,0.05,0.38);
+  hs.quadraticCurveTo(0.38,0.34,0.56,-0.06);hs.quadraticCurveTo(0.3,0.14,0.04,0.16);
+  hs.quadraticCurveTo(-0.26,0.14,-0.52,0.02);
+  const hg=new THREE.ExtrudeGeometry(hs,{depth:0.09,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:1,curveSegments:12});
+  hg.translate(0,0,-0.045);
+  const headM=new THREE.Mesh(hg,MAT(0x5d6670,0x11161c));
+  headM.position.set(0.02,0.72,0);headM.rotation.z=-0.12;headM.castShadow=true;w.add(headM);
+  addOutline(headM,1.05);
+  cyl(0.09,0.09,0.2,0x3f4650,0.02,0.82,0,w,10);
  }else if(kind==="whisk"){
   cyl(0.04,0.05,0.42,0x4a3420,0,0.05,0,w,8);
   cyl(0.05,0.2,0.72,0xf0ead8,0,0.6,0,w,10);
@@ -1073,7 +1094,7 @@ function brocadeMat(main,trim){
 function makeUnitMesh(type){
  const T=TYPES[type],g=new THREE.Group();
  const vary=0.9+Math.random()*0.2;
- const skins=[0xf2c9a0,0xeab98d,0xf6d4ae,0xe0aa7c];
+ const skins=[0xe8b07e,0xdda06c,0xeebd8d,0xd2945e];
  const skin=skins[Math.floor(Math.random()*skins.length)];
  const hairs=[0x1c1c22,0x2b2118,0x3a2a1c,0x14141a];
  let hairC=hairs[Math.floor(Math.random()*hairs.length)];
@@ -1189,9 +1210,11 @@ function makeUnitMesh(type){
  if(type==="shaolin"){
   for(let i=0;i<6;i++)sph(0.028,0x8a5a3a,-0.1+(i%3)*0.1,0.24,-0.06+Math.floor(i/3)*0.12,head);
  }else if(type==="zayi"){
-  sph(0.29,0x9a7a4e,0,0.13,-0.02,head,1,0.72,1);
-  torus(0.27,0.05,0x8a6a42,0,0.1,0,head,Math.PI*2,Math.PI/2);
-  sph(0.1,0x8a6a42,0.26,0.16,-0.05,head);box(0.1,0.34,0.04,0x9a7a4e,0.3,-0.08,-0.05,head,0,0,0.2);
+  sph(0.3,0x8a5a34,0,0.14,-0.02,head,1,0.74,1);
+  torus(0.28,0.06,0x6e4526,0,0.1,0,head,Math.PI*2,Math.PI/2);
+  box(0.56,0.1,0.08,0xa8231c,0,0.16,0.22,head);
+  sph(0.11,0xa8231c,0.27,0.17,-0.05,head);box(0.11,0.38,0.045,0x8a5a34,0.31,-0.08,-0.05,head,0,0,0.2);
+  box(0.09,0.3,0.04,0xa8231c,-0.3,-0.04,-0.05,head,0,0,-0.18);
  }else if(type==="bukuai"){
   cyl(0.24,0.27,0.3,0x222228,0,0.3,0,head,12);
   box(0.34,0.08,0.3,0x222228,0,0.47,0,head);
@@ -1200,8 +1223,8 @@ function makeUnitMesh(type){
   cyl(0.07,0.07,0.04,0xd9a514,0,0.3,0.26,head,10,Math.PI/2);
  }else if(type==="daoke"){
   hairBack(0.85);sph(0.13,hairC,0,0.3,-0.14,head);
-  cyl(0.07,0.74,0.22,0xb08d55,0,0.36,0,head,20);
-  torus(0.73,0.04,0xa8845c,0,0.27,0,head,Math.PI*2,Math.PI/2);
+  cyl(0.07,0.7,0.22,0x8a6d42,0,0.36,0,head,20);
+  torus(0.69,0.04,0x6e5636,0,0.27,0,head,Math.PI*2,Math.PI/2);
   for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
    box(0.03,0.03,0.55,0xa8845c,Math.cos(a)*0.3,0.33,Math.sin(a)*0.3,head,0,-a,0);}
   box(0.54,0.16,0.06,0x5b21b6,0,0.05,0.25,head);
@@ -1268,19 +1291,35 @@ function makeUnitMesh(type){
    cone(0.09,0.26,MAT(0xf2c94c,0x665511),Math.cos(a)*0.13,0.14,0.05+Math.sin(a)*0.13,weap,7,
     Math.sin(a)*0.7,0,-Math.cos(a)*0.7);}
   sph(0.1,MAT(0xffe08a,0x776611),0,0.2,0.05,weap);}
+ // shoulder guards + belt tassels + upturned shoe toes (silhouette detail)
+ [-1,1].forEach(side=>{sph(0.16,darkMat,0.36*side,1.52,0,g,1.15,0.62,1.05);
+  torus(0.15,0.028,trim,0.36*side,1.46,0,g,Math.PI*2,Math.PI/2);});
+ box(0.07,0.4,0.03,0xc22e1c,-0.24,0.68,0.3,g,0,0,0.1);
+ cone(0.06,0.18,0xf2c94c,-0.28,0.42,0.3,g,7,Math.PI);
+ const shadowBlob=new THREE.Mesh(new THREE.CircleGeometry(0.52,20),
+  new THREE.MeshBasicMaterial({color:0x1c1712,transparent:true,opacity:0.28,depthWrite:false}));
+ shadowBlob.rotation.x=-Math.PI/2;shadowBlob.position.y=0.02;g.add(shadowBlob);
  const sack=sph(0.2,0xc9a86a,0,1.05,-0.42,g,1,1.2,1);sack.visible=false;
  if(type==="gaibang"){sph(0.14,0xc9a86a,-0.48,0.86,0.16,g,1,1.2,1);
   cyl(0.05,0.07,0.14,0x8a6d4b,-0.48,1.06,0.16,g,8);}
  if(type==="jiaozhu"){const ring=torus(0.85,0.05,MAT(0xf2c94c,0x775511),0,0.16,0,g,Math.PI*2,Math.PI/2);
   ring.castShadow=false;}
- const scale=(T.big||1)*(1.04+Math.random()*0.1);
+ const scale=(T.big||1)*(1.14+Math.random()*0.08);
  g.scale.setScalar(scale);
- // hp bar
- const bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x333333,depthTest:false}));
- bg.scale.set(0.68,0.1,1);bg.position.y=2.34;g.add(bg);
- const fg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x37d67a,depthTest:false}));
- fg.center.set(0,0.5);fg.scale.set(0.64,0.07,1);fg.position.set(-0.32,2.34,0);g.add(fg);
- g.userData={weap,hpfg:fg,hpbg:bg,armL:arms[0],armR:arms[1],legL:legs[0],legR:legs[1],
+ // hp bar: thick dark-bordered slot + coloured fill, in a counter-rotated
+ // group so it stays anchored over the head while the unit turns/moves
+ const hpGroup=new THREE.Group();scene.add(hpGroup); // scene-level: anchored to head each frame
+ const border=new THREE.Sprite(new THREE.SpriteMaterial({color:0x14100c,depthTest:false,transparent:true,opacity:0.92}));
+ border.scale.set(0.84,0.22,1);border.position.y=0;hpGroup.add(border);
+ const bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x3a342c,depthTest:false}));
+ bg.scale.set(0.77,0.15,1);bg.position.y=0;hpGroup.add(bg);
+ const fg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x2ee66b,depthTest:false}));
+ fg.center.set(0,0.5);fg.scale.set(0.73,0.115,1);fg.position.set(-0.365,0,0);hpGroup.add(fg);
+ const labelC=document.createElement("canvas");labelC.width=256;labelC.height=64;
+ const labelTex=new THREE.CanvasTexture(labelC);
+ const label=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex,transparent:true,depthTest:false}));
+ label.scale.set(1.02,0.255,1);label.position.y=0.3;hpGroup.add(label);
+ g.userData={weap,hpfg:fg,hpbg:bg,hpGroup,labelC,labelTex,labelKey:"",armL:arms[0],armR:arms[1],legL:legs[0],legR:legs[1],
   head,flashMats,baseScale:scale,sack,skirt:skirtMesh,ribbons,cape:capeMesh};
  return g;
 }
@@ -1333,6 +1372,7 @@ function spawnUnit(type,side,x,z){
 }
 function removeUnit(u){
  scene.remove(u.mesh);
+ if(u.mesh.userData.hpGroup)scene.remove(u.mesh.userData.hpGroup);
  G.units=G.units.filter(a=>a!==u);G.enemies=G.enemies.filter(a=>a!==u);
 }
 function countType(t){return G.units.filter(u=>u.type===t).length;}
@@ -2369,8 +2409,24 @@ function loop(now){
   if(!u.held)u.mesh.position.set(u.x,0.1+(mv0?Math.abs(Math.sin(u.walkPhase))*0.075:Math.sin(G.time*2+u.id)*0.015),u.z);
   else u.mesh.position.set(u.x,1.6,u.z);
   const r=Math.max(0,u.hp/u.maxhp),fg=u.mesh.userData.hpfg;
-  fg.scale.x=Math.max(0.001,r*0.64);
-  fg.material.color.setHex(r>0.5?0x37d67a:r>0.25?0xf2c94c:0xc22e1c);
+  fg.scale.x=Math.max(0.001,r*0.73);
+  // anchor: cancel unit facing/tilt/spin + body scale so bar+label stay
+  // exactly over the head (moving, held, slapped, sleeping, fighting)
+  const hg=u.mesh.userData.hpGroup;
+  if(hg)hg.position.set(u.mesh.position.x,
+    u.mesh.position.y+2.42*u.mesh.userData.baseScale,u.mesh.position.z);
+  fg.material.color.setHex(r<=0.25?0xff2a1a:r<=0.5?0xffc21a:(u.side==="enemy"?0xff4a2a:0x2ee66b));
+  const lk=u.name+"|"+u.level+"|"+u.side;
+  if(u.mesh.userData.labelKey!==lk){u.mesh.userData.labelKey=lk;
+   const lg=u.mesh.userData.labelC.getContext("2d");lg.clearRect(0,0,256,64);
+   lg.font="900 34px 'Jiaozhu Serif TC','Noto Serif TC','Songti TC',serif";
+   lg.textAlign="center";lg.textBaseline="middle";
+   const txt=u.name+" Lv"+u.level,tw=Math.min(240,lg.measureText(txt).width+28);
+   lg.fillStyle=u.side==="enemy"?"rgba(90,18,12,.88)":"rgba(28,42,30,.88)";
+   lg.beginPath();lg.roundRect((256-tw)/2,8,tw,48,12);lg.fill();
+   lg.strokeStyle=u.side==="enemy"?"#ffb09a":"#a8f0c8";lg.lineWidth=3;lg.stroke();
+   lg.fillStyle="#fff8ec";lg.fillText(txt,128,34);
+   u.mesh.userData.labelTex.needsUpdate=true;}
   if(u.mesh.userData.weap.rotation.x<0)u.mesh.userData.weap.rotation.x+=dt*5;
   const ud=u.mesh.userData,moving=u.path&&u.pathI<u.path.length;
   const sw=moving?Math.sin(u.walkPhase)*0.8:Math.sin(G.time*2+u.id)*0.06;
@@ -2421,11 +2477,11 @@ spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();setT
  roomRow.forEach((r,i)=>{for(let k=0;k<2;k++){const x=12+i,z=16+k;
   G.tiles[z][x].t="floor";G.tiles[z][x].room=r;G.playerOpen.add(x+","+z);}});
  if(shot==="close"||shot==="battle"){
-  [...G.units].forEach(u=>scene.remove(u.mesh));G.units=[];
+  [...G.units].forEach(u=>{scene.remove(u.mesh);if(u.mesh.userData.hpGroup)scene.remove(u.mesh.userData.hpGroup);});G.units=[];
   const cast=["zayi","waimen","daoke","dushi","shengnv","jiaozhu","bukuai","gaibang","xiake","wudang","shaolin","baicao","mengzhu"];
   cast.forEach((t,i)=>{const row=i<6?0:1,col=row?i-6:i;
    const u=spawnUnit(t,row?"enemy":"player",11.2+col*1.38,row?11.0:13.6);
-   u.mesh.rotation.y=0;u.hp=u.maxhp;});
+   u.mesh.rotation.y=0;u.hp=u.maxhp*(i%4===3?0.32:i%4===2?0.62:1);});
   rebuildTiles();
   cam={yaw:0,pitch:0.68,dist:13.2,tx:14.5,tz:12.4};camGoal=null;applyCam();
   if(shot==="battle"){G.enemies.forEach((u,i)=>{u.animT=0.2;u.walkPhase=i;});
