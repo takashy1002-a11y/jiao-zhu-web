@@ -332,7 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2026.12.30</div>
+  <div class="vermark">v2026.12.30b</div>
 </div>
 
 <div id="hud">
@@ -351,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2026.12.30</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2026.12.30b</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -397,6 +397,7 @@ textarea{min-height:44px;padding:6px 8px}
 <button class="hbtn" id="againBtn" style="font-size:18px;padding:12px 34px">再守一次</button></div></div>
 
 <script src="assets/three.min.js"></script>
+<script src="assets/GLTFLoader.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -1091,6 +1092,51 @@ function brocadeMat(main,trim){
  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
  return _brocadeCache[k]=new THREE.MeshStandardMaterial({map:tex,roughness:0.8,metalness:0.04});
 }
+
+// ---------- GLB character models (Tripo/Hunyuan, 12k faces) ----------
+// 5 魔教身分用 GLB 模型，載入前先用程序模型占位，載入後替換；
+// 其餘身分維持程序模型。模型正規化：腳底原點、置中、統一高度。
+const GLB_MODELS={zayi:"assets/models/zayi.glb",waimen:"assets/models/waimen.glb",
+ daoke:"assets/models/daoke.glb",dushi:"assets/models/dushi.glb",shengnv:"assets/models/shengnv.glb"};
+const GLB_HEIGHT={zayi:1.95,waimen:2.05,daoke:2.1,dushi:2.05,shengnv:2.0};
+const _glbTemplates={},_glbPending={};
+window.__glbLoaded=0;
+function applyGLB(type,g){
+ const tpl=_glbTemplates[type];if(!tpl||g.userData.glbBody)return;
+ const ud=g.userData;
+ const body=tpl.clone(true);
+ const mats=[];
+ body.traverse(o=>{
+  if(o.isMesh){o.castShadow=true;o.receiveShadow=false;
+   o.material=o.material.clone();mats.push(o.material);}
+  if(g.userData.unitRef)o.userData.unitRef=g.userData.unitRef;
+ });
+ // remove procedural parts (keep contact shadow + silver sack)
+ [...g.children].forEach(c=>{if(c!==ud.shadowBlob&&c!==ud.sack)g.remove(c);});
+ const holder=new THREE.Group();holder.add(body);g.add(holder);
+ ud.glbBody=holder;ud.flashMats=mats;
+ ud.armL=ud.armR=ud.legL=ud.legR=ud.head=null;ud.skirt=null;ud.cape=null;ud.ribbons=[];
+}
+function loadGLBModels(){
+ if(!THREE.GLTFLoader)return;
+ const loader=new THREE.GLTFLoader();
+ Object.entries(GLB_MODELS).forEach(([type,url])=>{
+  loader.load(url,gltf=>{
+   const m=gltf.scene;
+   const box=new THREE.Box3().setFromObject(m);
+   const size=new THREE.Vector3();box.getSize(size);
+   const center=new THREE.Vector3();box.getCenter(center);
+   const sc=(GLB_HEIGHT[type]||2.05)/Math.max(0.001,size.y);
+   m.scale.setScalar(sc);
+   m.position.set(-center.x*sc,-box.min.y*sc,-center.z*sc);
+   const wrap=new THREE.Group();wrap.add(m);
+   _glbTemplates[type]=wrap;window.__glbLoaded++;
+   (_glbPending[type]||[]).forEach(g=>applyGLB(type,g));
+   _glbPending[type]=[];
+  },undefined,err=>{console.warn("GLB load failed",type,err);});
+ });
+}
+loadGLBModels();
 function makeUnitMesh(type){
  const T=TYPES[type],g=new THREE.Group();
  const vary=0.9+Math.random()*0.2;
@@ -1320,7 +1366,11 @@ function makeUnitMesh(type){
  const label=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex,transparent:true,depthTest:false}));
  label.scale.set(1.02,0.255,1);label.position.y=0.3;hpGroup.add(label);
  g.userData={weap,hpfg:fg,hpbg:bg,hpGroup,labelC,labelTex,labelKey:"",armL:arms[0],armR:arms[1],legL:legs[0],legR:legs[1],
-  head,flashMats,baseScale:scale,sack,skirt:skirtMesh,ribbons,cape:capeMesh};
+  head,flashMats,baseScale:scale,sack,skirt:skirtMesh,ribbons,cape:capeMesh,shadowBlob};
+ if(GLB_MODELS[type]){
+  if(_glbTemplates[type])applyGLB(type,g);
+  else (_glbPending[type]=_glbPending[type]||[]).push(g);
+ }
  return g;
 }
 
@@ -2445,13 +2495,23 @@ function loop(now){
    (ud.ribbons||[]).forEach((rb,i)=>{rb.rotation.x=(moving?0.35+Math.sin(u.walkPhase+i*1.7)*0.3:Math.sin(G.time*2.2+u.id+i*1.7)*0.14);
     rb.rotation.z=Math.sin(G.time*2.6+u.id+i*2.1)*(moving?0.22:0.1);});
    if(ud.cape){ud.cape.rotation.x=0.1+(moving?0.16+Math.sin(u.walkPhase)*0.07:Math.sin(G.time*1.9+u.id)*0.04);}}
+  if(ud.glbBody){
+   // static GLB: whole-body walk bounce/tilt, attack lunge, dig chop
+   let tilt=moving?0.09:Math.sin(G.time*1.7+u.id)*0.02;
+   let sway=moving?Math.sin(u.walkPhase)*0.07:Math.sin(G.time*1.4+u.id)*0.015;
+   if(u.animT>0){const pr=1-Math.max(0,u.animT)/0.35;tilt+=Math.sin(pr*Math.PI)*0.5;}
+   else if(u.digTarget)tilt+=Math.max(0,Math.sin(G.time*7.5))*0.42;
+   ud.glbBody.rotation.x=tilt;ud.glbBody.rotation.z=sway;
+   const br=1+(moving?Math.abs(Math.sin(u.walkPhase))*0.03:Math.sin(G.time*2+u.id)*0.012);
+   ud.glbBody.scale.set(1,br,1);
+  }
   if(u.animT>0)u.animT-=dt;
   if(u.spinT>0){u.spinT-=dt;u.mesh.rotation.y+=dt*14;u.mesh.position.y=0.1+Math.sin(Math.max(0,u.spinT)/0.7*Math.PI)*0.55;}
   if(u.starsT>0)u.starsT-=dt;
   if(ud.sack)ud.sack.visible=u.carry>0;
   if(u.goalAction==="sleep"&&Math.random()<dt*0.7)floatText(u.x,2.8,u.z,"Z z z","#3a6fd8");
-  if(u.flashT>0){u.flashT-=dt;ud.flashMats.forEach(m=>m.emissive.setHex(0xaa2211));}
-  else ud.flashMats.forEach(m=>m.emissive.setHex(0x000000));
+  if(u.flashT>0){u.flashT-=dt;ud.flashMats.forEach(m=>{if(m.emissive)m.emissive.setHex(ud.glbBody?0x999999:0xaa2211);});}
+  else ud.flashMats.forEach(m=>{if(m.emissive)m.emissive.setHex(0x000000);});
  });
  G.chests.forEach(c=>{c.t+=dt;c.mesh.position.y=0.55+Math.sin(c.t*3)*0.13;c.mesh.rotation.y+=dt*1.2;});
  G.drops.forEach(c=>{c.t+=dt;c.mesh.position.y=0.7+Math.sin(c.t*3.4)*0.15;c.mesh.rotation.y+=dt*2;});
