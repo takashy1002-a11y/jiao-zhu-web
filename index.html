@@ -570,7 +570,7 @@ function buildTiles(){
   if(t.t==="rock"||t.t==="silver"){
    const hgt=1.18+((x*31+z*47)%20)/100;
    pushInst(inst.rock[(x*7+z*13)%3],x,hgt/2,z,0,((x*7+z*11)%4)*Math.PI/2,0,0.99,hgt,0.99,{kind:"tile",x,z});
-   pushInst(inst.cap[(x+z+1)%3],x,hgt+0.03,z,0,((x+z)%4)*Math.PI/2,0,0.96,0.1,0.96,null);
+   pushInst(inst.cap[(x+z+1)%3],x,hgt+0.03,z,0,((x+z)%4)*Math.PI/2,0,0.96,0.1,0.96,{kind:"tile",x,z});
    if((x*11+z*7)%9===0)sph(0.16,0x5d8560,x+0.28,hgt*0.92,z-0.24,tileGroup,1.4,0.45,1).castShadow=false;
    if((x*13+z*29)%7===0)cone(0.17,0.34,inkRockMat((x+1)%3),
      x-0.26+((x*7)%40)/100,hgt+0.18,z-0.2+((z*11)%40)/100,tileGroup,6);
@@ -578,7 +578,7 @@ function buildTiles(){
     for(let i=0;i<4;i++){const cx=x-0.32+((x*13+z*7+i*29)%64)/100,
        cz=z-0.32+((x*7+z*17+i*23)%64)/100,ch=0.34+((i*37+x)%22)/100;
      pushInst(inst.crystal,cx,hgt+ch/2-0.04,cz,((i*23)%10-5)/14,0,((i*31)%10-5)/14,
-       1,ch/0.4,1,null);}
+       1,ch/0.4,1,{kind:"tile",x,z});}
     sph(0.09,MAT(0xffffff,0x7788aa),x+0.2,hgt+0.32,z-0.14,tileGroup).castShadow=false;
    }
   }else{
@@ -1649,11 +1649,16 @@ function pick(ev){
  const unitObjs=[];
  [...G.units,...G.enemies].forEach(u=>u.mesh.traverse(o=>{if(o.isMesh)unitObjs.push(o);}));
  const hitU=ray.intersectObjects(unitObjs,false)[0];
- const hitT=ray.intersectObjects(pickMeshes,false)[0];
- if(hitU&&(!hitT||hitU.distance<hitT.distance+0.6))return{unit:hitU.object.userData.unitRef};
- if(hitT){const pl=hitT.object.userData.pickList;
-  const tile=pl?(hitT.instanceId!==undefined?pl[hitT.instanceId]:null):hitT.object.userData;
-  if(tile)return{tile};}
+ let hitT=null,tile=null;
+ for(const h of ray.intersectObjects(pickMeshes,false)){
+  const pl=h.object.userData.pickList;
+  const t=pl?(h.instanceId!==undefined?pl[h.instanceId]:null):h.object.userData;
+  if(t&&t.kind==="tile"){hitT=h;tile=t;break;}
+ }
+ if((tool==="hand"||tool==="slap")&&hitU&&(!hitT||hitU.distance<hitT.distance+0.6))
+  return{unit:hitU.object.userData.unitRef,tile};
+ if(tile)return{tile};
+ if(hitU)return{unit:hitU.object.userData.unitRef};
  return{};
 }
 function tapAction(ev){
@@ -1679,14 +1684,14 @@ function tapAction(ev){
    heldUnit.mesh.position.y=1.6;say(heldUnit,"哇——！");describeUnit(heldUnit);}
   return;
  }
- if(!p.tile)return;
+ if(!p.tile){if(tool==="dig")msg("點岩壁或銀礦來標記挖掘。");return;}
  const{x,z}=p.tile,t=G.tiles[z][x];
  if(tool==="dig"){
   if(t.t==="rock"||t.t==="silver"){
    if(G.marked.has(key(x,z))){G.marked.delete(key(x,z));msg("取消挖掘標記。");}
    else{G.marked.set(key(x,z),true);msg("標記挖掘，雜役出發！");}
    rebuildTiles();
-  }else msg("這裡已經挖通了。");
+  }else msg(t.t==="hall"||t.t==="gate"?"這裡是大廳／山門，點旁邊的岩壁或銀礦挖掘。":"這裡已經挖通了，點岩壁或銀礦標記挖掘。");
  }
  if(tool==="build"){
   if(t.room||t.t==="hall"||t.t==="gate"||!isOpen(x,z))return;
@@ -1761,7 +1766,7 @@ canvas.addEventListener("pointermove",ev=>{
   gesture={d,ang,mx,my};camGoal=null;applyCam();return;
  }
  if(longActive){const p=pick(ev);if(p.tile)markDrag(p.tile.x,p.tile.z);return;}
- if(downInfo&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>18)clearLong();
+ if(downInfo&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>16)clearLong();
  if(painting&&(tool==="build"||tool==="demo")){tapAction(ev);return;}
  if(camMode||spaceDown||(downInfo&&downInfo.button!==0)){
   cam.yaw-=dx*0.0055;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+dy*0.004));
@@ -1780,12 +1785,12 @@ function endPointer(ev){
  if(wasPainting){downInfo=null;return;}
  if(downInfo&&ev.button===0&&!camMode){
   const moved=Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y);
-  if(moved<=18&&performance.now()-downInfo.t<500&&G.started&&!G.over)tapAction(ev);
+  if(moved<=16&&G.started&&!G.over)tapAction(ev);
  }
  downInfo=null;
 }
 canvas.addEventListener("pointerup",endPointer);
-canvas.addEventListener("pointercancel",endPointer);
+canvas.addEventListener("pointercancel",ev=>{pointers.delete(ev.pointerId);if(pointers.size<2)gesture=null;longActive=false;clearLong();painting=false;downInfo=null;});
 canvas.addEventListener("wheel",ev=>{ev.preventDefault();
  cam.dist=Math.max(13,Math.min(52,cam.dist*Math.exp(ev.deltaY*0.0012)));camGoal=null;applyCam();},{passive:false});
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
