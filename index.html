@@ -55,6 +55,14 @@ textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid #c9ab72;
 .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .hist{border:1px solid #d8c39a;border-radius:10px;padding:8px;margin:8px 0;background:#fff}
 .floater{position:absolute;pointer-events:none;font-weight:800;text-shadow:0 1px 3px #fff,0 0 6px #fff;transform:translate(-50%,-50%);white-space:nowrap;z-index:5}
+#dayprog{display:inline-block;width:56px;height:7px;background:#e0d4b8;border-radius:99px;overflow:hidden;vertical-align:middle;margin:0 4px}#dayfill{display:block;height:100%;width:0;background:#e8a33d}
+.grid2{display:grid;grid-template-columns:1fr;gap:0}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid2 .panel{margin:10px 4px}}
+#toolhint{margin:6px 10px 0;color:#6b5a43;font-size:14px}
+#selected{margin:2px 10px;color:#777;font-size:13px;min-height:18px}
+#pausebadge{position:absolute;right:10px;top:8px;background:rgba(255,248,236,.92);border-radius:8px;padding:4px 10px;font-weight:700;display:none;z-index:7}
+.room{border-top:5px solid #999}
+#login .subtitle{margin-top:8px;color:#ffe9b0;font-weight:700;letter-spacing:.3em;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#login .intro{position:absolute;bottom:15%;left:0;right:0;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.9);z-index:2;padding:0 16px}
 #longring{position:absolute;width:54px;height:54px;border-radius:50%;border:5px solid rgba(179,49,31,.25);display:none;pointer-events:none;z-index:6;transform:translate(-50%,-50%);align-items:center;justify-content:center;font-weight:800;color:#b3311f;background:rgba(255,248,236,.7)}
 input[type=range]{width:90px;vertical-align:middle}
 @media(max-width:640px){#gl{height:54vh}.chip{font-size:12px;padding:4px 9px}}
@@ -64,7 +72,8 @@ input[type=range]{width:90px;vertical-align:middle}
 <div id="login">
   <div class="bgblur"></div>
   <img class="main" src="assets/login.jpg" alt="教主大人守總壇">
-  <div class="title"><h1>教主大人守總壇</h1><br><span class="seal">教主印</span></div>
+  <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
+  <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
 </div>
 
@@ -72,25 +81,25 @@ input[type=range]{width:90px;vertical-align:middle}
   <span class="chip" id="silver">銀子 105 / 700</span>
   <span class="chip" id="dcount">弟子 3 人</span>
   <span class="chip" id="waveinfo">下一波（第 1 波）140 秒</span>
-  <span class="chip" id="dayinfo">☀️ 白天</span>
+  <span class="chip"><span id="dayinfo">☀️ 白天</span><span id="dayprog"><span id="dayfill"></span></span><span id="trackinfo">🎵 江湖主題曲</span></span>
   <span class="chip" id="diginfo">⛏ 挖礦速度 100%</span>
   <button class="hbtn" id="pauseBtn">⏸ 暫停</button>
   <button class="hbtn" id="speedBtn">1× 速度</button>
   <button class="hbtn on" id="musicBtn">🎵 音樂開</button>
+  <button class="hbtn" id="sfxBtn">🔇 音效關</button>
   <span class="chip">🔊 音量 <input type="range" id="vol" min="0" max="150" value="100"> <span id="volv">100%</span></span>
-  <button class="hbtn" id="earlyBtn">⚔️ 提前迎戰</button>
   <button class="hbtn" id="restartBtn">↻ 重開</button>
 </div>
-<div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span></div>
+<div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn">提前迎戰（獎勵銀子）</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
   </div>
 </div>
-<div id="msg">教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。</div>
+<div id="selected"></div><div id="msg">教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。</div>
 <div id="tools">
   <button class="tool on" data-tool="dig">⛏️ 挖掘</button>
   <button class="tool" data-tool="build">🏮 蓋房</button>
@@ -98,15 +107,17 @@ input[type=range]{width:90px;vertical-align:middle}
   <button class="tool" data-tool="slap">👋 賞巴掌</button>
   <button class="tool" data-tool="demo">🧱 拆除</button>
 </div>
-<div id="rooms"></div>
+<div id="toolhint"></div><div id="rooms"></div>
 
-<div class="panel"><h3>教主目標</h3><ol id="goals"></ol>
-<button id="summonBtn" disabled>召喚教主（目標 1~7 完成解鎖）</button></div>
+<div class="grid2"><div class="panel"><h3>教主目標</h3><ol id="goals"></ol>
+<button id="summonBtn" disabled>👑 召喚教主（完成目標 1~7 解鎖・一次・5 秒）</button></div>
+<div class="panel"><h3>弟子招募</h3><ul id="recruit" style="margin:0;padding-left:20px;line-height:1.8"></ul>
+<div style="font-size:13px;color:#777;margin-top:6px">條件達成後弟子會陸續來投靠。弟子每分鐘領一次俸祿，記得留銀子；沒錢發俸祿他們會抱怨變慢，但不會叛教。</div></div></div>
 
 <div class="panel"><h3>玩法說明</h3>
 <div style="line-height:1.8;font-size:14px">
 輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.5 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 10 格。<br>
-弟子房 4 格＋膳堂 4 格招外門弟子；藏經閣 4＋練功場 4 招刀客；藏經閣 8 招毒師；藏經閣 6＋練功場 4 招毒醫聖女。挖礦廠每格挖礦速度 +12%（上限 +120%）。<br>
+弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
 挖礦有 5% 挖到寶箱，點寶箱自己開；敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
 </div></div>
 
@@ -132,52 +143,57 @@ input[type=range]{width:90px;vertical-align:middle}
 "use strict";
 const $=id=>document.getElementById(id);
 const W=30,H=20;
+const FIREX=14.5,FIREZ=12.5;
 const ROOMS={
- dorm:{name:"弟子房",cost:20,color:0x8e5bb5,css:"#8e5bb5",desc:"休息回復・招外門弟子"},
- canteen:{name:"膳堂",cost:25,color:0xe06428,css:"#e06428",desc:"吃飯・招外門弟子"},
- vault:{name:"藏寶閣",cost:40,color:0xd9a514,css:"#d9a514",desc:"銀子上限 +150/格"},
- train:{name:"練功場",cost:40,color:0x2a9d8f,css:"#2a9d8f",desc:"練功升級・招刀客"},
- library:{name:"藏經閣",cost:60,color:0x3a6fd8,css:"#3a6fd8",desc:"吸引刀客/毒師/聖女"},
- mine:{name:"挖礦廠",cost:45,color:0x6b7280,css:"#6b7280",desc:"挖礦速度 +12%/格（上限+120%）"}
+ dorm:{name:"弟子房",cost:20,color:0x8b5cf6,css:"#8b5cf6",glyph:"眠",desc:"弟子睡覺回復體力與血量"},
+ canteen:{name:"膳堂",cost:25,color:0xf06438,css:"#f06438",glyph:"食",desc:"弟子吃飯回復飽食"},
+ vault:{name:"藏寶閣",cost:35,color:0xf2b705,css:"#f2b705",glyph:"銀",desc:"每格銀子上限 +150"},
+ train:{name:"練功場",cost:40,color:0x12b886,css:"#12b886",glyph:"練",desc:"弟子練功升級變強"},
+ library:{name:"藏經閣",cost:60,color:0x2f7fe0,css:"#2f7fe0",glyph:"經",desc:"吸引刀客、毒師與毒醫聖女投靠"},
+ mine:{name:"挖礦廠",cost:45,color:0x455a64,css:"#455a64",glyph:"礦",desc:"每格全體挖礦速度 +12%（上限 +120%）"}
 };
 const TYPES={
- zayi:{name:"雜役",hp:70,atk:6,spd:2.6,range:0.9,cd:1.0,body:0x8a6d4b,hat:"巾"},
- waimen:{name:"外門弟子",hp:110,atk:10,spd:2.8,range:1.0,cd:0.9,body:0x4a2028,hat:"帶"},
- daoke:{name:"刀客",hp:150,atk:18,spd:3.0,range:1.1,cd:0.85,body:0x2e2440,hat:"笠"},
- dushi:{name:"毒師",hp:90,atk:14,spd:2.7,range:5.5,cd:1.4,body:0x6d28a8,hat:"毒"},
- shengnv:{name:"毒醫聖女",hp:95,atk:0,spd:2.8,range:7,cd:3.2,body:0x241a33,hat:"紗",healer:true},
- bukuai:{name:"捕快",hp:85,atk:9,spd:2.5,range:0.95,cd:1.0,body:0xa8231c,hat:"官"},
- gaibang:{name:"丐幫",hp:95,atk:10,spd:2.7,range:1.0,cd:0.95,body:0x6e5a3e,hat:"破"},
- xiake:{name:"俠客",hp:120,atk:14,spd:3.1,range:1.05,cd:0.85,body:0xe8e2d4,hat:"劍"},
- wudang:{name:"武當道士",hp:125,atk:15,spd:2.7,range:1.1,cd:0.95,body:0xdfe6ea,hat:"道"},
- shaolin:{name:"少林武僧",hp:190,atk:16,spd:2.6,range:1.15,cd:1.0,body:0xe07b24,hat:"僧"},
- baicao:{name:"百草仙子",hp:78,atk:0,spd:2.8,range:7,cd:3.4,body:0xcfe4dd,hat:"蓮",healer:true},
- mengzhu:{name:"武林盟主",hp:680,atk:30,spd:2.4,range:1.3,cd:0.9,body:0x2c4a8a,hat:"盟",big:1.45},
- jiaozhu:{name:"教主",hp:9999,atk:38,spd:3.4,range:8.5,cd:0.5,body:0x1c1214,hat:"冠",big:1.6}
+ zayi:{name:"雜役弟子",hp:70,atk:5,spd:1.9,range:0.95,cd:1,salary:2,body:0x8a6d4b,hat:"巾"},
+ waimen:{name:"外門弟子",hp:105,atk:11,spd:1.8,range:0.95,cd:1,salary:4,body:0x4a2028,hat:"帶"},
+ daoke:{name:"刀客",hp:150,atk:18,spd:1.85,range:0.95,cd:1,salary:8,body:0x2e2440,hat:"笠"},
+ dushi:{name:"毒師",hp:90,atk:8,spd:1.75,range:3.6,cd:1,salary:8,body:0x6d28a8,hat:"毒"},
+ shengnv:{name:"毒醫聖女",hp:95,atk:4,spd:1.8,range:3.8,cd:1,salary:8,body:0x241a33,hat:"紗",healer:true},
+ bukuai:{name:"捕快",hp:55,atk:6,spd:1.35,range:0.95,cd:1,body:0xa8231c,hat:"官",shout:"官府辦案！"},
+ gaibang:{name:"丐幫弟子",hp:48,atk:5,spd:1.6,range:0.95,cd:1,body:0x6e5a3e,hat:"破",shout:"打狗棒法！"},
+ xiake:{name:"俠客",hp:95,atk:10,spd:1.55,range:0.95,cd:1,body:0xe8e2d4,hat:"劍",shout:"剷除魔教！"},
+ wudang:{name:"武當道士",hp:85,atk:12,spd:1.45,range:2.6,cd:1,body:0xdfe6ea,hat:"道",shout:"太極劍法！"},
+ shaolin:{name:"少林武僧",hp:155,atk:13,spd:1.4,range:0.95,cd:1,body:0xe07b24,hat:"僧",shout:"阿彌陀佛！"},
+ baicao:{name:"百草仙子",hp:78,atk:5,spd:1.55,range:3.6,cd:1,body:0xcfe4dd,hat:"蓮",healer:true,shout:"諸位莫慌，我來療傷！"},
+ mengzhu:{name:"武林盟主",hp:680,atk:19,spd:1.25,range:1.05,cd:1,body:0x2c4a8a,hat:"盟",big:1.45,shout:"今日必滅魔教！"},
+ jiaozhu:{name:"教主本尊",hp:9999,atk:55,spd:2.7,range:2.3,cd:0.55,salary:0,body:0x1c1214,hat:"冠",big:1.6}
 };
+const NAMES=["阿福","小六","鐵牛","青竹","黑炭","阿珍","大壯","小滿","老刀","阿青","石頭","小辣椒","阿水","木頭"];
+const HEALER_NAMES=["紫蘇","青黛","白芷","紅藥","素問","靈芝"];
 const WAVES=[
  ["bukuai","bukuai","bukuai","bukuai"],
- ["gaibang","gaibang","gaibang","xiake","xiake"],
- ["wudang","wudang","wudang","xiake","xiake","baicao"],
- ["shaolin","shaolin","shaolin","shaolin","wudang","baicao","baicao"],
- ["mengzhu","xiake","xiake","shaolin","shaolin","wudang","baicao","baicao"]
+ ["gaibang","gaibang","gaibang","gaibang","xiake","xiake","xiake"],
+ ["wudang","wudang","wudang","wudang","xiake","xiake","baicao"],
+ ["shaolin","shaolin","shaolin","shaolin","wudang","wudang","baicao","baicao"],
+ ["xiake","shaolin","mengzhu","shaolin","shaolin","xiake","xiake","baicao","baicao","baicao"]
 ];
+const WAVE_NAMES=["捕快探路","丐幫與俠客","武當道士下山（1 名百草仙子隨行）","少林武僧壓陣（2 名百草仙子隨行）","武林盟主親征（3 名百草仙子隨行）"];
 let seed=20261229; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
 let G;
 function newGame(){
  seed=20261229;
  G={started:false,paused:false,speed:1,time:0,dayT:0,silver:105,silverCap:700,fire:700,fireMax:700,
- wave:0,waveState:"prep",waveTimer:140,tool:"dig",roomSel:"dorm",units:[],enemies:[],chests:[],drops:[],
- marked:new Map(),tiles:[],playerOpen:new Set(),recruitT:{},summonUsed:false,leader:null,leaderT:0,
+ wave:0,waveState:"prep",waveTimer:140,tool:"dig",roomSel:"dorm",units:[],enemies:[],chests:[],drops:[],projectiles:[],
+ marked:new Map(),tiles:[],playerOpen:new Set(),recruitT:10,salaryT:60,spawnQueue:[],spawnT:0,kills:0,nameIdx:0,
+ summonUsed:false,leader:null,leaderT:0,summonNotified:false,
  stats:{minedSilver:0},over:false,forcedDay:false,uid:1};
  for(let z=0;z<H;z++){G.tiles[z]=[];for(let x=0;x<W;x++)G.tiles[z][x]={t:"rock",room:null};}
- for(let z=8;z<=12;z++)for(let x=12;x<=17;x++){G.tiles[z][x].t="hall";G.playerOpen.add(x+","+z);}
- G.tiles[0][14].t="gate";G.tiles[0][15].t="gate";
- let placed=0,guard=0;
- while(placed<36&&guard++<5000){const x=Math.floor(rnd()*W),z=1+Math.floor(rnd()*(H-1));
-  if(G.tiles[z][x].t!=="rock")continue;
-  if(Math.abs(x-14.5)+Math.abs(z-10)<6)continue;
-  G.tiles[z][x].t="silver";placed++;}
+ for(let z=10;z<=15;z++)for(let x=11;x<=18;x++){G.tiles[z][x].t="hall";G.playerOpen.add(x+","+z);}
+ for(let z=0;z<=1;z++)for(let x=13;x<=16;x++)G.tiles[z][x].t="gate";
+ [[9,11],[9,12],[8,12],[8,13],[9,13],[7,12],[8,11],[8,14],
+  [20,11],[20,12],[21,12],[21,13],[20,13],[22,12],[21,11],[21,14],
+  [12,17],[13,17],[14,17],[15,17],[16,17],[17,17],
+  [4,6],[5,6],[4,7],[25,6],[24,6],[25,7],[5,16],[4,17],[24,16],[25,17],
+  [14,6],[15,6],[3,10],[26,10]].forEach(([x,z])=>G.tiles[z][x].t="silver");
 }
 newGame();
 
@@ -193,8 +209,8 @@ const hemi=new THREE.HemisphereLight(0xfff6e0,0x8a7a5f,0.95);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe8c0,0.85);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=20;sun.shadow.camera.bottom=-20;
 sun.shadow.camera.far=80;sun.target.position.set(14.5,0,10);scene.add(sun);scene.add(sun.target);
-const fireLight=new THREE.PointLight(0xff7722,1.6,16);fireLight.position.set(14.5,2.2,10);scene.add(fireLight);
-let cam={yaw:0,pitch:0.92,dist:34,tx:14.5,tz:10};
+const fireLight=new THREE.PointLight(0xff7722,1.6,16);fireLight.position.set(FIREX,2.2,FIREZ);scene.add(fireLight);
+let cam={yaw:0,pitch:1.42,dist:46,tx:14.5,tz:9.5},camGoal=null;
 function applyCam(){
  const p=Math.max(0.25,Math.min(1.45,cam.pitch));
  camera.position.set(cam.tx+Math.sin(cam.yaw)*Math.cos(p)*cam.dist,Math.sin(p)*cam.dist,cam.tz+Math.cos(cam.yaw)*Math.cos(p)*cam.dist);
@@ -370,7 +386,7 @@ function stoneLion(x,z,flip){
 })();
 // sacred fire altar: bronze ding, steps, candles, banners, ember particles
 let flame,embers=[];
-(function(){const g=new THREE.Group();g.position.set(14.5,0,10);scene.add(g);
+(function(){const g=new THREE.Group();g.position.set(FIREX,0,FIREZ);scene.add(g);
  box(4.6,0.14,5.6,carpetMat(0xa8231c),0,0.1,0,g).receiveShadow=true;
  box(3.4,0.16,3.4,brickMat(0xbfb49c),0,0.2,0,g);
  box(2.6,0.18,2.6,brickMat(0xd8cdb2),0,0.36,0,g);
@@ -517,7 +533,7 @@ function buildTiles(){
    if(t.t==="hall")fk="hall";if(t.t==="gate")fk="gate";
    if(!inst.floor[fk])inst.floor[fk]=[];
    pushInst(inst.floor[fk],x,0.05,z,0,0,0,0.99,0.1,0.99,{kind:"tile",x,z});
-   if(t.t==="hall"&&(x===12||x===17))box(0.12,0.05,0.9,0xa8231c,x+(x===12?-0.4:0.4),0.12,z,tileGroup);
+   if(t.t==="hall"&&(x===11||x===18))box(0.12,0.05,0.9,0xa8231c,x+(x===11?-0.4:0.4),0.12,z,tileGroup);
    if(t.room){roomSeen[t.room]=(roomSeen[t.room]||0)+1;
     roomFurniture(t.room,x,z,tileGroup,roomSeen[t.room]-1);}
   }
@@ -762,6 +778,7 @@ function makeUnitMesh(type){
    cone(0.09,0.26,MAT(0xf2c94c,0x665511),Math.cos(a)*0.13,0.14,0.05+Math.sin(a)*0.13,weap,7,
     Math.sin(a)*0.7,0,-Math.cos(a)*0.7);}
   sph(0.1,MAT(0xffe08a,0x776611),0,0.2,0.05,weap);}
+ const sack=sph(0.2,0xc9a86a,0,1.05,-0.42,g,1,1.2,1);sack.visible=false;
  if(type==="gaibang"){sph(0.14,0xc9a86a,-0.48,0.86,0.16,g,1,1.2,1);
   cyl(0.05,0.07,0.14,0x8a6d4b,-0.48,1.06,0.16,g,8);}
  if(type==="jiaozhu"){const ring=torus(0.85,0.05,MAT(0xf2c94c,0x775511),0,0.16,0,g,Math.PI*2,Math.PI/2);
@@ -774,7 +791,7 @@ function makeUnitMesh(type){
  const fg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x37d67a,depthTest:false}));
  fg.center.set(0,0.5);fg.scale.set(0.8,0.09,1);fg.position.set(-0.4,2.32,0);g.add(fg);
  g.userData={weap,hpfg:fg,hpbg:bg,armL:arms[0],armR:arms[1],legL:legs[0],legR:legs[1],
-  head,flashMats,baseScale:scale};
+  head,flashMats,baseScale:scale,sack};
  return g;
 }
 
@@ -808,12 +825,16 @@ function bfs(sx,sz,tx,tz,throughRock){
  if(dist[key(tx,tz)]===undefined)return null;
  const path=[];let cur=[tx,tz];
  while(cur){path.unshift(cur);cur=prev[key(cur[0],cur[1])];}
+ if(path.length>1)path.shift();
  return path;
 }
 function spawnUnit(type,side,x,z){
  const T=TYPES[type];
- const u={id:G.uid++,type,side,x,z,hp:T.hp,maxhp:T.hp,atk:T.atk,level:1,cd:0,path:null,pathI:0,
-  state:"idle",digTarget:null,digT:0,healCd:0,walkPhase:Math.random()*6,slapT:0,held:false};
+ const u={id:G.uid++,type,side,x,z,hp:T.hp,maxhp:T.hp,atk:T.atk,level:1,xp:0,cd:0,path:null,pathI:0,
+  state:"idle",digTarget:null,digT:0,healCd:0,walkPhase:Math.random()*6,slapT:0,held:false,
+  hunger:85,energy:90,unpaidT:0,carry:0,decideT:Math.random()*0.4,actT:0,goalAction:null,goalTile:null,
+  spinT:0,starsT:0,poisonT:0,poisonDps:0,target:null,repathT:0,wanderT:0,
+  name:side==="player"?(type==="jiaozhu"?"教主本尊":type==="shengnv"?HEALER_NAMES[G.nameIdx++%HEALER_NAMES.length]:NAMES[G.nameIdx++%NAMES.length]):T.name};
  u.mesh=makeUnitMesh(type);u.mesh.position.set(x,0.1,z);scene.add(u.mesh);
  u.mesh.traverse(o=>{o.userData.unitRef=u;});
  (side==="player"?G.units:G.enemies).push(u);return u;
@@ -824,19 +845,24 @@ function removeUnit(u){
 }
 function countType(t){return G.units.filter(u=>u.type===t).length;}
 function unlockedWaimen(){return roomCount("dorm")>=4&&roomCount("canteen")>=4;}
+function say(u,text){floatText(u.x,2.9,u.z,text,"#3a342a");}
+function describeUnit(u){if(!u)return;const T=TYPES[u.type];
+ $("selected").textContent=u.name+"（"+T.name+" Lv"+u.level+"）血量 "+Math.ceil(u.hp)+"/"+u.maxhp+"・飽食 "+Math.round(u.hunger)+"・體力 "+Math.round(u.energy)+(u.carry?"・揹著 "+u.carry+" 銀":"");}
+function hallTile(){return[11+Math.floor(Math.random()*8),10+Math.floor(Math.random()*6)];}
+function roomTiles(r){const a=[];for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(G.tiles[z][x].room===r)a.push([x,z]);return a;}
 function addDisciple(fromReward){
  const type=unlockedWaimen()?"waimen":"zayi";
- const u=spawnUnit(type,"player",13+Math.random()*3,9+Math.random()*2);
- msg("新弟子投靠："+TYPES[type].name+"！");return u;
+ const[hx,hz]=hallTile();const u=spawnUnit(type,"player",hx,hz);say(u,"拜見教主！");
+ msg(u.name+"（"+TYPES[type].name+"）來投靠魔教了！");floatText(u.x,2.7,u.z,TYPES[type].name+"來投靠！","#2e7d32");sfx("level");return u;
 }
 const GOALS=[
  {t:"標記挖掘銀礦，挖到第一筆銀子",check:()=>G.stats.minedSilver>0},
- {t:"蓋弟子房 4 格",check:()=>roomCount("dorm")>=4},
- {t:"蓋膳堂 4 格",check:()=>roomCount("canteen")>=4},
- {t:"招募外門弟子",check:()=>countType("waimen")>0},
- {t:"蓋練功場 4 格",check:()=>roomCount("train")>=4},
- {t:"蓋藏經閣 4 格",check:()=>roomCount("library")>=4},
- {t:"招募刀客或毒師",check:()=>countType("daoke")+countType("dushi")>0},
+ {t:"蓋弟子房 4 格＋膳堂 4 格，招外門弟子",check:()=>roomCount("dorm")>=4&&roomCount("canteen")>=4},
+ {t:"蓋練功場 4 格，讓弟子練功升級",check:()=>roomCount("train")>=4},
+ {t:"有弟子來投靠（戰鬥弟子至少 1 名）",check:()=>countType("waimen")+countType("daoke")+countType("dushi")+countType("shengnv")>=1},
+ {t:"打退第一波捕快",check:()=>G.wave>1||(G.wave===1&&G.waveState==="prep")},
+ {t:"蓋藏經閣 4 格，吸引刀客投靠",check:()=>roomCount("library")>=4},
+ {t:"蓋藏經閣 6 格，吸引毒醫聖女投靠（自動治療弟子）",check:()=>roomCount("library")>=6},
  {t:"守住聖火，打退全部五波",check:()=>G.wave>=5&&G.waveState==="done"}
 ];
 function goalsDone(){return GOALS.slice(0,7).filter(g=>g.check()).length;}
@@ -844,25 +870,55 @@ function updateHUD(){
  G.silverCap=700+roomCount("vault")*150;
  $("silver").textContent="銀子 "+Math.floor(G.silver)+" / "+G.silverCap;
  const c=t=>countType(t);
- $("dcount").textContent="弟子 "+G.units.length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）";
- $("waveinfo").textContent=G.waveState==="fight"?("⚔️ 第 "+G.wave+" 波交戰中・敵人 "+G.enemies.length):
-  G.waveState==="done"?"🎉 五波全退！":("下一波（第 "+(G.wave+1)+" 波）"+Math.ceil(G.waveTimer)+" 秒");
+ $("dcount").textContent="弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）";
+ $("waveinfo").textContent=G.waveState==="fight"?("第 "+G.wave+" 波交戰中・正派剩 "+(G.enemies.length+G.spawnQueue.length)+" 人"):
+  G.waveState==="done"?"五波全數打退":("下一波（第 "+(G.wave+1)+" 波）"+Math.ceil(G.waveTimer)+" 秒");
  $("diginfo").textContent="⛏ 挖礦速度 "+Math.round(digSpeedMul()*100)+"%（挖礦廠 "+roomCount("mine")+" 格）";
  $("firehp").textContent=Math.ceil(G.fire)+" / "+G.fireMax;
  $("firefill").style.width=Math.max(0,G.fire/G.fireMax*100)+"%";
- $("goals").innerHTML=GOALS.map((g,i)=>'<li class="'+(g.check()?"done":"")+'">'+(g.check()?"✓ ":"☐ ")+g.t+"</li>").join("");
+ $("goals").innerHTML=GOALS.map((g,i)=>'<li class="'+(g.check()?"done":"")+'">'+(g.check()?"☑ ":"☐ ")+g.t+"</li>").join("");
+ $("recruit").innerHTML=
+  "<li>外門弟子（"+c("waimen")+"/4）：弟子房 "+roomCount("dorm")+"/4 格＋膳堂 "+roomCount("canteen")+"/4 格</li>"+
+  "<li>刀客（"+c("daoke")+"/3）：藏經閣 "+roomCount("library")+"/4 格＋練功場 "+roomCount("train")+"/4 格</li>"+
+  "<li>毒師（"+c("dushi")+"/2）：藏經閣 "+roomCount("library")+"/8 格＋練功場 "+roomCount("train")+"/4 格（遠程放毒）</li>"+
+  "<li>毒醫聖女（"+c("shengnv")+"/2）：藏經閣 "+roomCount("library")+"/6 格＋練功場 "+roomCount("train")+"/4 格（不主攻，自動治療受傷弟子）</li>"+
+  "<li>雜役（"+c("zayi")+"/5）：弟子房 "+roomCount("dorm")+"/8 格＋膳堂 "+roomCount("canteen")+"/4 格</li>"+
+  "<li>⛏ 挖礦廠（已有 "+roomCount("mine")+" 格）：每格全體挖礦速度 +12%、上限 +120%（10 格封頂），目前挖礦速度 "+Math.round(digSpeedMul()*100)+"%</li>";
  const sb=$("summonBtn"),done=goalsDone();
- if(G.summonUsed){sb.disabled=true;sb.textContent="召喚教主（已使用）";}
- else if(done>=7){sb.disabled=false;sb.textContent="🔥 召喚教主（降臨 5 秒・只能一次）";}
- else{sb.disabled=true;sb.textContent="召喚教主（目標 "+done+"/7，完成 1~7 解鎖）";}
+ if(G.leader){sb.disabled=true;sb.textContent="👑 教主本尊降臨中…剩 "+Math.ceil(G.leaderT)+" 秒";}
+ else if(G.summonUsed){sb.disabled=true;sb.textContent="👑 召喚教主（已使用）";}
+ else if(done>=7){sb.disabled=false;sb.textContent="👑 召喚教主！（一次・降臨 5 秒）";}
+ else{sb.disabled=true;sb.textContent="👑 召喚教主（完成目標 1~7 解鎖・一次・5 秒）";}
  $("earlyBtn").style.display=(G.started&&G.waveState==="prep"&&!G.over)?"":"none";
+ document.querySelectorAll("[data-room]").forEach(b=>{
+  const el=b.querySelector("[data-roomcount]");if(el)el.textContent=roomCount(b.dataset.room);});
+}
+// ---------- sfx (dev: default off, separate toggle) ----------
+let sfxOn=false,audioCtx=null;
+function sfx(kind){
+ if(!sfxOn)return;
+ try{
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const notes={coin:[[1320,.07],[1760,.1]],chest:[[784,.09],[988,.09],[1175,.12],[1568,.24]],
+   jackpot:[[659,.09],[784,.09],[988,.09],[1175,.12],[1568,.16],[1568,.12],[2093,.4]],
+   slap:[[300,.06],[180,.1]],horn:[[392,.22],[392,.22],[523,.35]],hit:[[140,.05]],
+   level:[[659,.1],[880,.14]],heal:[[880,.09],[1175,.14]],
+   win:[[523,.15],[659,.15],[784,.3]],lose:[[392,.25],[330,.25],[262,.45]]}[kind]||[];
+  let t=audioCtx.currentTime;
+  for(const[f,d]of notes){const o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+   o.type=(kind==="hit"||kind==="slap")?"square":"triangle";o.frequency.value=f;
+   gn.gain.setValueAtTime(0.08*($("vol").value/100),t);
+   gn.gain.exponentialRampToValueAtTime(0.001,t+d);
+   o.connect(gn).connect(audioCtx.destination);o.start(t);o.stop(t+d);t+=d;}
+ }catch(e){}
 }
 // ---------- rewards ----------
 function healAll(pct,label){
- G.units.forEach(u=>{u.hp=Math.min(u.maxhp,u.hp+u.maxhp*pct);});
- floatText(14.5,3,10,label+" 全體回復 "+Math.round(pct*100)+"%","#2e7d32",true);
+ G.units.filter(u=>u.type!=="jiaozhu").forEach(u=>{u.hp=Math.min(u.maxhp,u.hp+u.maxhp*pct);});
+ floatText(FIREX,3.4,FIREZ,label+"：全體回復 "+Math.round(pct*100)+"% 生命","#2e7d32",true);
 }
-function randomDisciple(){return G.units.length?G.units[Math.floor(Math.random()*G.units.length)]:null;}
+function randomDisciple(){const a=G.units.filter(u=>u.type!=="jiaozhu");return a.length?a[Math.floor(Math.random()*a.length)]:null;}
 function grantReward(kind,x,z){
  if(kind==="money"){
   const high=Math.random()<0.1;
@@ -870,16 +926,20 @@ function grantReward(kind,x,z){
   const gain=Math.min(amt,G.silverCap-G.silver);G.silver+=Math.max(0,gain);
   if(high){floatText(x,3.2,z,"💰 高額獎金 +"+amt+" 銀 💰","#d9a514",true);burst(x,z,0xffcc44,26);}
   else floatText(x,2.6,z,"銀子 +"+amt,"#b8860b");
-  return "銀子 +"+amt;
+  return (high?"高額獎金 +":"銀子 +")+amt+" 銀"+(gain<amt?"（已達上限）":"");
  }
  if(kind==="pill"){const p=(5+Math.floor(Math.random()*26))/100;healAll(p,"補血丹");
   return "補血丹：全體回復 "+Math.round(p*100)+"% 生命";}
- if(kind==="weapon"){const u=randomDisciple();if(u){u.atk*=1.2;floatText(u.x,2.6,u.z,TYPES[u.type].name+" 攻擊 +20%","#7b2d8b");}
-  return "武器：隨機弟子攻擊永久 +20%";}
- if(kind==="level"){const u=randomDisciple();if(u){u.level++;u.maxhp+=16;u.hp=Math.min(u.maxhp,u.hp+30);u.atk+=2;
-   floatText(u.x,2.6,u.z,TYPES[u.type].name+" 升一級！Lv"+u.level,"#3a6fd8",true);}
-  return "升一級：隨機弟子等級 +1";}
- if(kind==="disciple"){addDisciple(true);return "增加弟子一名";}
+ if(kind==="weapon"){const u=randomDisciple();if(u){u.atk*=1.2;floatText(u.x,2.6,u.z,"⚔ 神兵利器！攻擊 +20%","#b8860b");say(u,"好兵器！");
+   return "武器："+u.name+"攻擊力永久 +20%";}
+  return "武器（無弟子可拿）";}
+ if(kind==="level"){const pool=G.units.filter(u=>u.type!=="jiaozhu"&&u.level<6);
+  const u=pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+  if(u){u.xp=0;u.level++;u.maxhp+=16;u.hp=Math.min(u.maxhp,u.hp+30);u.atk+=2;
+   floatText(u.x,2.6,u.z,"升級 Lv"+u.level+"！","#3d7a1e",true);say(u,"功力大增！");
+   return "升一級："+u.name+"升到 Lv"+u.level;}
+  return "升一級（全員已滿級）";}
+ if(kind==="disciple"){const u=addDisciple(true);return "增加弟子一名："+u.name+"（"+TYPES[u.type].name+"）";}
  return kind;
 }
 function rollChestRewards(){
@@ -905,17 +965,21 @@ function spawnChest(x,z){
  const light=new THREE.PointLight(0xffcc44,1.1,5);light.position.y=0.8;g.add(light);
  const chest={x,z,mesh:g,lid,t:Math.random()*6};
  g.traverse(o=>{o.userData.chestRef=chest;});
- G.chests.push(chest);msg("挖到寶箱了！點寶箱開箱 🎁");
+ G.chests.push(chest);msg("挖到寶箱！點寶箱開箱，裡面有 1~2 種獎勵。");floatText(x,2.6,z,"🎁 挖到寶箱！","#b8860b");sfx("coin");
 }
 function openChest(chest){
- scene.remove(chest.mesh);G.chests=G.chests.filter(c=>c!==chest);
- burst(chest.x,chest.z,0xffcc44,22);
  const rewards=rollChestRewards().map(k=>grantReward(k,chest.x,chest.z));
- msg("開箱獲得："+rewards.join("、"));
+ const jackpot=rewards.some(r=>r.includes("高額獎金"));
+ sfx(jackpot?"jackpot":"chest");
+ burst(chest.x,chest.z,0xffcc44,jackpot?34:22);
+ floatText(chest.x,3,chest.z,"🎁 開箱！","#b8860b",true);
+ msg(jackpot?"打開寶箱，中了高額獎金！"+rewards.join("、")+"。":"打開寶箱！"+rewards.join("、")+"。");
+ setTimeout(()=>{scene.remove(chest.mesh);G.chests=G.chests.filter(c=>c!==chest);},900);
+ chest.opened=true;
  updateHUD();
 }
 function spawnDrop(x,z){
- const kinds=[["token","弟子令",0xf2c94c],["pill","補血丹藥",0x37d67a],["gear","武器或防具",0x9b30d9]];
+ const kinds=[["token","弟子令（增加一名弟子）",0xf2c94c],["pill","補血丹藥（全體回復）",0x37d67a],["gear","武器或防具",0x9b30d9]];
  const[kind,name,color]=kinds[Math.floor(Math.random()*3)];
  const g=new THREE.Group();g.position.set(x,0.7,z);scene.add(g);
  const core=new THREE.Mesh(new THREE.OctahedronGeometry(0.34),new THREE.MeshLambertMaterial({color,emissive:0x333333}));
@@ -923,17 +987,19 @@ function spawnDrop(x,z){
  const label=textSprite(name,"#7a3b12",0.7);label.position.y=0.85;g.add(label);
  const drop={x,z,kind,name,mesh:g,t:Math.random()*6};
  g.traverse(o=>{o.userData.dropRef=drop;});
- G.drops.push(drop);msg("敵人掉落寶物："+name+"，點它拾取！");
+ G.drops.push(drop);msg("正派掉落寶物「"+name+"」！點地上的寶物拾取。");floatText(x,2.8,z,"✨ 掉落寶物："+name,"#b8860b",true);sfx("chest");
 }
 function pickupDrop(drop){
- scene.remove(drop.mesh);G.drops=G.drops.filter(d=>d!==drop);
+ scene.remove(drop.mesh);G.drops=G.drops.filter(d=>d!==drop);sfx("chest");
  burst(drop.x,drop.z,0xf2c94c,16);
- if(drop.kind==="token"){addDisciple(true);msg("拾取弟子令：增加弟子一名！");}
- else if(drop.kind==="pill"){healAll(0.3,"補血丹藥");msg("拾取補血丹藥：全體回復 30%！");}
+ if(drop.kind==="token"){const u=addDisciple(true);msg("拾取弟子令："+u.name+"（"+TYPES[u.type].name+"）加入魔教！");}
+ else if(drop.kind==="pill"){healAll(0.3,"💊 補血丹藥");msg("拾取補血丹藥：全體弟子回復 30% 生命！");}
  else{const u=randomDisciple();
-  if(u){if(Math.random()<0.5){u.atk*=1.2;floatText(u.x,2.6,u.z,TYPES[u.type].name+" 攻擊 +20%","#7b2d8b");}
-   else{u.maxhp+=30;u.hp+=30;floatText(u.x,2.6,u.z,TYPES[u.type].name+" 生命上限 +30","#7b2d8b");}}
-  msg("拾取武器或防具！");}
+  if(u){if(Math.random()<0.5){u.atk*=1.2;floatText(u.x,2.6,u.z,"⚔ 神兵利器！攻擊 +20%","#b8860b");say(u,"好兵器！");
+     msg("拾取武器："+u.name+"攻擊力永久 +20%！");}
+   else{u.maxhp+=30;u.hp=Math.min(u.maxhp,u.hp+30);floatText(u.x,2.6,u.z,"🛡 鐵布衫防具！生命上限 +30","#3d7a8a");say(u,"刀槍不入！");
+     msg("拾取防具："+u.name+"生命上限 +30！");}}
+  else{G.silver+=50;msg("拾取武器防具，變賣得 50 銀。");}}
  updateHUD();
 }
 
@@ -947,172 +1013,385 @@ function moveAlong(u,dt){
  if(!u.path||u.pathI>=u.path.length)return true;
  const[tx,tz]=u.path[u.pathI];
  const dx=tx-u.x,dz=tz-u.z,d=Math.hypot(dx,dz);
- const spd=TYPES[u.type].spd*(u.slapT>0?1.6:1);
- if(d<0.12){u.pathI++;return u.pathI>=u.path.length;}
+ let spd=TYPES[u.type].spd;
+ if(u.slapT>0)spd*=1.7;
+ if(u.unpaidT>0)spd*=0.7;
+ if(u.side==="player"&&u.hunger<=0)spd*=0.75;
+ if(d<0.08){u.pathI++;return u.pathI>=u.path.length;}
  u.x+=dx/d*Math.min(d,spd*dt);u.z+=dz/d*Math.min(d,spd*dt);
- u.mesh.rotation.y=Math.atan2(dx,dz);u.walkPhase+=dt*9;
+ u.mesh.rotation.y=Math.atan2(dx,dz);u.walkPhase+=dt*11;
  return false;
 }
 function nearestEnemy(u,list){let best=null,bd=1e9;
  for(const e of list){const d=dist2(u,e);if(d<bd){bd=d;best=e;}}return{best,bd};}
 function damage(target,amt,src){
+ if(target.dead||target.type==="jiaozhu")return;
  target.hp-=amt;target.flashT=0.18;
+ floatText(target.x+(Math.random()-0.5)*0.4,2.3,target.z,"-"+Math.round(amt),target.side==="enemy"?"#b8860b":"#c0392b");
+ if(src&&target.side==="enemy"&&src.side==="player")target.target=src;
  if(target.hp<=0&&!target.dead){
   target.dead=true;burst(target.x,target.z,target.side==="player"?0x8e5bb5:0xc22e1c,14);
-  if(target.side==="enemy"&&Math.random()<0.025)spawnDrop(target.x,target.z);
-  if(target.side==="player")msg(TYPES[target.type].name+" 陣亡了…");
+  say(target,target.side==="enemy"?"啊——！":"教主……替我報仇……");
+  if(target.side==="enemy"){
+   G.kills++;
+   const loot=target.type==="mengzhu"?150:8;G.silver+=loot;
+   floatText(target.x,2.7,target.z,"繳獲 +"+loot+" 銀","#b87a1e");sfx("coin");
+   if(Math.random()<0.025)spawnDrop(target.x,target.z);
+  }else msg(target.name+"（"+TYPES[target.type].name+"）倒下了！");
+  if(heldUnit===target)heldUnit=null;
   removeUnit(target);
  }
 }
-function finishDig(x,z){
+function attackUnit(u,target){
+ const T=TYPES[u.type];u.cd=1;u.animT=0.35;
+ u.mesh.rotation.y=Math.atan2(target.x-u.x,target.z-u.z);
+ const dmg=u.atk*(0.85+Math.random()*0.3)*(u.side==="player"?1+(u.level-1)*0.12:1);
+ if(T.range>1.5)spawnProjectile(u,target,dmg,{poison:u.type==="dushi"});
+ else{damage(target,dmg,u);sfx("hit");}
+}
+function spawnProjectile(from,target,amt,opts){
+ opts=opts||{};
+ const color=opts.heal?(from.side==="player"?0x37d67a:0xf2c94c):(opts.poison?0x9b30d9:0xd7dee8);
+ const m=sph(opts.heal?0.16:0.11,new THREE.MeshBasicMaterial({color}),from.x,1.45,from.z);
+ m.castShadow=false;
+ G.projectiles.push({mesh:m,x:from.x,z:from.z,target,amt,poison:!!opts.poison,heal:!!opts.heal,from});
+}
+function updateProjectiles(dt){
+ G.projectiles=G.projectiles.filter(p=>{
+  const t=p.target;
+  if(!t||t.dead||(t.side==="player"&&!G.units.includes(t))||(t.side==="enemy"&&!G.enemies.includes(t))){
+   scene.remove(p.mesh);return false;}
+  const dx=t.x-p.x,dz=t.z-p.z,d=Math.hypot(dx,dz);
+  if(d<0.35){
+   scene.remove(p.mesh);
+   if(p.heal){
+    const healed=Math.min(p.amt,t.maxhp-t.hp);
+    if(healed>0.5){t.hp+=healed;
+     floatText(t.x,2.5,t.z,"✚ +"+Math.round(healed),p.from.side==="player"?"#2e9a4a":"#c9920e");}
+   }else{
+    damage(t,p.amt,p.from);
+    if(p.poison&&!t.dead){t.poisonT=4;t.poisonDps=5;say(t,"有毒！");}
+   }
+   return false;
+  }
+  p.x+=dx/d*7*dt;p.z+=dz/d*7*dt;
+  p.mesh.position.set(p.x,1.45,p.z);
+  return true;
+ });
+}
+function castHeal(u,target){
+ u.healCd=u.side==="player"?3.2:3.4;u.animT=0.35;
+ u.mesh.rotation.y=Math.atan2(target.x-u.x,target.z-u.z);
+ const amt=Math.min(target.maxhp*0.1*(u.side==="player"?1+(u.level-1)*0.05:1),56);
+ spawnProjectile(u,target,amt,{heal:true});
+ if(u.side==="player")sfx("heal");
+ if(Math.random()<0.3)say(u,u.side==="player"?"別怕，我來補血！":"穩住，我來療傷！");
+}
+function injuredAlly(u,list,maxD){
+ let best=null,br=0.9;
+ for(const o of list){
+  if(o.held||o.type==="jiaozhu")continue;
+  const r=o.hp/o.maxhp;
+  if(r<br&&dist2(u,o)<=maxD){best=o;br=r;}
+ }
+ return best;
+}
+function finishDig(u,x,z){
  const t=G.tiles[z][x],wasSilver=t.t==="silver";
  t.t="open";G.playerOpen.add(key(x,z));G.marked.delete(key(x,z));
- if(wasSilver){const gain=Math.min(50,G.silverCap-G.silver);G.silver+=Math.max(0,gain);
-  G.stats.minedSilver+=50;floatText(x,2.4,z,"+50 銀","#b8860b");}
+ if(wasSilver){u.carry=50;G.stats.minedSilver+=50;say(u,"挖到銀子了！");sfx("coin");}
  burst(x,z,wasSilver?0xdfe8f2:0x8a7a5f,10);
- if(Math.random()<0.05)spawnChest(x,z);
+ if(Math.random()<0.05){spawnChest(x,z);say(u,"挖到寶箱了！");}
  rebuildTiles();updateHUD();
+}
+function goGoal(u,x,z,action){
+ if(setPath(u,x,z)){u.goalAction=action;u.goalTile=[x,z];return true;}
+ return false;
+}
+function goRoom(u,room,action){
+ const spots=roomTiles(room);
+ if(!spots.length)return false;
+ const[x,z]=spots[Math.floor(Math.random()*spots.length)];
+ return goGoal(u,x,z,action);
+}
+function goHall(u,action){const[x,z]=hallTile();return goGoal(u,x,z,action||"idle");}
+function fightTarget(u,foe,dt){
+ const T=TYPES[u.type],bd=dist2(u,foe);
+ if(bd<=T.range){
+  u.path=null;
+  if(u.cd<=0)attackUnit(u,foe);
+ }else{
+  u.repathT-=dt;
+  if(!u.path||u.pathI>=u.path.length||u.repathT<=0){
+   u.repathT=0.7;
+   if(!setPath(u,Math.round(foe.x),Math.round(foe.z))){u.target=null;u.decideT=0.5;}
+  }
+  moveAlong(u,dt);
+ }
 }
 function updateDisciple(u,dt){
  if(u.held||u.dead)return;
- u.cd-=dt;u.healCd-=dt;if(u.slapT>0)u.slapT-=dt;
+ u.cd-=dt;u.healCd-=dt;u.repathT-=dt;
+ if(u.slapT>0)u.slapT-=dt;
+ if(u.unpaidT>0)u.unpaidT-=dt;
+ if(u.poisonT>0){u.poisonT-=dt;u.hp-=u.poisonDps*dt;
+  if(u.hp<=0){u.hp=1;damage(u,2,null);if(u.dead)return;}}
+ u.hunger=Math.max(0,u.hunger-dt*0.42);
+ u.energy=Math.max(0,u.energy-dt*0.34);
+ const foeNear=nearestEnemy(u,G.enemies);
+ if(u.hunger>25&&foeNear.bd>=4)u.hp=Math.min(u.maxhp,u.hp+dt*0.7);
  const T=TYPES[u.type];
- // healer
+ // healer: heal first, flee if foe close, weak self-defence
  if(T.healer){
-  const hurt=G.units.filter(a=>a!==u&&a.hp<a.maxhp*0.92).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
-  if(hurt){
-   if(dist2(u,hurt)>T.range*0.8){if(!u.path||u.pathI>=u.path.length)setPath(u,Math.round(hurt.x),Math.round(hurt.z));moveAlong(u,dt);}
-   else if(u.healCd<=0){u.healCd=T.cd;const amt=Math.min(56,hurt.maxhp*0.10);
-    hurt.hp=Math.min(hurt.maxhp,hurt.hp+amt);u.animT=0.6;burst(hurt.x,hurt.z,0x37d67a,6);
-    floatText(hurt.x,2.5,hurt.z,"💚 +"+Math.round(amt),"#2e7d32");}
-   return;
-  }
- }
- // combat: engage nearest enemy if wave fighting or enemy close
- const{best:foe,bd}=nearestEnemy(u,G.enemies);
- if(foe&&(G.waveState==="fight"||bd<7)&&u.type!=="zayi"||foe&&bd<2.2){
-  if(bd>T.range){if(!u.path||u.pathI>=u.path.length||Math.random()<dt*0.7)
-     setPath(u,Math.round(foe.x),Math.round(foe.z));moveAlong(u,dt);}
-  else if(u.cd<=0){u.cd=T.cd;u.animT=0.35;u.mesh.userData.weap.rotation.x=-1.6;
-   if(u.type==="dushi")floatText(foe.x,2.4,foe.z,"毒！","#9b30d9");
-   damage(foe,u.atk,u);}
-  return;
- }
- // digging (zayi mainly, others help if idle)
- if(G.marked.size&&(u.type==="zayi"||u.type==="waimen")){
-  if(!u.digTarget||!G.marked.has(key(u.digTarget[0],u.digTarget[1]))){
-   let bestK=null,bd2=1e9;
-   G.marked.forEach((v,k)=>{const[x,z]=k.split(",").map(Number);
-    const claimed=G.units.some(a=>a!==u&&a.digTarget&&a.digTarget[0]===x&&a.digTarget[1]===z);
-    if(claimed)return;const d=Math.hypot(x-u.x,z-u.z);if(d<bd2){bd2=d;bestK=[x,z];}});
-   u.digTarget=bestK;u.digT=0;u.path=null;
-  }
-  if(u.digTarget){
-   const[tx,tz]=u.digTarget,d=Math.hypot(tx-u.x,tz-u.z);
-   if(d>1.35){
-    if(!u.path||u.pathI>=u.path.length){
-     // path to an open neighbour
-     let ok=false;
-     for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){
-      if(isOpen(tx+dx,tz+dz)&&setPath(u,tx+dx,tz+dz)){ok=true;break;}}
-     if(!ok){u.digTarget=null;return;}
-    }
+  const hurt=injuredAlly(u,G.units,11);
+  const inCombat=foeNear.bd<10;
+  if(hurt&&(inCombat||hurt.hp/hurt.maxhp<0.75)){
+   if(dist2(u,hurt)<=T.range){u.path=null;u.goalAction=null;
+    if(u.healCd<=0)castHeal(u,hurt);}
+   else{
+    if(!u.path||u.pathI>=u.path.length||u.repathT<=0){
+     u.repathT=0.7;setPath(u,Math.round(hurt.x),Math.round(hurt.z));}
     moveAlong(u,dt);
-   }else{
-    u.mesh.rotation.y=Math.atan2(tx-u.x,tz-u.z);
-    u.mesh.userData.weap.rotation.x=Math.sin(G.time*7)*0.9;
-    const base=G.tiles[tz][tx].t==="silver"?5.45:3.64;
-    u.digT+=dt*digSpeedMul();
-    if(u.digT>=base){const t2=u.digTarget;u.digTarget=null;u.digT=0;u.path=null;finishDig(t2[0],t2[1]);}
    }
    return;
   }
- }
- // idle wander near hall / train
- if(!u.path||u.pathI>=u.path.length){
-  if(Math.random()<dt*0.25)setPath(u,12+Math.floor(Math.random()*6),8+Math.floor(Math.random()*5));
- }
- moveAlong(u,dt);
- if(roomCount("train")>=4&&Math.random()<dt*0.004&&u.level<9){
-  u.level++;u.maxhp+=16;u.hp=Math.min(u.maxhp,u.hp+30);u.atk+=2;
-  floatText(u.x,2.5,u.z,TYPES[u.type].name+" 練功升級 Lv"+u.level,"#3a6fd8");}
-}
-function updateEnemy(u,dt){
- if(u.dead)return;
- u.cd-=dt;u.healCd-=dt;
- const T=TYPES[u.type];
- if(T.healer){
-  const hurt=G.enemies.filter(a=>a!==u&&a.hp<a.maxhp*0.92).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
-  if(hurt&&G.enemies.length>1){
-   if(dist2(u,hurt)>T.range*0.8){if(!u.path||u.pathI>=u.path.length)setPath(u,Math.round(hurt.x),Math.round(hurt.z),true);moveAlong(u,dt);}
-   else if(u.healCd<=0){u.healCd=T.cd;u.animT=0.6;hurt.hp=Math.min(hurt.maxhp,hurt.hp+Math.min(56,hurt.maxhp*0.10));
-    floatText(hurt.x,2.5,hurt.z,"💛 治療","#b8860b");}
-   return;
+  if(foeNear.best&&foeNear.bd<1.7){
+   if(foeNear.bd<1.0&&u.cd<=0)attackUnit(u,foeNear.best);
+   else if(!u.goalAction||u.goalAction==="idle"){if(goHall(u,"flee"))say(u,"教主救我！");}
   }
  }
- const{best:foe,bd}=nearestEnemy(u,G.units);
- const fireDist=Math.hypot(u.x-14.5,u.z-10);
- if(foe&&bd<3.2){
-  if(bd>T.range){if(!u.path||u.pathI>=u.path.length)setPath(u,Math.round(foe.x),Math.round(foe.z),true);moveAlong(u,dt);}
-  else if(u.cd<=0){u.cd=T.cd;u.animT=0.35;u.mesh.userData.weap.rotation.x=-1.6;damage(foe,u.atk,u);}
-  return;
+ // combat decision
+ if(u.type==="zayi"){
+  if(foeNear.best&&foeNear.bd<1.7){
+   if(foeNear.bd<1.1){fightTarget(u,foeNear.best,dt);return;}
+   if(u.goalAction!=="flee"&&goHall(u,"flee"))say(u,"正派來了，快跑！");
+  }
+ }else if(!T.healer&&foeNear.best&&foeNear.bd<9){
+  u.target=foeNear.best;
  }
- if(fireDist<2.1){
-  if(u.cd<=0){u.cd=T.cd;G.fire-=u.atk;floatText(14.5,3.4,10,"聖火 -"+u.atk,"#c22e1c");
-   if(G.fire<=0){G.fire=0;gameOver(false);}}
-  return;
+ if(u.target&&!T.healer){
+  if(u.target.dead||!G.enemies.includes(u.target))u.target=null;
+  else{
+   fightTarget(u,u.target,dt);
+   u.decideT-=dt;
+   if(u.decideT<=0){u.decideT=1.2;
+    if(dist2(u,u.target)>10)u.target=null;}
+   if(u.target)return;
+  }
  }
- // advance to fire, digging through rock if needed
- if(!u.path||u.pathI>=u.path.length){
-  if(!setPath(u,14,10,true)&&!setPath(u,15,9,true))return;
+ // arrive & act
+ if(u.goalAction&&(!u.path||u.pathI>=u.path.length)){
+  const act=u.goalAction;
+  if(act==="dig"&&u.digTarget){
+   const[tx,tz]=u.digTarget,t=G.tiles[tz][tx];
+   if((t.t!=="rock"&&t.t!=="silver")||!G.marked.has(key(tx,tz))){
+    u.goalAction=null;u.digTarget=null;u.decideT=0;
+   }else{
+    u.mesh.rotation.y=Math.atan2(tx-u.x,tz-u.z);
+    u.actT+=dt*0.55*digSpeedMul()*(u.slapT>0?1.8:1);
+    if(u.actT>=(t.t==="silver"?3.0:2.0)){
+     u.actT=0;u.goalAction=null;u.digTarget=null;u.decideT=0;finishDig(u,tx,tz);
+    }
+    return;
+   }
+  }else if(act==="deposit"){
+   if(u.carry>0){
+    const put=Math.max(0,Math.min(u.carry,G.silverCap-G.silver));
+    G.silver+=put;
+    floatText(u.x,2.4,u.z,put>0?"+"+put+" 銀":"藏寶閣滿了！","#b87a1e");
+    if(put<u.carry)msg("銀子到上限了！蓋「藏寶閣」可以提高上限。");
+    u.carry=0;sfx("coin");updateHUD();
+   }
+   u.goalAction=null;u.decideT=0;
+  }else if(act==="eat"){
+   u.hunger=Math.min(100,u.hunger+30*dt);
+   u.hp=Math.min(u.maxhp,u.hp+4*dt);
+   if(u.hunger>=97){u.goalAction=null;u.decideT=0;say(u,"吃飽了！");}
+   return;
+  }else if(act==="sleep"){
+   u.energy=Math.min(100,u.energy+22*dt);
+   u.hp=Math.min(u.maxhp,u.hp+5*dt);
+   if(u.energy>=97){u.goalAction=null;u.decideT=0;}
+   return;
+  }else if(act==="train"){
+   u.xp+=dt*2.2;
+   if(u.xp>=26*u.level&&u.level<6){
+    u.xp=0;u.level++;u.maxhp+=16;u.hp=Math.min(u.maxhp,u.hp+30);u.atk+=2;
+    floatText(u.x,2.6,u.z,"升級 Lv"+u.level+"！","#3d7a1e");say(u,"功力大增！");sfx("level");
+   }
+   u.wanderT-=dt;
+   if(u.wanderT<=0){u.wanderT=6+Math.random()*5;u.goalAction=null;u.decideT=0;}
+   return;
+  }else{
+   u.wanderT-=dt;
+   if(u.wanderT<=0){u.wanderT=2.5+Math.random()*3;u.goalAction=null;u.decideT=0;}
+  }
+ }
+ if(u.path&&u.pathI<u.path.length){moveAlong(u,dt);return;}
+ // decide next
+ u.decideT-=dt;
+ if(u.decideT>0)return;
+ u.decideT=0.8;
+ if(u.hunger<38&&roomCount("canteen")>=1&&goRoom(u,"canteen","eat"))return;
+ if(u.energy<32&&roomCount("dorm")>=1&&goRoom(u,"dorm","sleep"))return;
+ if(u.type==="zayi"){
+  if(u.carry>0){
+   if(goRoom(u,"vault","deposit")||goHall(u,"deposit"))return;
+  }
+  let best=null,bd=1e9;
+  G.marked.forEach((v,k)=>{
+   const[x,z]=k.split(",").map(Number);
+   const claimed=G.units.some(a=>a!==u&&a.digTarget&&a.digTarget[0]===x&&a.digTarget[1]===z);
+   const d=Math.hypot(x-u.x,z-u.z)+(claimed?100:0);
+   if(d<bd){bd=d;best=[x,z];}
+  });
+  if(best){
+   let ok=false;
+   const dirs=[[1,0],[-1,0],[0,1],[0,-1]].sort((a,b)=>
+    Math.hypot(best[0]+a[0]-u.x,best[1]+a[1]-u.z)-Math.hypot(best[0]+b[0]-u.x,best[1]+b[1]-u.z));
+   for(const[dx,dz]of dirs){
+    if(isOpen(best[0]+dx,best[1]+dz)&&goGoal(u,best[0]+dx,best[1]+dz,"dig")){ok=true;break;}
+   }
+   if(ok){u.digTarget=best;u.actT=0;return;}
+  }
+  u.digTarget=null;goHall(u,"idle");return;
+ }
+ if(roomCount("train")>=1&&goRoom(u,"train","train"))return;
+ goHall(u,"idle");
+}
+function enemyAdvance(u,tx,tz,dt){
+ u.repathT-=dt;
+ if(!u.path||u.pathI>=u.path.length||u.repathT<=0){
+  u.repathT=0.9;setPath(u,tx,tz,true);
  }
  const next=u.path&&u.path[u.pathI];
  if(next&&!isOpen(next[0],next[1])){
   const d=Math.hypot(next[0]-u.x,next[1]-u.z);
-  if(d<1.4){u.digT=(u.digT||0)+dt;u.mesh.userData.weap.rotation.x=Math.sin(G.time*6)*0.8;
-   if(u.digT>3.2){u.digT=0;G.tiles[next[1]][next[0]].t="open";rebuildTiles();u.path=null;}}
-  else moveAlong(u,dt);
+  if(d<1.4){
+   u.digT=(u.digT||0)+dt;
+   if(u.digT>=3.6){
+    u.digT=0;G.tiles[next[1]][next[0]].t="open";
+    G.marked.delete(key(next[0],next[1]));
+    floatText(next[0],2.2,next[1],"轟！","#7a6f5c");
+    rebuildTiles();u.path=null;
+   }
+  }else moveAlong(u,dt);
  }else moveAlong(u,dt);
+}
+function updateEnemy(u,dt){
+ if(u.dead)return;
+ u.cd-=dt;u.healCd-=dt;u.repathT-=dt;
+ if(u.poisonT>0){u.poisonT-=dt;u.hp-=u.poisonDps*dt;
+  if(u.hp<=0){u.hp=1;damage(u,2,null);if(u.dead)return;}}
+ const T=TYPES[u.type];
+ if(T.healer){
+  const allies=G.enemies.filter(a=>a!==u&&a.type!=="baicao");
+  if(allies.length){
+   const hurt=injuredAlly(u,G.enemies,11);
+   const follow=hurt||allies.reduce((a,b)=>dist2(u,a)<=dist2(u,b)?a:b);
+   const d=dist2(u,follow),want=hurt?T.range:2.4;
+   if(hurt&&d<=T.range){
+    u.path=null;
+    if(u.healCd<=0)castHeal(u,hurt);
+   }else if(d>want){
+    enemyAdvance(u,Math.round(follow.x),Math.round(follow.z),dt);
+   }else{
+    u.path=null;u.mesh.rotation.y=Math.atan2(follow.x-u.x,follow.z-u.z);
+   }
+   return;
+  }
+ }
+ let target=(u.target&&!u.target.dead&&G.units.includes(u.target)&&!u.target.held&&u.target.type!=="jiaozhu")?u.target:null;
+ if(target&&dist2(u,target)>5)target=null;
+ if(!target){
+  const near=nearestEnemy(u,G.units.filter(a=>!a.held&&a.type!=="jiaozhu"));
+  if(near.bd<3.4)target=near.best;
+ }
+ u.target=target;
+ const gx=target?target.x:FIREX,gz=target?target.z:FIREZ;
+ const range=target?T.range:1.7;
+ if(Math.hypot(u.x-gx,u.z-gz)<=range){
+  u.path=null;
+  if(u.cd<=0){
+   if(target)attackUnit(u,target);
+   else{
+    u.cd=1;u.animT=0.35;G.fire-=u.atk;
+    floatText(FIREX,3.6,FIREZ,"聖火 -"+u.atk,"#c0392b");sfx("hit");
+    if(Math.random()<0.25)say(u,"熄滅聖火！");
+    if(G.fire<=0){G.fire=0;gameOver(false);}
+   }
+  }
+  return;
+ }
+ enemyAdvance(u,Math.floor(gx),Math.floor(gz),dt);
 }
 function startWave(early){
  G.wave++;G.waveState="fight";
- if(early){const bonus=Math.min(120,Math.max(0,Math.floor(G.waveTimer)-20));
-  G.silver=Math.min(G.silverCap,G.silver+bonus);
-  if(bonus>0)floatText(14.5,4,10,"提前迎戰獎勵 +"+bonus+" 銀","#b8860b",true);}
- const comp=WAVES[G.wave-1];
- comp.forEach((t,i)=>{setTimeout(()=>{if(!G.over)spawnUnit(t,"enemy",13.5+(i%3),-0.8-Math.floor(i/3)*0.9);},i*650);});
- msg("第 "+G.wave+" 波正派殺到山門！守住聖火！");
+ G.spawnQueue=[...WAVES[G.wave-1]];G.spawnT=0.5;
+ if(early){
+  const bonus=Math.min(120,Math.floor(G.waveTimer));
+  if(bonus>0){G.silver+=bonus;
+   floatText(FIREX,4.2,FIREZ,"提前迎戰 +"+bonus+" 銀","#b87a1e");}
+ }
+ msg("第 "+G.wave+" 波來襲："+WAVE_NAMES[G.wave-1]+"！正派從上方山門殺進來了！");
+ sfx("horn");
+ G.units.forEach(u=>{if(u.type!=="zayi"&&Math.random()<0.5)say(u,"保護聖火！");});
  updateHUD();
 }
 function waveCleared(){
  if(G.wave>=5){G.waveState="done";gameOver(true);return;}
  G.waveState="prep";G.waveTimer=105;
- G.silver=Math.min(G.silverCap,G.silver+80);
+ G.silver+=80;
  G.fire=Math.min(G.fireMax,G.fire+40);
- msg("打退第 "+G.wave+" 波！獎勵 80 銀、聖火回復 40。下一波 105 秒後到。");
+ msg("打退第 "+G.wave+" 波！繳獲 80 銀，聖火回復少許。下一波 105 秒後來襲，趁現在擴建總壇。");
+ sfx("win");
+ G.units.forEach(u=>{if(Math.random()<0.4)say(u,"教主威武！");});
  updateHUD();
 }
+function fmtTime(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");}
 function gameOver(win){
  if(G.over)return;G.over=true;
- $("endtitle").textContent=win?"🎉 總壇守住了！":"🔥 聖火熄滅…";
- $("endtext").textContent=win?"教主大人威武！五波正派全數退散，魔教威震江湖！":"教主大人，聖火被正派熄滅了。再整旗鼓，重守一次！";
+ $("endtitle").textContent=win?"聖火長明，教主威武！":"聖火熄滅了……";
+ $("endtext").textContent=win?
+  "正派五波全數退敗！用時 "+fmtTime(G.time)+"，擊退 "+G.kills+" 名正派，聖火還剩 "+Math.ceil(G.fire)+" 血。魔教威震江湖！":
+  "總壇撐到第 "+G.wave+" 波，擊退 "+G.kills+" 名正派，用時 "+fmtTime(G.time)+"。教主大人，留得青山在，再來一次吧！";
  $("endbox").style.display="flex";
+ sfx(win?"win":"lose");
 }
 function recruitTick(dt){
- const rules=[
-  ["waimen",()=>unlockedWaimen(),4,16],
-  ["daoke",()=>roomCount("library")>=4&&roomCount("train")>=4,2,24],
-  ["dushi",()=>roomCount("library")>=8,2,30],
-  ["shengnv",()=>roomCount("library")>=6&&roomCount("train")>=4,2,30]
- ];
- for(const[type,cond,cap,interval]of rules){
-  if(cond()&&countType(type)<cap){
-   G.recruitT[type]=(G.recruitT[type]||0)+dt;
-   if(G.recruitT[type]>=interval){G.recruitT[type]=0;
-    spawnUnit(type,"player",13+Math.random()*3,9+Math.random()*2);
-    msg(TYPES[type].name+" 投靠總壇！（現有 "+countType(type)+" 名）");updateHUD();}
-  }else G.recruitT[type]=0;
+ G.recruitT-=dt;
+ if(G.recruitT>0)return;
+ G.recruitT=16;
+ if(G.units.filter(u=>u.type!=="jiaozhu").length>=14)return;
+ let type=null;
+ if(countType("waimen")<4&&roomCount("dorm")>=4&&roomCount("canteen")>=4)type="waimen";
+ else if(countType("daoke")<3&&roomCount("library")>=4&&roomCount("train")>=4)type="daoke";
+ else if(countType("dushi")<2&&roomCount("library")>=8&&roomCount("train")>=4)type="dushi";
+ else if(countType("shengnv")<2&&roomCount("library")>=6&&roomCount("train")>=4)type="shengnv";
+ else if(countType("zayi")<5&&roomCount("dorm")>=8&&roomCount("canteen")>=4)type="zayi";
+ if(!type)return;
+ const[hx,hz]=hallTile();
+ const u=spawnUnit(type,"player",hx,hz);
+ say(u,"拜見教主！");
+ floatText(u.x,2.7,u.z,TYPES[type].name+"來投靠！","#2e7d32");
+ msg(u.name+"（"+TYPES[type].name+"）來投靠魔教了！目前弟子 "+G.units.filter(a=>a.type!=="jiaozhu").length+" 人。");
+ sfx("level");updateHUD();
+}
+function salaryTick(dt){
+ G.salaryT-=dt;
+ if(G.salaryT>0)return;
+ G.salaryT=60;
+ const disciples=G.units.filter(u=>u.type!=="jiaozhu");
+ const total=disciples.reduce((s,u)=>s+(TYPES[u.type].salary||0),0);
+ if(G.silver>=total){
+  G.silver-=total;
+  floatText(FIREX,3.8,FIREZ,"發俸祿 -"+total+" 銀","#7a6f5c");
+ }else{
+  disciples.forEach(u=>{u.unpaidT=45;
+   if(Math.random()<0.5)say(u,["俸祿呢？","教主，銀子……","沒錢買酒了"][Math.floor(Math.random()*3)]);});
+  msg("銀子不夠發俸祿，弟子們不開心、動作變慢了！快去挖銀礦。");
  }
+ updateHUD();
 }
 
 // ---------- day/night + music ----------
@@ -1121,19 +1400,23 @@ const tracks={day:new Audio("assets/Jianghu_Main_Theme.mp3"),
 Object.values(tracks).forEach(a=>{a.loop=true;a.volume=0;a.preload="auto";});
 let musicOn=true,curTrack=null;
 function dayPhase(){
- const t=G.dayT%240;
- if(t<100)return{name:"☀️ 白天",night:0};
- if(t<120)return{name:"🌇 黃昏",night:(t-100)/20};
- if(t<220)return{name:"🌙 晚上",night:1};
- return{name:"🌅 黎明",night:1-(t-220)/20};
+ const t=((G.dayT%240)+240)%240,sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+ if(t<100)return{name:"☀️ 白天",night:0,pos:t};
+ if(t<120)return{name:"🌇 黃昏",night:sm((t-100)/20),pos:t};
+ if(t<220)return{name:"🌙 晚上",night:1,pos:t};
+ return{name:"🌅 黎明",night:1-sm((t-220)/20),pos:t};
 }
 function updateDayNight(dt){
- if(G.waveState!=="fight"||G.forcedDay)G.dayT+=dt;
- const inTerritory=G.enemies.some(e=>G.playerOpen.has(key(Math.round(e.x),Math.round(e.z))));
- if(inTerritory&&!G.forcedDay){G.forcedDay=true;msg("敵人踏入總壇勢力範圍，天光大亮！");}
+ if(G.waveState!=="fight")G.dayT+=dt;
+ const inTerritory=G.enemies.some(e=>G.playerOpen.has(key(Math.floor(e.x),Math.floor(e.z))));
+ if(inTerritory&&!G.forcedDay){G.forcedDay=true;
+  msg("敵人踏入我們的勢力範圍，天亮了！白天迎戰，正派無所遁形！");
+  floatText(FIREX,4.4,FIREZ,"☀️ 敵入勢力範圍，天亮了！","#b8860b",true);}
  if(!inTerritory)G.forcedDay=false;
  const ph=dayPhase();let night=G.forcedDay?0:ph.night;
- $("dayinfo").textContent=(G.forcedDay?"☀️ 白天（敵入總壇）":ph.name)+(curTrack?"・🎵 "+({day:"江湖主題曲",battle:"戰鬥曲",night:"水墨夜晚曲"}[curTrack]):"");
+ $("dayinfo").textContent=G.forcedDay?"☀️ 白天（敵入勢力範圍）":ph.name;
+ $("dayfill").style.width=(ph.pos/240*100)+"%";
+ $("trackinfo").textContent="🎵 "+({day:"江湖主題曲",battle:"戰鬥曲",night:"水墨夜晚曲"}[G.waveState==="fight"?"battle":night>=0.5?"night":"day"]);
  const dayBg=new THREE.Color(0xf3ead8),nightBg=new THREE.Color(0x1d2738),duskBg=new THREE.Color(0xf0c9a0);
  let bg=dayBg.clone().lerp(nightBg,night);
  if(ph.name.includes("黃昏")&&!G.forcedDay)bg.lerp(duskBg,0.45);
@@ -1143,12 +1426,12 @@ function updateDayNight(dt){
  markers.forEach((m,i)=>{m.position.y=m.userData.baseY+Math.sin(G.time*3+i)*0.12;
   m.rotation.y=G.time*1.6+i;const s=1+night*0.45;m.scale.setScalar(s);});
  // music desired
- const want=!G.started?null:(G.waveState==="fight"?"battle":(night>0.55?"night":"day"));
+ const want=!G.started?null:(G.waveState==="fight"?"battle":(night>=0.5?"night":"day"));
  if(want!==curTrack){curTrack=want;
   Object.entries(tracks).forEach(([k,a])=>{if(k===want&&musicOn)a.play().catch(()=>{});});}
  const vol=$("vol").value/100;
  Object.entries(tracks).forEach(([k,a])=>{
-  const target=(musicOn&&k===curTrack)?Math.min(1,vol)*0.85:0;
+  const target=(musicOn&&k===curTrack)?Math.min(1,0.8*vol):0;
   a.volume+=(target-a.volume)*Math.min(1,dt*1.6);
   if(a.volume<0.01&&k!==curTrack&&!a.paused)a.pause();
  });
@@ -1156,15 +1439,24 @@ function updateDayNight(dt){
 // ---------- input ----------
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 let tool="dig",camMode=false,heldUnit=null;
+const TOOL_HINTS={
+ dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.5 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 10 格，放開結束。每挖完一格有 5% 機率挖到寶箱，點寶箱開箱（每箱 1~2 種獎勵）！",
+ build:"先挖出空地，再選房間點地面建造（按格計價，可拖曳連蓋）。挖礦廠每格讓全體挖礦速度 +12%（上限 +120%）。",
+ hand:"點弟子抓起來，再點地面放下——把高手丟到戰場最前線！",
+ slap:"點弟子賞一巴掌：拍飛轉圈冒星星，短時間動作加快。",
+ demo:"點已蓋的房間拆除，退回一半銀子。"};
+function setToolHint(){$("toolhint").textContent=TOOL_HINTS[tool];}
 document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>{
  tool=b.dataset.tool;G.tool=tool;
  document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("on",x===b));
  $("rooms").style.display=tool==="build"?"flex":"none";
+ setToolHint();
 });
 const roomsEl=$("rooms");
 Object.entries(ROOMS).forEach(([k,R])=>{
  const b=document.createElement("button");b.className="room"+(k==="dorm"?" on":"");
- b.innerHTML='<span class="dot" style="background:'+R.css+'"></span>'+R.name+" "+R.cost+" 銀/格<small>"+R.desc+"</small>";
+ b.dataset.room=k;b.style.borderTopColor=R.css;
+ b.innerHTML='<span class="dot" style="background:'+R.css+'"></span>'+R.glyph+"・"+R.name+" "+R.cost+"銀/格<small>"+R.desc+"（已有 <span data-roomcount>0</span> 格）</small>";
  b.onclick=()=>{G.roomSel=k;document.querySelectorAll(".room").forEach(x=>x.classList.remove("on"));b.classList.add("on");};
  roomsEl.appendChild(b);
 });
@@ -1190,20 +1482,25 @@ function pick(ev){
 }
 function tapAction(ev){
  const p=pick(ev);
- if(p.chest){openChest(p.chest);return;}
+ if(p.chest&&!p.chest.opened){openChest(p.chest);return;}
  if(p.drop){pickupDrop(p.drop);return;}
  if(tool==="slap"){
-  const u=p.unit&&p.unit.side==="player"?p.unit:nearestEnemy({x:p.tile?p.tile.x:14,z:p.tile?p.tile.z:10},G.units).best;
-  if(u){u.slapT=4;u.mesh.rotation.z=0.6;setTimeout(()=>u.mesh.rotation.z=0,350);
-   floatText(u.x,2.8,u.z,"教主饒命！⭐","#b3311f",true);msg("賞了"+TYPES[u.type].name+"一巴掌，速度提升！");}
+  const u=p.unit&&p.unit.side==="player"&&p.unit.type!=="jiaozhu"?p.unit:
+   nearestEnemy({x:p.tile?p.tile.x:14,z:p.tile?p.tile.z:10},G.units.filter(a=>a.type!=="jiaozhu")).best;
+  if(u&&dist2(u,{x:p.tile?p.tile.x:u.x,z:p.tile?p.tile.z:u.z})<2.5){
+   u.slapT=9;u.spinT=0.7;u.starsT=1.6;
+   u.x=Math.max(0.5,Math.min(W-0.5,u.x+(Math.random()-0.5)*0.5));
+   say(u,["教主饒命！","哎喲！我這就去幹活！","教主神掌！","小的知錯了！"][Math.floor(Math.random()*4)]);
+   floatText(u.x,3,u.z,"⭐⭐⭐","#b8860b",true);sfx("slap");describeUnit(u);}
   return;
  }
  if(tool==="hand"){
   if(heldUnit){const t=p.tile;if(t&&isOpen(t.x,t.z)){heldUnit.x=t.x;heldUnit.z=t.z;heldUnit.path=null;
-    heldUnit.held=false;heldUnit.mesh.position.y=0.1;msg("把"+TYPES[heldUnit.type].name+"丟到戰場！");heldUnit=null;}
-   else msg("要丟在挖通的空地上。");return;}
-  if(p.unit&&p.unit.side==="player"){heldUnit=p.unit;heldUnit.held=true;heldUnit.mesh.position.y=1.6;
-   msg("抓起"+TYPES[heldUnit.type].name+"，點空地丟下。");}
+    heldUnit.goalAction=null;heldUnit.decideT=0;heldUnit.target=null;
+    heldUnit.held=false;heldUnit.mesh.position.y=0.1;say(heldUnit,"教主英明！");describeUnit(heldUnit);heldUnit=null;}
+   else msg("那裡是岩壁，弟子放不下去，點一塊空地吧。");return;}
+  if(p.unit&&p.unit.side==="player"&&p.unit.type!=="jiaozhu"){heldUnit=p.unit;heldUnit.held=true;heldUnit.path=null;heldUnit.goalAction=null;
+   heldUnit.mesh.position.y=1.6;say(heldUnit,"哇——！");describeUnit(heldUnit);}
   return;
  }
  if(!p.tile)return;
@@ -1216,38 +1513,45 @@ function tapAction(ev){
   }else msg("這裡已經挖通了。");
  }
  if(tool==="build"){
-  if(t.room){msg("這格已經是"+ROOMS[t.room].name+"。");return;}
-  if(t.t==="hall"||t.t==="gate"){msg("大廳與山門不能蓋房。");return;}
-  if(!isOpen(x,z)){msg("要先挖通才能蓋房。");return;}
+  if(t.room||t.t==="hall"||t.t==="gate"||!isOpen(x,z))return;
+  if(Math.abs(x+0.5-FIREX)<1&&Math.abs(z+0.5-FIREZ)<1)return;
   const R=ROOMS[G.roomSel];
-  if(G.silver<R.cost){msg("銀子不夠！"+R.name+"需要 "+R.cost+" 銀。");return;}
-  G.silver-=R.cost;t.room=G.roomSel;rebuildTiles();updateHUD();
-  msg("蓋好"+R.name+"一格（"+roomCount(G.roomSel)+" 格）。");
+  if(G.silver<R.cost){msg("銀子不夠蓋"+R.name+"（每格 "+R.cost+" 銀）！先挖銀礦。");return;}
+  G.silver-=R.cost;t.room=G.roomSel;G.playerOpen.add(key(x,z));
+  sfx("coin");rebuildTiles();updateHUD();
  }
  if(tool==="demo"){
-  if(t.room){msg("拆除"+ROOMS[t.room].name+"。");t.room=null;rebuildTiles();updateHUD();}
-  else msg("這格沒有建築。");
+  if(t.room){const refund=Math.floor(ROOMS[t.room].cost/2);G.silver+=refund;
+   floatText(x,2.2,z,"拆除 +"+refund+" 銀","#7a6f5c");
+   t.room=null;rebuildTiles();updateHUD();}
  }
 }
-let pointers=new Map(),downInfo=null,longTimer=null,longActive=false,longCount=0,pinchD=0;
+let pointers=new Map(),downInfo=null,longTimer=null,longActive=false,longCount=0,pinchD=0,gesture=null,digPaint="mark",digVisited=new Set(),spaceDown=false,painting=false;
 canvas.addEventListener("pointerdown",ev=>{
  canvas.setPointerCapture(ev.pointerId);
  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
- if(pointers.size===2){const a=[...pointers.values()];pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);clearLong();}
+ if(pointers.size===2){const a=[...pointers.values()];
+  gesture={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),ang:Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x),
+   mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2};
+  longActive=false;clearLong();downInfo=null;return;}
  downInfo={x:ev.clientX,y:ev.clientY,t:performance.now(),button:ev.button};
- if(tool==="dig"&&pointers.size===1&&ev.button===0){
+ if(G.started&&!G.over&&pointers.size===1&&ev.button===0&&(tool==="build"||tool==="demo")&&!camMode){
+  painting=true;tapAction(ev);
+ }
+ if(tool==="dig"&&pointers.size===1&&ev.button===0&&!camMode){
   const p=pick(ev);
   if(p.tile&&(G.tiles[p.tile.z][p.tile.x].t==="rock"||G.tiles[p.tile.z][p.tile.x].t==="silver")){
+   digPaint=G.marked.has(key(p.tile.x,p.tile.z))?"unmark":"mark";digVisited=new Set();
    const ring=$("longring");ring.style.display="flex";
    ring.style.left=(ev.clientX-wrap.getBoundingClientRect().left)+"px";
-   ring.style.top=(ev.clientY-wrap.getBoundingClientRect().top-118)+"px";
+   ring.style.top=Math.max(44,ev.clientY-wrap.getBoundingClientRect().top-118)+"px";
    const t0=performance.now();
    longTimer=setInterval(()=>{
     const pct=Math.min(100,(performance.now()-t0)/5);
     ring.textContent=Math.floor(pct)+"%";
     ring.style.borderColor="rgba(179,49,31,"+(0.25+pct/140)+")";
     if(pct>=100){clearInterval(longTimer);longActive=true;longCount=0;
-     markDrag(p.tile.x,p.tile.z);ring.textContent="拖拉標記 1/10";}
+     markDrag(p.tile.x,p.tile.z);ring.textContent=longCount+"/10";}
    },30);
   }
  }
@@ -1255,53 +1559,69 @@ canvas.addEventListener("pointerdown",ev=>{
 function markDrag(x,z){
  const t=G.tiles[z]&&G.tiles[z][x];
  if(!t||(t.t!=="rock"&&t.t!=="silver"))return;
- if(G.marked.has(key(x,z)))return;
- if(longCount>=10)return;
- G.marked.set(key(x,z),true);longCount++;rebuildTiles();
- $("longring").textContent="拖拉標記 "+longCount+"/10";
+ if(digVisited.has(key(x,z))||longCount>=10)return;
+ digVisited.add(key(x,z));
+ if(digPaint==="mark")G.marked.set(key(x,z),true);else G.marked.delete(key(x,z));
+ longCount++;rebuildTiles();
+ $("longring").textContent=longCount+"/10";
 }
 function clearLong(){if(longTimer)clearInterval(longTimer);longTimer=null;$("longring").style.display="none";}
 canvas.addEventListener("pointermove",ev=>{
  const prev=pointers.get(ev.pointerId);if(!prev)return;
  const dx=ev.clientX-prev.x,dy=ev.clientY-prev.y;
  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
- if(pointers.size===2){
-  const a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
-  if(pinchD)cam.dist=Math.max(13,Math.min(46,cam.dist*pinchD/d));
-  pinchD=d;cam.yaw-=dx*0.004;applyCam();return;
+ if(pointers.size>=2&&gesture){
+  const a=[...pointers.values()];
+  const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+  const ang=Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x);
+  const mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2;
+  if(d>0&&gesture.d>0)cam.dist=Math.max(13,Math.min(52,cam.dist*gesture.d/d));
+  let da=ang-gesture.ang;
+  while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
+  cam.yaw+=da;
+  const sc=cam.dist/900;
+  cam.tx=Math.max(2,Math.min(27,cam.tx-((mx-gesture.mx)*Math.cos(cam.yaw)-(my-gesture.my)*Math.sin(cam.yaw))*sc));
+  cam.tz=Math.max(0,Math.min(19,cam.tz+((mx-gesture.mx)*Math.sin(cam.yaw)+(my-gesture.my)*Math.cos(cam.yaw))*sc));
+  gesture={d,ang,mx,my};camGoal=null;applyCam();return;
  }
  if(longActive){const p=pick(ev);if(p.tile)markDrag(p.tile.x,p.tile.z);return;}
- if(downInfo&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>14)clearLong();
- if(camMode||downInfo&&downInfo.button===2){cam.yaw-=dx*0.006;cam.pitch=Math.max(0.3,Math.min(1.4,cam.pitch+dy*0.005));applyCam();}
- else if(downInfo&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>24){
-  const s=cam.dist/900;
-  cam.tx=Math.max(2,Math.min(27,cam.tx-(dx*Math.cos(cam.yaw)-dy*Math.sin(cam.yaw))*s));
-  cam.tz=Math.max(0,Math.min(19,cam.tz+(dx*Math.sin(cam.yaw)+dy*Math.cos(cam.yaw))*s));
-  applyCam();
+ if(downInfo&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>18)clearLong();
+ if(painting&&(tool==="build"||tool==="demo")){tapAction(ev);return;}
+ if(camMode||spaceDown||(downInfo&&downInfo.button!==0)){
+  cam.yaw-=dx*0.0055;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+dy*0.004));
+  camGoal=null;applyCam();
  }
 });
 function endPointer(ev){
  pointers.delete(ev.pointerId);
+ if(pointers.size<2)gesture=null;
  const wasLong=longActive;longActive=false;clearLong();
- if(wasLong){msg("拖拉標記 "+longCount+" 格，雜役出發！");downInfo=null;return;}
- if(downInfo&&ev.button===0){
+ const wasPainting=painting;painting=false;
+ if(wasLong){
+  if(longCount>0)msg(digPaint==="mark"?"已標記 "+longCount+" 格挖掘，雜役會依序去挖。":"已取消 "+longCount+" 格挖掘標記。");
+  downInfo=null;return;
+ }
+ if(wasPainting){downInfo=null;return;}
+ if(downInfo&&ev.button===0&&!camMode){
   const moved=Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y);
-  if(moved<=18&&performance.now()-downInfo.t<600&&G.started&&!G.over)tapAction(ev);
+  if(moved<=18&&performance.now()-downInfo.t<500&&G.started&&!G.over)tapAction(ev);
  }
  downInfo=null;
 }
 canvas.addEventListener("pointerup",endPointer);
 canvas.addEventListener("pointercancel",endPointer);
 canvas.addEventListener("wheel",ev=>{ev.preventDefault();
- cam.dist=Math.max(13,Math.min(46,cam.dist*(ev.deltaY>0?1.1:0.9)));applyCam();},{passive:false});
+ cam.dist=Math.max(13,Math.min(52,cam.dist*Math.exp(ev.deltaY*0.0012)));camGoal=null;applyCam();},{passive:false});
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
-$("camL").onclick=()=>{cam.yaw+=0.45;applyCam();};
-$("camR").onclick=()=>{cam.yaw-=0.45;applyCam();};
-$("camIn").onclick=()=>{cam.dist=Math.max(13,cam.dist*0.82);applyCam();};
-$("camOut").onclick=()=>{cam.dist=Math.min(46,cam.dist*1.22);applyCam();};
-$("camFull").onclick=()=>{cam={yaw:0,pitch:0.92,dist:34,tx:14.5,tz:10};applyCam();};
+addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))spaceDown=true;});
+addEventListener("keyup",e=>{if(e.code==="Space")spaceDown=false;});
+$("camL").onclick=()=>{camGoal={...cam,yaw:cam.yaw-Math.PI/6};};
+$("camR").onclick=()=>{camGoal={...cam,yaw:cam.yaw+Math.PI/6};};
+$("camIn").onclick=()=>{camGoal={...cam,dist:Math.max(13,cam.dist*0.76)};};
+$("camOut").onclick=()=>{camGoal={...cam,dist:Math.min(52,cam.dist*1.3)};};
+$("camFull").onclick=()=>{camGoal={yaw:-Math.PI/4,pitch:0.73,dist:38,tx:14.5,tz:9.5};};
 $("camMode").onclick=e=>{camMode=!camMode;e.target.classList.toggle("on",camMode);
- msg(camMode?"鏡頭模式：拖曳旋轉視角。":"操作模式：點格子下指令。");};
+ msg(camMode?"鏡頭模式：單指拖曳旋轉視角。":"操作模式：點格子下指令。");};
 
 // ---------- comments (localStorage) ----------
 const LS_N="jiaozhu_notes",LS_H="jiaozhu_history";
@@ -1362,39 +1682,51 @@ $("saveHist").onclick=()=>{
  renderNotes();msg("已儲存成「"+title+"」，留言區清空。");
 };
 // ---------- controls ----------
-$("pauseBtn").onclick=e=>{G.paused=!G.paused;e.target.textContent=G.paused?"▶ 繼續":"⏸ 暫停";};
+$("pauseBtn").onclick=e=>{G.paused=!G.paused;e.target.textContent=G.paused?"▶ 繼續":"⏸ 暫停";$("pausebadge").style.display=G.paused&&G.started&&!G.over?"block":"none";};
 $("speedBtn").onclick=e=>{G.speed=G.speed===1?2:1;e.target.textContent=G.speed+"× 速度";};
 $("musicBtn").onclick=e=>{musicOn=!musicOn;e.target.textContent=musicOn?"🎵 音樂開":"🔇 音樂關";
  e.target.classList.toggle("on",musicOn);
  if(musicOn&&curTrack)tracks[curTrack].play().catch(()=>{});};
+$("sfxBtn").onclick=e=>{sfxOn=!sfxOn;e.target.textContent=sfxOn?"🔊 音效開":"🔇 音效關";
+ e.target.classList.toggle("on",sfxOn);if(sfxOn)sfx("level");};
 $("vol").oninput=e=>{$("volv").textContent=e.target.value+"%";};
 $("earlyBtn").onclick=()=>{if(G.waveState==="prep"&&G.started)startWave(true);};
 function restart(){
  [...G.units,...G.enemies].forEach(u=>scene.remove(u.mesh));
  G.chests.forEach(c=>scene.remove(c.mesh));G.drops.forEach(c=>scene.remove(c.mesh));
- const started=G.started;newGame();G.started=started;
+ (G.projectiles||[]).forEach(pr=>scene.remove(pr.mesh));
+ particles.forEach(pr=>scene.remove(pr.m));particles=[];
+ floaters.forEach(f=>f.el.remove());floaters=[];
+ heldUnit=null;
+ newGame();G.started=true;
  spawnInitial();rebuildTiles();updateHUD();
- $("endbox").style.display="none";
- msg("重新開局！先挖銀礦、蓋弟子房與膳堂。");
+ $("endbox").style.display="none";$("selected").textContent="";
+ $("pauseBtn").textContent="⏸ 暫停";$("speedBtn").textContent="1× 速度";
+ $("pausebadge").style.display="none";
+ camGoal={yaw:-Math.PI/4,pitch:0.73,dist:38,tx:14.5,tz:9.5};
+ msg("教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。");
 }
 $("restartBtn").onclick=restart;
 $("againBtn").onclick=restart;
 $("summonBtn").onclick=()=>{
- if(G.summonUsed||goalsDone()<7)return;
+ if(G.summonUsed||goalsDone()<7||G.over)return;
  G.summonUsed=true;
- const leader=spawnUnit("jiaozhu","player",14.5,11.6);
- G.leader=leader;G.leaderT=5;burst(14.5,11,0xf2c94c,34);
- floatText(14.5,4.2,11,"教主降臨！","#b3311f",true);
- msg("教主降臨 5 秒，範圍神功掃蕩正派！");updateHUD();
+ const leader=spawnUnit("jiaozhu","player",FIREX,FIREZ+1.8);
+ G.leader=leader;G.leaderT=5;burst(FIREX,FIREZ+1,0xf2c94c,34);
+ say(leader,"本座親自出手！");
+ floatText(FIREX,4.4,FIREZ+1.8,"👑 教主本尊降臨！","#b8860b",true);
+ msg("教主本尊降臨 5 秒！神功護體，正派速速退散！");
+ G.units.forEach(u=>{if(u!==leader&&Math.random()<0.6)say(u,"教主威武！");});
+ sfx("horn");sfx("win");updateHUD();
 };
 function spawnInitial(){
- spawnUnit("zayi","player",13.4,9.4);
- spawnUnit("zayi","player",15.6,9.4);
- spawnUnit("zayi","player",14.5,11.4);
+ spawnUnit("zayi","player",13.5,11.5);
+ spawnUnit("zayi","player",16.5,11.5);
+ spawnUnit("zayi","player",14.5,14.5);
 }
 $("startBtn").onclick=()=>{
  $("login").style.display="none";G.started=true;
- cam={yaw:0,pitch:0.78,dist:27,tx:14.5,tz:9.5};applyCam();
+ camGoal={yaw:-Math.PI/4,pitch:0.73,dist:38,tx:14.5,tz:9.5};
  msg("教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。");
  updateHUD();
 };
@@ -1406,22 +1738,63 @@ function loop(now){
  if(G.started&&!G.paused&&!G.over){
   dt*=G.speed;G.time+=dt;
   if(G.waveState==="prep"){G.waveTimer-=dt;if(G.waveTimer<=0)startWave(false);}
-  if(G.waveState==="fight"&&G.enemies.length===0&&G.time>2)waveCleared();
-  recruitTick(dt);
+  if(G.waveState==="fight"&&G.spawnQueue.length){
+   G.spawnT-=dt;
+   if(G.spawnT<=0){G.spawnT=1.6;const t=G.spawnQueue.shift();
+    const e=spawnUnit(t,"enemy",13.8+Math.random()*2.4,0.6);
+    if(TYPES[t].shout)say(e,TYPES[t].shout);}
+  }
+  if(G.waveState==="fight"&&G.enemies.length===0&&G.spawnQueue.length===0&&G.time>2)waveCleared();
+  if(!G.summonUsed&&!G.summonNotified&&goalsDone()>=7){
+   G.summonNotified=true;sfx("win");
+   msg("教主目標 1~7 全部完成！已解鎖「召喚教主」一次（降臨 5 秒），在下方教主目標區按鈕召喚！");
+  }
+  recruitTick(dt);salaryTick(dt);updateProjectiles(dt);
   [...G.units].forEach(u=>updateDisciple(u,dt));
   [...G.enemies].forEach(u=>updateEnemy(u,dt));
   if(G.leader){
-   G.leaderT-=dt;
-   G.leader.cd-=dt;
-   if(G.leader.cd<=0){G.leader.cd=0.5;
-    [...G.enemies].forEach(e=>{if(dist2(G.leader,e)<=8.5)damage(e,38,G.leader);});
-    burst(G.leader.x,G.leader.z,0xf2c94c,10);}
-   if(G.leaderT<=0){removeUnit(G.leader);G.leader=null;msg("教主功成身退。");}
+   G.leaderT-=dt;G.leader.cd-=dt;
+   const foe=nearestEnemy(G.leader,G.enemies);
+   if(foe.best){
+    if(foe.bd<=G.leader.range||foe.bd<=2.3){
+     G.leader.path=null;
+     G.leader.mesh.rotation.y=Math.atan2(foe.best.x-G.leader.x,foe.best.z-G.leader.z);
+     if(G.leader.cd<=0){
+      G.leader.cd=0.55;G.leader.animT=0.35;
+      floatText(foe.best.x,3,foe.best.z,"教主神功！","#a83226",true);
+      [...G.enemies].forEach(e=>{if(dist2(e,foe.best)<=2.3)
+       damage(e,G.leader.atk*(0.9+Math.random()*0.25),G.leader);});
+      burst(foe.best.x,foe.best.z,0xf2c94c,12);sfx("hit");
+     }
+    }else{
+     G.leader.repathT-=dt;
+     if(!G.leader.path||G.leader.pathI>=G.leader.path.length||G.leader.repathT<=0){
+      G.leader.repathT=0.6;
+      if(!setPath(G.leader,Math.round(foe.best.x),Math.round(foe.best.z),true)){
+       const d=foe.bd;
+       G.leader.x+=(foe.best.x-G.leader.x)/d*TYPES.jiaozhu.spd*dt;
+       G.leader.z+=(foe.best.z-G.leader.z)/d*TYPES.jiaozhu.spd*dt;
+       G.leader.walkPhase+=dt*11;
+      }
+     }
+     moveAlong(G.leader,dt);
+    }
+   }
+   if(G.leaderT<=0){
+    floatText(G.leader.x,3.4,G.leader.z,"教主回壇休息了","#b8860b",true);
+    removeUnit(G.leader);G.leader=null;msg("教主本尊功成身退，回壇休息了。");updateHUD();
+   }
   }
   updateDayNight(dt);
   hudT+=dt;if(hudT>0.4){hudT=0;updateHUD();}
  }else if(G.started){updateDayNight(0);}
  // visuals always
+ if(camGoal){
+  const k=Math.min(1,dt*3.2);
+  ["yaw","pitch","dist","tx","tz"].forEach(key2=>{cam[key2]+=(camGoal[key2]-cam[key2])*k;});
+  if(Math.abs(camGoal.dist-cam.dist)<0.05&&Math.abs(camGoal.yaw-cam.yaw)<0.005)camGoal=null;
+  applyCam();
+ }
  flame.scale.set(1+Math.sin(G.time*11)*0.12,1+Math.sin(G.time*13)*0.18,1);
  flame.rotation.y+=dt*2;
  embers.forEach(e=>{e.t+=dt*e.sp;if(e.t>2)e.t=0;
@@ -1441,6 +1814,10 @@ function loop(now){
    if(u.digTarget)ud.armR.rotation.x=Math.sin(G.time*7)*0.95-0.7;
    ud.head.rotation.y=moving?Math.sin(u.walkPhase*0.5)*0.08:Math.sin(G.time*0.8+u.id*2)*0.14;}
   if(u.animT>0)u.animT-=dt;
+  if(u.spinT>0){u.spinT-=dt;u.mesh.rotation.y+=dt*14;u.mesh.position.y=0.1+Math.sin(Math.max(0,u.spinT)/0.7*Math.PI)*0.55;}
+  if(u.starsT>0)u.starsT-=dt;
+  if(ud.sack)ud.sack.visible=u.carry>0;
+  if(u.goalAction==="sleep"&&Math.random()<dt*0.7)floatText(u.x,2.8,u.z,"Z z z","#3a6fd8");
   if(u.flashT>0){u.flashT-=dt;ud.flashMats.forEach(m=>m.emissive.setHex(0xaa2211));}
   else ud.flashMats.forEach(m=>m.emissive.setHex(0x000000));
  });
@@ -1459,7 +1836,7 @@ function loop(now){
  renderer.render(scene,camera);
 }
 // init
-spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();
+spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();setToolHint();
 requestAnimationFrame(loop);
 </script>
 </body>
