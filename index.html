@@ -332,7 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2026.12.30i</div>
+  <div class="vermark">v2026.12.30k</div>
 </div>
 
 <div id="hud">
@@ -351,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2026.12.30i</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2026.12.30k</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -730,15 +730,59 @@ let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
   sph(0.075,0xd9a514,Math.cos(a)*0.82,1.3,Math.sin(a)*0.82,ph);}
  cyl(0.7,0.7,0.1,0x2b2118,0,1.56,0,ph,16);
  flame=new THREE.Group();flame.position.y=1.6;g.add(flame);
- const f1=cone(0.52,1.75,new THREE.MeshBasicMaterial({color:0xff6a1a,transparent:true,opacity:0.92}),0,0.85,0,flame,12);
- const f2=cone(0.34,1.3,new THREE.MeshBasicMaterial({color:0xffa02a,transparent:true,opacity:0.95}),0.08,0.66,0.05,flame,10);
- const f3=cone(0.18,0.9,new THREE.MeshBasicMaterial({color:0xffe08a}),-0.05,0.48,-0.03,flame,9);
- f1.castShadow=f2.castShadow=f3.castShadow=false;
- for(let i=0;i<36;i++){const e=sph(0.045,new THREE.MeshBasicMaterial({color:i%2?0xffcc44:0xff8830}),
-   (Math.random()-0.5)*0.8,Math.random()*1.8,(Math.random()-0.5)*0.8,flame);
-  e.castShadow=false;embers.push({m:e,t:Math.random()*2,sp:0.5+Math.random()*0.8});}
- const fireGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.85,depthWrite:false}));
- fireGlow.scale.set(4.6,4.6,1);fireGlow.position.y=2.3;g.add(fireGlow);flame.userData.glow=fireGlow;
+ // layered sacred flame: outer orange tongues / inner gold / white-hot core,
+ // additive transparent cones, each tongue sways with its own phase
+ flame.userData.tongues=[];
+ // realistic tongues: lathe teardrop, bent tip, shader gradient fading to tip
+ const tongue=(r,h,cDeep,cTip,op,x,z,tilt,ph,bend)=>{
+  const pivot=new THREE.Group();pivot.position.set(x,0,z);flame.add(pivot);
+  const pts=[];[[0.02,0],[0.62,0.03],[1,0.16],[0.86,0.34],[0.58,0.56],[0.32,0.78],[0.12,0.93],[0.01,1]]
+   .forEach(q=>pts.push(new THREE.Vector2(Math.max(0.001,q[0]*r),q[1]*h)));
+  const geo=new THREE.LatheGeometry(pts,12),pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i++){const y=pos.getY(i),t=y/h;
+   pos.setX(i,pos.getX(i)+bend*t*t*h*0.22);pos.setZ(i,pos.getZ(i)*(0.68+0.18*Math.sin(ph)));}
+  geo.computeVertexNormals();
+  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+   uniforms:{cDeep:{value:new THREE.Color(cDeep)},cTip:{value:new THREE.Color(cTip)},op:{value:op},h:{value:h}},
+   vertexShader:"varying float vT;varying vec3 vN;varying vec3 vV;uniform float h;void main(){vT=clamp(position.y/h,0.,1.);vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}",
+   fragmentShader:"varying float vT;varying vec3 vN;varying vec3 vV;uniform vec3 cDeep;uniform vec3 cTip;uniform float op;void main(){float rim=abs(dot(normalize(vN),normalize(vV)));float a=op*pow(1.-vT,1.55)*smoothstep(0.,0.10,vT)*(0.35+0.65*rim);gl_FragColor=vec4(mix(cDeep,cTip,pow(vT,0.75)),a);}"});
+  const m=new THREE.Mesh(geo,mat);m.castShadow=false;pivot.add(m);
+  flame.userData.tongues.push({pivot,m,tilt,ph,h});return pivot;};
+ // outer deep-red tongues, ~1.4x taller/wider than previous flame, slimmer profile
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
+  tongue(0.34,2.25+((i*37)%5)*0.22,0x8f0f04,0xd92b06,0.62,Math.cos(a)*0.46,Math.sin(a)*0.46,0.16,i*1.7,Math.sin(i*2.7)*0.7);}
+ tongue(0.58,2.95,0xa81605,0xe83c08,0.66,0,0,0.04,0.4,0.35);
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.5;
+  tongue(0.22,1.85+((i*29)%4)*0.18,0xc22e06,0xf06414,0.68,Math.cos(a)*0.25,Math.sin(a)*0.25,0.11,i*2.3+1,Math.cos(i*3.1)*0.6);}
+ tongue(0.36,2.2,0xd9480f,0xf58a1d,0.72,0.03,0.02,0.035,2.1,-0.3);
+ tongue(0.17,1.25,0xe86a12,0xffb03a,0.75,-0.02,-0.02,0.025,3.4,0.25);
+ // small blue-violet base flames (realistic combustion base)
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2+0.3;
+  tongue(0.13,0.5,0x2a2a9e,0x6a4ae0,0.38,Math.cos(a)*0.3,Math.sin(a)*0.3,0.06,i*1.3,0.15);}
+ // rising sparks: single Points cloud (cheap on mobile)
+ const sparkN=90,sparkPos=new Float32Array(sparkN*3);embers=[];
+ for(let i=0;i<sparkN;i++){embers.push({a:Math.random()*6.28,r:0.1+Math.random()*0.55,
+  t:Math.random(),sp:0.14+Math.random()*0.2,sw:0.6+Math.random()*1.2});}
+ const sparkGeo=new THREE.BufferGeometry();
+ sparkGeo.setAttribute("position",new THREE.BufferAttribute(sparkPos,3));
+ const sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({color:0xff7a2a,size:0.09,
+  map:_glowTex(),transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+ sparks.frustumCulled=false;flame.add(sparks);flame.userData.sparks=sparks;
+ // smoke: grey soft sprites slowly rising, expanding and dissipating
+ const smokeTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,4,64,64,62);
+  gr.addColorStop(0,"rgba(150,150,150,.55)");gr.addColorStop(0.55,"rgba(130,130,130,.28)");
+  gr.addColorStop(1,"rgba(120,120,120,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);});
+ flame.userData.smoke=[];
+ for(let i=0;i<26;i++){
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,color:0x4a4a4a,transparent:true,opacity:0,depthWrite:false}));
+  sp.userData={t:Math.random(),sp:0.05+Math.random()*0.045,x:(Math.random()-0.5)*0.5,z:(Math.random()-0.5)*0.5,drift:(Math.random()-0.5)*0.9,rot:(Math.random()-0.5)*0.5};
+  flame.add(sp);flame.userData.smoke.push(sp);}
+ const fireGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+ fireGlow.material.color.setHex(0xff5a2a);fireGlow.scale.set(6.2,6.2,1);fireGlow.position.y=3.0;g.add(fireGlow);flame.userData.glow=fireGlow;
+ const coreGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending}));
+ coreGlow.material.color.setHex(0xff7a30);coreGlow.scale.set(2.0,2.8,1);coreGlow.position.y=2.8;g.add(coreGlow);flame.userData.coreGlow=coreGlow;
+ const fireLight=new THREE.PointLight(0xff5a26,1.25,12,1.6);
+ fireLight.position.set(0,3.2,0);g.add(fireLight);flame.userData.light=fireLight;
  [[-2.5,-1.9],[2.5,-1.9],[-2.5,1.9],[2.5,1.9]].forEach(p=>lantern(p[0],1.35,p[1],ph,1.05));
  [[-1.7,0],[1.7,0]].forEach(p=>{cyl(0.16,0.2,0.5,bronzeD,p[0],0.55,p[1],ph,10);
   cyl(0.07,0.07,0.42,0xf3e6c8,p[0],1.0,p[1],ph,8);
@@ -2553,12 +2597,33 @@ function loop(now){
   if(Math.abs(camGoal.dist-cam.dist)<0.05&&Math.abs(camGoal.yaw-cam.yaw)<0.005)camGoal=null;
   applyCam();
  }
- flame.scale.set(1+Math.sin(G.time*11)*0.12,1+Math.sin(G.time*13)*0.18,1);
- if(flame.userData.glow)flame.userData.glow.material.opacity=0.72+Math.sin(G.time*9)*0.16;
- flame.rotation.y+=dt*2;
- embers.forEach(e=>{e.t+=dt*e.sp;if(e.t>2)e.t=0;
-  e.m.position.y=e.t*1.1;e.m.position.x+=Math.sin(e.t*7)*dt*0.25;
-  e.m.scale.setScalar(Math.max(0.25,1-e.t/2.4));});
+ const ft=performance.now()*0.001;
+ const nightF=(typeof dayPhase==="function"&&!G.forcedDay)?dayPhase().night:0;
+ flame.scale.set(1+Math.sin(ft*4.6)*0.05+Math.sin(ft*11.5)*0.025,
+  1+Math.sin(ft*5.8)*0.09+Math.sin(ft*13.5)*0.035,1+Math.cos(ft*4.0)*0.05);
+ flame.rotation.y+=dt*0.35;
+ (flame.userData.tongues||[]).forEach(tg=>{
+  tg.pivot.rotation.z=Math.sin(ft*1.55+tg.ph)*tg.tilt+Math.sin(ft*3.65+tg.ph*2)*tg.tilt*0.45;
+  tg.pivot.rotation.x=Math.cos(ft*1.3+tg.ph)*tg.tilt*0.8;
+  tg.m.scale.y=1+Math.sin(ft*3.25+tg.ph*3)*0.13;
+  tg.m.scale.x=1+Math.sin(ft*4.1+tg.ph)*0.10;});
+ if(flame.userData.sparks){const pos=flame.userData.sparks.geometry.attributes.position;
+  embers.forEach((e,i)=>{e.t+=dt*e.sp;if(e.t>1){e.t=0;e.a=Math.random()*6.28;e.r=0.08+Math.random()*0.42;}
+   const y=e.t*4.0,rr=e.r*(1-e.t*0.55);
+   pos.setXYZ(i,Math.cos(e.a+ft*0.3)*rr+Math.sin(ft*e.sw+e.a)*0.09*e.t,y,Math.sin(e.a+ft*0.3)*rr);});
+  pos.needsUpdate=true;
+  flame.userData.sparks.material.opacity=0.75+nightF*0.25;}
+ (flame.userData.smoke||[]).forEach(sp=>{const u=sp.userData;u.t+=dt*u.sp;if(u.t>1)u.t=0;
+  const t=u.t;sp.position.set(u.x+u.drift*t*t+Math.sin(ft*0.4+u.x*7)*0.18*t,2.7+t*3.6,u.z+Math.cos(ft*0.35+u.z*7)*0.15*t);
+  const sc=1.1+t*3.4;sp.scale.set(sc,sc*0.85,1);
+  sp.material.opacity=0.55*Math.sin(Math.PI*Math.min(1,t*1.08))*(1-nightF*0.35);
+  sp.material.rotation+=dt*u.rot;});
+ const pulse=0.5+0.5*Math.sin(ft*2.6)+0.22*Math.sin(ft*6.85);
+ if(flame.userData.glow){flame.userData.glow.material.opacity=0.16+pulse*0.10+nightF*0.22;
+  const gs=5.9+pulse*0.7+nightF*1.3;flame.userData.glow.scale.set(gs,gs,1);}
+ if(flame.userData.coreGlow){flame.userData.coreGlow.material.opacity=0.20+pulse*0.12+nightF*0.14;
+  flame.userData.coreGlow.scale.set(1.95+pulse*0.25,2.75+pulse*0.4,1);}
+ if(flame.userData.light)flame.userData.light.intensity=1.0+pulse*0.45+nightF*1.15;
  [...G.units,...G.enemies].forEach(u=>{
   const mv0=u.path&&u.pathI<u.path.length;
   if(!u.held)u.mesh.position.set(u.x,0.1+(mv0?Math.abs(Math.sin(u.walkPhase))*0.075:Math.sin(G.time*2+u.id)*0.015),u.z);
