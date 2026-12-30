@@ -332,7 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2026.12.30g</div>
+  <div class="vermark">v2026.12.30h</div>
 </div>
 
 <div id="hud">
@@ -351,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2026.12.30g</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2026.12.30h</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -749,6 +749,46 @@ let flame,embers=[];
 
 // tiles: ink rock, crystal silver, brick floors, detailed room furniture (no walls/pillars/eaves)
 let tileGroup=null,pickMeshes=[];
+// Blender building GLBs (no walls/pillars/eaves/signs): one model per 2x2
+// block of connected room tiles, larger rooms tiled with multiple models;
+// procedural furniture placeholder until each GLB loads.
+const BUILDING_GLB={dorm:"assets/models/buildings/dizifang.glb",
+ canteen:"assets/models/buildings/shantang.glb",vault:"assets/models/buildings/cangbaoge.glb",
+ train:"assets/models/buildings/liangongchang.glb",library:"assets/models/buildings/cangjingge.glb",
+ mine:"assets/models/buildings/wakuangchang.glb"};
+const _buildingTpl={};window.__buildingLoaded=0;window.__buildingBlocks=0;
+function placeBuildings(roomList,g){
+ window.__buildingBlocks=0;
+ const byType={};
+ roomList.forEach(r=>{(byType[r.type]=byType[r.type]||[]).push(r);});
+ Object.entries(byType).forEach(([type,list])=>{
+  const tpl=_buildingTpl[type];
+  if(!tpl){list.forEach((r,i)=>roomFurniture(type,r.x,r.z,g,i));return;}
+  const cells=new Set(list.map(r=>r.x+","+r.z)),done=new Set();
+  const sorted=[...list].sort((a,b)=>a.z-b.z||a.x-b.x);
+  sorted.forEach(r=>{
+   if(done.has(r.x+","+r.z))return;
+   let bw=1,bd=1;
+   for(const[w,d]of[[2,2],[2,1],[1,2],[1,1]]){
+    let ok=true;
+    for(let dz=0;dz<d&&ok;dz++)for(let dx=0;dx<w;dx++){
+     const k=(r.x+dx)+","+(r.z+dz);
+     if(!cells.has(k)||done.has(k)){ok=false;break;}
+    }
+    if(ok){bw=w;bd=d;break;}
+   }
+   for(let dz=0;dz<bd;dz++)for(let dx=0;dx<bw;dx++)done.add((r.x+dx)+","+(r.z+dz));
+   const m=tpl.clone(true);
+   // model platform is 4.3 units; scale footprint to the block, height
+   // boosted so furniture stays readable and disciples can walk through
+   m.scale.set(bw*1.04/4.55,Math.max(0.52,Math.sqrt(bw*bd)*0.36),bd*1.04/4.55);
+   m.position.set(r.x+(bw-1)/2,0.08,r.z+(bd-1)/2);
+   m.userData.building=type;m.userData.blockTiles=bw*bd;
+   m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+   g.add(m);window.__buildingBlocks++;
+  });
+ });
+}
 function roomFurniture(type,x,z,g,variant){
  const R=ROOMS[type],ac=R.color;
  // coloured carpet + wood platform + trim
@@ -859,7 +899,7 @@ function roomFurniture(type,x,z,g,variant){
 function buildTiles(){
  if(tileGroup)scene.remove(tileGroup);
  tileGroup=new THREE.Group();scene.add(tileGroup);pickMeshes=[];
- const roomSeen={};
+ const roomList=[];
  const inst={rock:[[],[],[]],cap:[[],[],[]],floor:{},crystal:[],moss:[],grass:[],chunk:[],spark:[]};
  const dummy=new THREE.Object3D();
  const pushInst=(arr,x,y,z,rx,ry,rz,sx,sy,sz,tile)=>{
@@ -894,10 +934,10 @@ function buildTiles(){
    pushInst(inst.floor[fk],x,0.05,z,0,0,0,0.99,0.1,0.99,{kind:"tile",x,z});
    if(t.t==="hall"&&(x===11||x===18))box(0.12,0.05,0.9,0xa8231c,x+(x===11?-0.4:0.4),0.12,z,tileGroup);
    if(t.t==="hall"&&x>=14&&x<=15)box(0.98,0.035,0.98,carpetMat(0xa8231c),x,0.115,z,tileGroup).receiveShadow=true;
-   if(t.room){roomSeen[t.room]=(roomSeen[t.room]||0)+1;
-    roomFurniture(t.room,x,z,tileGroup,roomSeen[t.room]-1);}
+   if(t.room)roomList.push({type:t.room,x,z});
   }
  }
+ placeBuildings(roomList,tileGroup);
  // instanced tile meshes (one draw call per material group)
  const makeInst=(list,geo,mat,shadow)=>{
   if(!list.length)return;
@@ -1145,6 +1185,23 @@ function loadGLBModels(){
    (_glbPending[type]||[]).forEach(g=>applyGLB(type,g));
    _glbPending[type]=[];
   },undefined,err=>{console.warn("GLB load failed",type,err);});
+ });
+ Object.entries(BUILDING_GLB).forEach(([type,url])=>{
+  loader.load(url,gltf=>{
+   const m=gltf.scene;
+   const box=new THREE.Box3().setFromObject(m);
+   const center=new THREE.Vector3();box.getCenter(center);
+   m.position.set(-center.x,-box.min.y,-center.z);
+   let tris=0;m.traverse(o=>{if(o.isMesh&&o.geometry){
+    const idx=o.geometry.index,pa=o.geometry.attributes.position;
+    tris+=idx?idx.count/3:(pa?pa.count/3:0);}});
+   const wrap=new THREE.Group();wrap.add(m);wrap.userData.tris=Math.round(tris);
+   _buildingTpl[type]=wrap;window.__buildingLoaded++;
+   let hasRoom=false;
+   for(let z=0;z<H&&!hasRoom;z++)for(let x=0;x<W;x++)
+    if(G.tiles[z][x].room===type){hasRoom=true;break;}
+   if(hasRoom)rebuildTiles();
+  },undefined,err=>{console.warn("building GLB load failed",type,err);});
  });
  loader.load("assets/models/pickaxe-marker.glb",gltf=>{
   const m=gltf.scene;const box=new THREE.Box3().setFromObject(m);
