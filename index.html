@@ -332,7 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2026.12.30h</div>
+  <div class="vermark">v2026.12.30i</div>
 </div>
 
 <div id="hud">
@@ -351,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2026.12.30h</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2026.12.30i</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -678,8 +678,9 @@ let moonSprite,starSprite;
  starSprite.scale.set(120,52,1);starSprite.position.set(14.5,24,-36);scene.add(starSprite);
 })();
 // gate arch: ink-tile roofs, plaque, lanterns, stone lions
+let gatePlaceholder=new THREE.Group();scene.add(gatePlaceholder);
 function stoneLion(x,z,flip){
- const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=flip?0.25:-0.25;scene.add(g);
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=flip?0.25:-0.25;gatePlaceholder.add(g);
  const stone=0x8d9299,dark=0x6e747c;
  box(0.72,0.24,0.9,dark,0,0.12,0,g);
  sph(0.36,stone,0,0.62,-0.05,g,0.95,1.05,1.25);
@@ -694,7 +695,7 @@ function stoneLion(x,z,flip){
  torus(0.2,0.06,dark,0,0.72,-0.52,g,Math.PI*1.2,0.6,0,flip?1:-1);
  return g;
 }
-(function(){const g=new THREE.Group();g.position.set(14.5,0,-0.75);scene.add(g);
+(function(){const g=new THREE.Group();g.position.set(14.5,0,-0.75);gatePlaceholder.add(g);
  [-1.85,1.85].forEach(x=>{cyl(0.3,0.36,0.5,0x7d838c,x,0.25,0,g,10);
   cyl(0.2,0.24,3.3,0x6e1f16,x,2.0,0,g,10);
   cyl(0.27,0.27,0.22,0xd9a514,x,3.55,0,g,10);});
@@ -712,21 +713,22 @@ function stoneLion(x,z,flip){
  stoneLion(11.9,-0.5,false);stoneLion(17.1,-0.5,true);
 })();
 // sacred fire altar: bronze ding, steps, candles, banners, ember particles
-let flame,embers=[];
-(function(){const g=new THREE.Group();g.position.set(FIREX,0,FIREZ);scene.add(g);
- box(4.6,0.14,5.6,carpetMat(0xa8231c),0,0.1,0,g).receiveShadow=true;
- box(3.4,0.16,3.4,brickMat(0xbfb49c),0,0.2,0,g);
- box(2.6,0.18,2.6,brickMat(0xd8cdb2),0,0.36,0,g);
+let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
+(function(){const g=new THREE.Group();g.position.set(FIREX,0,FIREZ);scene.add(g);altarGroup=g;
+ const ph=new THREE.Group();g.add(ph);altarPlaceholder=ph;
+ box(4.6,0.14,5.6,carpetMat(0xa8231c),0,0.1,0,ph).receiveShadow=true;
+ box(3.4,0.16,3.4,brickMat(0xbfb49c),0,0.2,0,ph);
+ box(2.6,0.18,2.6,brickMat(0xd8cdb2),0,0.36,0,ph);
  const bronze=0x8a6d2f,bronzeD=0x6e5622;
  [[-0.55,-0.55],[0.55,-0.55],[-0.55,0.55],[0.55,0.55]].forEach(p=>{
-  cyl(0.09,0.13,0.55,bronzeD,p[0],0.68,p[1],g,8);sph(0.13,bronze,p[0],0.46,p[1],g);});
- cyl(0.88,0.62,0.72,bronze,0,1.22,0,g,18);
- torus(0.88,0.09,0xa8842c,0,1.58,0,g,Math.PI*2,Math.PI/2);
- torus(0.3,0.06,bronzeD,-0.95,1.45,0,g,Math.PI,0,Math.PI/2,0);
- torus(0.3,0.06,bronzeD,0.95,1.45,0,g,Math.PI,0,Math.PI/2,0);
+  cyl(0.09,0.13,0.55,bronzeD,p[0],0.68,p[1],ph,8);sph(0.13,bronze,p[0],0.46,p[1],ph);});
+ cyl(0.88,0.62,0.72,bronze,0,1.22,0,ph,18);
+ torus(0.88,0.09,0xa8842c,0,1.58,0,ph,Math.PI*2,Math.PI/2);
+ torus(0.3,0.06,bronzeD,-0.95,1.45,0,ph,Math.PI,0,Math.PI/2,0);
+ torus(0.3,0.06,bronzeD,0.95,1.45,0,ph,Math.PI,0,Math.PI/2,0);
  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
-  sph(0.075,0xd9a514,Math.cos(a)*0.82,1.3,Math.sin(a)*0.82,g);}
- cyl(0.7,0.7,0.1,0x2b2118,0,1.56,0,g,16);
+  sph(0.075,0xd9a514,Math.cos(a)*0.82,1.3,Math.sin(a)*0.82,ph);}
+ cyl(0.7,0.7,0.1,0x2b2118,0,1.56,0,ph,16);
  flame=new THREE.Group();flame.position.y=1.6;g.add(flame);
  const f1=cone(0.52,1.75,new THREE.MeshBasicMaterial({color:0xff6a1a,transparent:true,opacity:0.92}),0,0.85,0,flame,12);
  const f2=cone(0.34,1.3,new THREE.MeshBasicMaterial({color:0xffa02a,transparent:true,opacity:0.95}),0.08,0.66,0.05,flame,10);
@@ -737,14 +739,14 @@ let flame,embers=[];
   e.castShadow=false;embers.push({m:e,t:Math.random()*2,sp:0.5+Math.random()*0.8});}
  const fireGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.85,depthWrite:false}));
  fireGlow.scale.set(4.6,4.6,1);fireGlow.position.y=2.3;g.add(fireGlow);flame.userData.glow=fireGlow;
- [[-2.5,-1.9],[2.5,-1.9],[-2.5,1.9],[2.5,1.9]].forEach(p=>lantern(p[0],1.35,p[1],g,1.05));
- [[-1.7,0],[1.7,0]].forEach(p=>{cyl(0.16,0.2,0.5,bronzeD,p[0],0.55,p[1],g,10);
-  cyl(0.07,0.07,0.42,0xf3e6c8,p[0],1.0,p[1],g,8);
-  cone(0.07,0.26,new THREE.MeshBasicMaterial({color:0xffbb33}),p[0],1.34,p[1],g,8).castShadow=false;});
- [-3.1,3.1].forEach(x=>{cyl(0.05,0.06,3.1,0x4a3420,x,1.55,-2.3,g,7);
-  box(0.52,1.7,0.05,0x1c1214,x,2.05,-2.3,g);
-  box(0.52,0.16,0.06,0xd9a514,x,2.82,-2.3,g);
-  const s=textSprite("魔","#f2c94c",0.62);s.position.set(x,2.1,-2.24);g.add(s);});
+ [[-2.5,-1.9],[2.5,-1.9],[-2.5,1.9],[2.5,1.9]].forEach(p=>lantern(p[0],1.35,p[1],ph,1.05));
+ [[-1.7,0],[1.7,0]].forEach(p=>{cyl(0.16,0.2,0.5,bronzeD,p[0],0.55,p[1],ph,10);
+  cyl(0.07,0.07,0.42,0xf3e6c8,p[0],1.0,p[1],ph,8);
+  cone(0.07,0.26,new THREE.MeshBasicMaterial({color:0xffbb33}),p[0],1.34,p[1],ph,8).castShadow=false;});
+ [-3.1,3.1].forEach(x=>{cyl(0.05,0.06,3.1,0x4a3420,x,1.55,-2.3,ph,7);
+  box(0.52,1.7,0.05,0x1c1214,x,2.05,-2.3,ph);
+  box(0.52,0.16,0.06,0xd9a514,x,2.82,-2.3,ph);
+  const s=textSprite("魔","#f2c94c",0.62);s.position.set(x,2.1,-2.24);ph.add(s);});
 })();
 
 // tiles: ink rock, crystal silver, brick floors, detailed room furniture (no walls/pillars/eaves)
@@ -1203,6 +1205,19 @@ function loadGLBModels(){
    if(hasRoom)rebuildTiles();
   },undefined,err=>{console.warn("building GLB load failed",type,err);});
  });
+ window.__gateLoaded=0;window.__altarLoaded=0;
+ loader.load("assets/models/gate.glb",gltf=>{
+  const m=gltf.scene;m.scale.setScalar(0.88);m.position.set(14.5,0,-0.55);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  m.userData.gateGLB=true;scene.add(m);gatePlaceholder.visible=false;window.__gateLoaded=1;
+ },undefined,err=>{console.warn("gate GLB load failed",err);});
+ loader.load("assets/models/flame-altar.glb",gltf=>{
+  const m=gltf.scene;m.scale.setScalar(0.92);m.position.set(FIREX,0,FIREZ);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  m.userData.altarGLB=true;scene.add(m);if(altarPlaceholder)altarPlaceholder.visible=false;
+  if(flame)flame.position.y=1.62; // brazier rim 1.75*0.92=1.61, flame sits in bowl
+  window.__altarLoaded=1;
+ },undefined,err=>{console.warn("altar GLB load failed",err);});
  loader.load("assets/models/pickaxe-marker.glb",gltf=>{
   const m=gltf.scene;const box=new THREE.Box3().setFromObject(m);
   const size=new THREE.Vector3();box.getSize(size);
