@@ -332,7 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2026.12.30k</div>
+  <div class="vermark">v2026.12.30m</div>
 </div>
 
 <div id="hud">
@@ -351,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2026.12.30k</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2026.12.30m</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -730,58 +730,97 @@ let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
   sph(0.075,0xd9a514,Math.cos(a)*0.82,1.3,Math.sin(a)*0.82,ph);}
  cyl(0.7,0.7,0.1,0x2b2118,0,1.56,0,ph,16);
  flame=new THREE.Group();flame.position.y=1.6;g.add(flame);
- // layered sacred flame: outer orange tongues / inner gold / white-hot core,
- // additive transparent cones, each tongue sways with its own phase
+ // E版骷髏鬼臉魔教紫紅火 (user-approved): bulbous cranium tongues +
+ // dark eye sockets / nose / jagged teeth, purple-red palette.
+ // Params from tools/shot-flame-c-shapes.mjs version E.
  flame.userData.tongues=[];
- // realistic tongues: lathe teardrop, bent tip, shader gradient fading to tip
- const tongue=(r,h,cDeep,cTip,op,x,z,tilt,ph,bend)=>{
-  const pivot=new THREE.Group();pivot.position.set(x,0,z);flame.add(pivot);
-  const pts=[];[[0.02,0],[0.62,0.03],[1,0.16],[0.86,0.34],[0.58,0.56],[0.32,0.78],[0.12,0.93],[0.01,1]]
-   .forEach(q=>pts.push(new THREE.Vector2(Math.max(0.001,q[0]*r),q[1]*h)));
-  const geo=new THREE.LatheGeometry(pts,12),pos=geo.attributes.position;
-  for(let i=0;i<pos.count;i++){const y=pos.getY(i),t=y/h;
-   pos.setX(i,pos.getX(i)+bend*t*t*h*0.22);pos.setZ(i,pos.getZ(i)*(0.68+0.18*Math.sin(ph)));}
+ const PROFILES={
+  slender:[[0.02,0],[0.55,0.02],[0.85,0.10],[0.72,0.28],[0.48,0.52],[0.26,0.76],[0.09,0.93],[0.01,1]],
+  skull:[[0.02,0],[0.55,0.02],[0.78,0.10],[0.95,0.30],[1.05,0.52],[0.98,0.72],[0.7,0.88],[0.3,0.97],[0.01,1]]};
+ const tongue=(o)=>{
+  const pivot=new THREE.Group();pivot.position.set(o.x||0,o.y||0,o.z||0);flame.add(pivot);
+  const pts=PROFILES[o.profile||"slender"].map(q=>new THREE.Vector2(Math.max(0.001,q[0]*o.r),q[1]*o.h));
+  const geo=new THREE.LatheGeometry(pts,14),pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i++){let x=pos.getX(i);const y=pos.getY(i),t=y/o.h;
+   let z=pos.getZ(i)*(o.flat??(0.68+0.18*Math.sin(o.ph||0)));
+   x+=(o.bend||0)*t*t*o.h*0.22;pos.setXYZ(i,x,y,z);}
   geo.computeVertexNormals();
   const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
-   uniforms:{cDeep:{value:new THREE.Color(cDeep)},cTip:{value:new THREE.Color(cTip)},op:{value:op},h:{value:h}},
+   blending:THREE.AdditiveBlending,
+   uniforms:{cDeep:{value:new THREE.Color(o.deep)},cTip:{value:new THREE.Color(o.tip)},op:{value:o.op*0.8},h:{value:o.h}},
    vertexShader:"varying float vT;varying vec3 vN;varying vec3 vV;uniform float h;void main(){vT=clamp(position.y/h,0.,1.);vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}",
    fragmentShader:"varying float vT;varying vec3 vN;varying vec3 vV;uniform vec3 cDeep;uniform vec3 cTip;uniform float op;void main(){float rim=abs(dot(normalize(vN),normalize(vV)));float a=op*pow(1.-vT,1.55)*smoothstep(0.,0.10,vT)*(0.35+0.65*rim);gl_FragColor=vec4(mix(cDeep,cTip,pow(vT,0.75)),a);}"});
   const m=new THREE.Mesh(geo,mat);m.castShadow=false;pivot.add(m);
-  flame.userData.tongues.push({pivot,m,tilt,ph,h});return pivot;};
- // outer deep-red tongues, ~1.4x taller/wider than previous flame, slimmer profile
- for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
-  tongue(0.34,2.25+((i*37)%5)*0.22,0x8f0f04,0xd92b06,0.62,Math.cos(a)*0.46,Math.sin(a)*0.46,0.16,i*1.7,Math.sin(i*2.7)*0.7);}
- tongue(0.58,2.95,0xa81605,0xe83c08,0.66,0,0,0.04,0.4,0.35);
- for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.5;
-  tongue(0.22,1.85+((i*29)%4)*0.18,0xc22e06,0xf06414,0.68,Math.cos(a)*0.25,Math.sin(a)*0.25,0.11,i*2.3+1,Math.cos(i*3.1)*0.6);}
- tongue(0.36,2.2,0xd9480f,0xf58a1d,0.72,0.03,0.02,0.035,2.1,-0.3);
- tongue(0.17,1.25,0xe86a12,0xffb03a,0.75,-0.02,-0.02,0.025,3.4,0.25);
- // small blue-violet base flames (realistic combustion base)
- for(let i=0;i<5;i++){const a=i/5*Math.PI*2+0.3;
-  tongue(0.13,0.5,0x2a2a9e,0x6a4ae0,0.38,Math.cos(a)*0.3,Math.sin(a)*0.3,0.06,i*1.3,0.15);}
- // rising sparks: single Points cloud (cheap on mobile)
- const sparkN=90,sparkPos=new Float32Array(sparkN*3);embers=[];
- for(let i=0;i<sparkN;i++){embers.push({a:Math.random()*6.28,r:0.1+Math.random()*0.55,
-  t:Math.random(),sp:0.14+Math.random()*0.2,sw:0.6+Math.random()*1.2});}
- const sparkGeo=new THREE.BufferGeometry();
- sparkGeo.setAttribute("position",new THREE.BufferAttribute(sparkPos,3));
- const sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({color:0xff7a2a,size:0.09,
-  map:_glowTex(),transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
- sparks.frustumCulled=false;flame.add(sparks);flame.userData.sparks=sparks;
- // smoke: grey soft sprites slowly rising, expanding and dissipating
- const smokeTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,4,64,64,62);
-  gr.addColorStop(0,"rgba(150,150,150,.55)");gr.addColorStop(0.55,"rgba(130,130,130,.28)");
-  gr.addColorStop(1,"rgba(120,120,120,0)");g.fillStyle=gr;g.fillRect(0,0,128,128);});
+  let bx=0,bz=0;
+  if(o.lean){bx=Math.sin(o.leanA||0)*o.lean;bz=-Math.cos(o.leanA||0)*o.lean;}
+  pivot.rotation.set(bx,0,bz);
+  flame.userData.tongues.push({pivot,m,tilt:o.tilt??0.12,ph:o.ph||0,h:o.h,bx,bz});return pivot;};
+ const ring=(L)=>{for(let i=0;i<L.ring;i++){const a=i/L.ring*Math.PI*2+(L.ph0||0);
+  tongue({...L,x:Math.cos(a)*L.radius,z:Math.sin(a)*L.radius,
+   h:L.h+((i*37)%5)/4*(L.hVar||0.5),ph:i*1.7+(L.ph0||0),
+   bend:(L.bend??Math.sin(i*2.7+(L.ph0||0))*0.6),lean:L.lean||0,leanA:a});}};
+ const P={deep:0x3d0a5e,tip:0x9e1ae0},M={deep:0x7a0a7e,tip:0xe02ab0},
+       R={deep:0x9e0a3e,tip:0xff2a6e},HOT={deep:0xe02a7a,tip:0xff7ac4};
+ ring({ring:7,radius:0.5,r:0.3,h:2.2,hVar:0.7,profile:"slender",...P,op:0.5,tilt:0.16,lean:0.22});
+ tongue({r:0.78,h:3.0,profile:"skull",deep:0x4a0a6e,tip:0xb01ae0,op:0.62,bend:0.12,ph:0.4,tilt:0.03,flat:0.82});
+ tongue({r:0.55,h:2.45,profile:"skull",...M,op:0.55,x:0.02,z:0.03,ph:2.1,bend:-0.15,tilt:0.03,flat:0.85});
+ ring({ring:5,radius:0.34,r:0.16,h:0.85,hVar:0.25,profile:"slender",...R,op:0.66,tilt:0.1,ph0:0.4,lean:0.3});
+ tongue({r:0.2,h:1.15,profile:"slender",...HOT,op:0.7,y:0.05,ph:3.4,bend:0.15,tilt:0.05});
+ // ghost face: dark sockets + nose + jagged teeth, built facing +Z;
+ // update loop yaws this group toward the camera so the face stays visible
+ const skullFace=new THREE.Group();flame.add(skullFace);flame.userData.skullFace=skullFace;
+ const darkMat=new THREE.MeshBasicMaterial({color:0x12041f,transparent:true,opacity:0.88,depthWrite:false});
+ [-1,1].forEach(sg=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,12),darkMat);
+  e.position.set(0.26*sg,1.5,0.46);e.scale.set(1,1.25,0.55);skullFace.add(e);});
+ const noseM=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.3,3),darkMat);
+ noseM.position.set(0,1.12,0.52);noseM.rotation.x=Math.PI;noseM.scale.z=0.5;skullFace.add(noseM);
+ for(let i=0;i<5;i++){const sg=i-2;
+  const tooth=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.34,6),
+   new THREE.MeshBasicMaterial({color:0xffb8e8,transparent:true,opacity:0.75,depthWrite:false,blending:THREE.AdditiveBlending}));
+  tooth.position.set(0.15*sg,0.78-(Math.abs(sg)%2)*0.07,0.48);
+  tooth.rotation.x=Math.PI;skullFace.add(tooth);}
+ // D版火星灰燼煙: minimal smoke, sparks+ash carry the effect.
+ // Params from tools/shot-smoke-versions.mjs version D (user-approved):
+ // 8 faint smoke sprites + 400 orange-gold sparks (280+120) + 170 ash.
+ const softTex=canvasTex(256,256,(g)=>{const gr=g.createRadialGradient(128,128,6,128,128,126);
+  gr.addColorStop(0,"rgba(255,255,255,.85)");gr.addColorStop(0.45,"rgba(255,255,255,.42)");
+  gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,256,256);});
+ const dotTex=canvasTex(256,256,(g)=>{const gr=g.createRadialGradient(128,128,2,128,128,120);
+  gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(0.35,"rgba(255,255,255,.65)");
+  gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,256,256);});
  flame.userData.smoke=[];
- for(let i=0;i<26;i++){
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,color:0x4a4a4a,transparent:true,opacity:0,depthWrite:false}));
-  sp.userData={t:Math.random(),sp:0.05+Math.random()*0.045,x:(Math.random()-0.5)*0.5,z:(Math.random()-0.5)*0.5,drift:(Math.random()-0.5)*0.9,rot:(Math.random()-0.5)*0.5};
+ for(let i=0;i<8;i++){
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0x9aa0a6,transparent:true,opacity:0,depthWrite:false}));
+  sp.userData={t:Math.random(),sp:0.05*(0.7+Math.random()*0.6),
+   x:(Math.random()-0.5)*0.45,z:(Math.random()-0.5)*0.45,
+   drift:(Math.random()-0.5)*0.7+0.4,rot:(Math.random()-0.5)*0.3,
+   sway:0.5+Math.random(),ph:Math.random()*6.28};
+  sp.material.rotation=Math.random()*6.28;
   flame.add(sp);flame.userData.smoke.push(sp);}
+ // spark / ash point clouds (3 Points draws, cheap on mobile)
+ const cloudCfgs=[
+  {n:280,color:0xff8a30,size:0.11,opacity:0.95,additive:true,r:0.62,speed:0.16,y0:0.5,height:5.6,wind:0.7},
+  {n:120,color:0xffc46a,size:0.07,opacity:0.9,additive:true,r:0.5,speed:0.2,y0:0.6,height:6.2,wind:0.9},
+  {n:170,color:0xd8d2c4,size:0.075,opacity:0.75,additive:false,r:0.8,speed:0.085,y0:1.6,height:5.4,wind:1.1}];
+ flame.userData.clouds=[];embers=[];
+ cloudCfgs.forEach(c=>{
+  const pos=new Float32Array(c.n*3),dat=[];
+  for(let i=0;i<c.n;i++)dat.push({t:Math.random(),a:Math.random()*6.28,
+   r:0.1+Math.random()*c.r,sp:c.speed*(0.6+Math.random()*0.9),sw:0.5+Math.random()*1.6});
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:c.color,size:c.size,
+   map:dotTex,transparent:true,opacity:c.opacity,depthWrite:false,
+   blending:c.additive?THREE.AdditiveBlending:THREE.NormalBlending}));
+  pts.frustumCulled=false;flame.add(pts);
+  flame.userData.clouds.push({pts,dat,c});
+  if(c.additive)embers.push(...dat);}); // embers = 400 sparks
+ flame.userData.sparks=flame.userData.clouds[0].pts;
  const fireGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
- fireGlow.material.color.setHex(0xff5a2a);fireGlow.scale.set(6.2,6.2,1);fireGlow.position.y=3.0;g.add(fireGlow);flame.userData.glow=fireGlow;
+ fireGlow.material.color.setHex(0xb02ae0);fireGlow.scale.set(6.2,6.2,1);fireGlow.position.y=3.0;g.add(fireGlow);flame.userData.glow=fireGlow;
  const coreGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending}));
- coreGlow.material.color.setHex(0xff7a30);coreGlow.scale.set(2.0,2.8,1);coreGlow.position.y=2.8;g.add(coreGlow);flame.userData.coreGlow=coreGlow;
- const fireLight=new THREE.PointLight(0xff5a26,1.25,12,1.6);
+ coreGlow.material.color.setHex(0xe02a8a);coreGlow.scale.set(2.0,2.8,1);coreGlow.position.y=2.8;g.add(coreGlow);flame.userData.coreGlow=coreGlow;
+ const fireLight=new THREE.PointLight(0xc02ae0,1.25,12,1.6);
  fireLight.position.set(0,3.2,0);g.add(fireLight);flame.userData.light=fireLight;
  [[-2.5,-1.9],[2.5,-1.9],[-2.5,1.9],[2.5,1.9]].forEach(p=>lantern(p[0],1.35,p[1],ph,1.05));
  [[-1.7,0],[1.7,0]].forEach(p=>{cyl(0.16,0.2,0.5,bronzeD,p[0],0.55,p[1],ph,10);
@@ -2601,22 +2640,29 @@ function loop(now){
  const nightF=(typeof dayPhase==="function"&&!G.forcedDay)?dayPhase().night:0;
  flame.scale.set(1+Math.sin(ft*4.6)*0.05+Math.sin(ft*11.5)*0.025,
   1+Math.sin(ft*5.8)*0.09+Math.sin(ft*13.5)*0.035,1+Math.cos(ft*4.0)*0.05);
- flame.rotation.y+=dt*0.35;
+ flame.rotation.y=Math.sin(ft*0.35)*0.18;
+ if(flame.userData.skullFace)flame.userData.skullFace.rotation.y=
+  Math.atan2(camera.position.x-FIREX,camera.position.z-FIREZ)-flame.rotation.y;
  (flame.userData.tongues||[]).forEach(tg=>{
-  tg.pivot.rotation.z=Math.sin(ft*1.55+tg.ph)*tg.tilt+Math.sin(ft*3.65+tg.ph*2)*tg.tilt*0.45;
-  tg.pivot.rotation.x=Math.cos(ft*1.3+tg.ph)*tg.tilt*0.8;
-  tg.m.scale.y=1+Math.sin(ft*3.25+tg.ph*3)*0.13;
-  tg.m.scale.x=1+Math.sin(ft*4.1+tg.ph)*0.10;});
- if(flame.userData.sparks){const pos=flame.userData.sparks.geometry.attributes.position;
-  embers.forEach((e,i)=>{e.t+=dt*e.sp;if(e.t>1){e.t=0;e.a=Math.random()*6.28;e.r=0.08+Math.random()*0.42;}
-   const y=e.t*4.0,rr=e.r*(1-e.t*0.55);
-   pos.setXYZ(i,Math.cos(e.a+ft*0.3)*rr+Math.sin(ft*e.sw+e.a)*0.09*e.t,y,Math.sin(e.a+ft*0.3)*rr);});
+  tg.pivot.rotation.z=(tg.bz||0)+Math.sin(ft*1.15+tg.ph)*tg.tilt;
+  tg.pivot.rotation.x=(tg.bx||0)+Math.cos(ft*0.95+tg.ph*1.3)*tg.tilt*0.7;
+  const bs=1+Math.sin(ft*1.6+tg.ph*2.1)*0.07;
+  tg.pivot.scale.set(1/Math.sqrt(bs),bs,1/Math.sqrt(bs));});
+ (flame.userData.clouds||[]).forEach(({pts,dat,c})=>{
+  const pos=pts.geometry.attributes.position;
+  dat.forEach((e,i)=>{e.t+=dt*e.sp;if(e.t>1){e.t-=1;e.a=Math.random()*6.28;}
+   const t=e.t,y=c.y0+t*c.height,rr=e.r*(0.5+t*1.5);
+   pos.setXYZ(i,Math.cos(e.a+ft*0.45)*rr+Math.sin(ft*e.sw+e.a)*0.16*t+c.wind*t*t,
+    y,Math.sin(e.a+ft*0.45)*rr);});
   pos.needsUpdate=true;
-  flame.userData.sparks.material.opacity=0.75+nightF*0.25;}
- (flame.userData.smoke||[]).forEach(sp=>{const u=sp.userData;u.t+=dt*u.sp;if(u.t>1)u.t=0;
-  const t=u.t;sp.position.set(u.x+u.drift*t*t+Math.sin(ft*0.4+u.x*7)*0.18*t,2.7+t*3.6,u.z+Math.cos(ft*0.35+u.z*7)*0.15*t);
-  const sc=1.1+t*3.4;sp.scale.set(sc,sc*0.85,1);
-  sp.material.opacity=0.55*Math.sin(Math.PI*Math.min(1,t*1.08))*(1-nightF*0.35);
+  if(c.additive)pts.material.opacity=c.opacity*(0.8+nightF*0.2);});
+ (flame.userData.smoke||[]).forEach(sp=>{const u=sp.userData;u.t+=dt*u.sp;if(u.t>1)u.t-=1;
+  const t=u.t;
+  sp.position.set(u.x+u.drift*t*t+Math.sin(ft*u.sway+u.ph)*0.22*t,
+   2.55+t*4.4,
+   u.z+Math.cos(ft*u.sway*0.8+u.ph)*0.18*t);
+  const sc=1.0+(3.0-1.0)*t;sp.scale.set(sc,sc*0.88,1);
+  sp.material.opacity=0.20*Math.sin(Math.PI*Math.min(1,t*1.06));
   sp.material.rotation+=dt*u.rot;});
  const pulse=0.5+0.5*Math.sin(ft*2.6)+0.22*Math.sin(ft*6.85);
  if(flame.userData.glow){flame.userData.glow.material.opacity=0.16+pulse*0.10+nightF*0.22;
