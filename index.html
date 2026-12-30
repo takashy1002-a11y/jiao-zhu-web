@@ -332,7 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2026.12.30b</div>
+  <div class="vermark">v2026.12.30c</div>
 </div>
 
 <div id="hud">
@@ -351,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2026.12.30b</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2026.12.30c</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -2345,7 +2345,15 @@ $("sfxBtn").onclick=e=>{sfxOn=!sfxOn;e.target.textContent=sfxOn?"🔊 音效開"
 $("vol").oninput=e=>{$("volv").textContent=e.target.value+"%";};
 $("earlyBtn").onclick=()=>{if(G.waveState==="prep"&&G.started)startWave(true);};
 function restart(){
- [...G.units,...G.enemies].forEach(u=>scene.remove(u.mesh));
+ // hpGroup (name label + hp bar) lives at scene level, not under u.mesh:
+ // removing only the mesh leaves last game's labels floating (bug fix v2026.12.30c)
+ [...G.units,...G.enemies].forEach(u=>{
+  scene.remove(u.mesh);
+  const ud=u.mesh.userData;
+  if(ud.hpGroup)scene.remove(ud.hpGroup);
+  if(ud.labelTex)ud.labelTex.dispose();
+ });
+ Object.keys(_glbPending).forEach(k=>{_glbPending[k]=[];});
  G.chests.forEach(c=>scene.remove(c.mesh));G.drops.forEach(c=>scene.remove(c.mesh));
  (G.projectiles||[]).forEach(pr=>scene.remove(pr.mesh));
  particles.forEach(pr=>scene.remove(pr.m));particles=[];
