@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>教主大人守總壇</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea,input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none;user-drag:none}
 @font-face{font-family:"Jiaozhu Serif TC";src:url(assets/jiaozhu-serif-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Jiaozhu Serif TC";src:url(assets/jiaozhu-serif-bold.woff2) format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
 body{margin:0;font-family:"Jiaozhu Serif TC","Noto Serif TC","Songti TC","STSongti-TC","PMingLiU",serif;color:#2b2118;
@@ -324,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.01b</div>
+  <div class="vermark">v2027.01.01c</div>
 </div>
 
 <div id="hud">
@@ -342,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.01b</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
+  <div id="verhud">v2027.01.01c</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -2473,6 +2475,11 @@ canvas.addEventListener("pointercancel",ev=>{pointers.delete(ev.pointerId);if(po
 canvas.addEventListener("wheel",ev=>{ev.preventDefault();
  cam.dist=Math.max(13,Math.min(52,cam.dist*Math.exp(ev.deltaY*0.0012)));camGoal=null;applyCam();},{passive:false});
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
+// iPhone 長按封鎖：遊戲區不選取/不跳 callout，留言輸入框除外
+const isTextField=t=>t&&(t.tagName==="TEXTAREA"||t.tagName==="INPUT"||t.isContentEditable);
+for(const type of ["contextmenu","selectstart","dragstart"])
+ document.addEventListener(type,e=>{if(!isTextField(e.target))e.preventDefault();});
+document.querySelectorAll("img").forEach(im=>im.draggable=false);
 addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.code==="Space"){spaceDown=true;e.preventDefault();}
  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)){keysDown.add(e.code);e.preventDefault();}});
