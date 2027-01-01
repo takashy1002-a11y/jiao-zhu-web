@@ -332,7 +332,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2026.12.31b</div>
+  <div class="vermark">v2027.01.01a</div>
 </div>
 
 <div id="hud">
@@ -351,7 +351,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2026.12.31b</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移</div>
+  <div id="verhud">v2027.01.01a</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -374,7 +374,7 @@ textarea{min-height:44px;padding:6px 8px}
 
 <div class="panel"><h3>玩法說明</h3>
 <div style="line-height:1.8;font-size:14px">
-輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.5 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 10 格。<br>
+輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 5 格。<br>
 弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
 挖礦有 5% 挖到寶箱，點寶箱自己開；敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
 </div></div>
@@ -2290,7 +2290,7 @@ function updateDayNight(dt,realDt){
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 let tool="dig",camMode=false,heldUnit=null;
 const TOOL_HINTS={
- dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.5 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 10 格，放開結束。每挖完一格有 5% 機率挖到寶箱，點寶箱開箱（每箱 1~2 種獎勵）！",
+ dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 5 格，放開結束。每挖完一格有 5% 機率挖到寶箱，點寶箱開箱（每箱 1~2 種獎勵）！",
  build:"先挖出空地，再選房間點地面建造（按格計價，可拖曳連蓋）。挖礦廠每格讓全體挖礦速度 +12%（上限 +120%）。",
  hand:"點弟子抓起來，再點地面放下——把高手丟到戰場最前線！",
  slap:"點弟子賞一巴掌：拍飛轉圈冒星星，短時間動作加快。",
@@ -2382,6 +2382,7 @@ function tapAction(ev){
  }
 }
 let pointers=new Map(),downInfo=null,longTimer=null,longActive=false,longCount=0,pinchD=0,gesture=null,digPaint="mark",digVisited=new Set(),spaceDown=false,painting=false;
+let camVel={yaw:0,pitch:0},keysDown=new Set();
 canvas.addEventListener("pointerdown",ev=>{
  canvas.setPointerCapture(ev.pointerId);
  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
@@ -2402,23 +2403,23 @@ canvas.addEventListener("pointerdown",ev=>{
    ring.style.top=Math.max(44,ev.clientY-wrap.getBoundingClientRect().top-118)+"px";
    const t0=performance.now();
    longTimer=setInterval(()=>{
-    const pct=Math.min(100,(performance.now()-t0)/5);
+    const pct=Math.min(100,(performance.now()-t0)/2); // 0.2秒跑滿
     ring.textContent=Math.floor(pct)+"%";
     ring.style.borderColor="rgba(179,49,31,"+(0.25+pct/140)+")";
     if(pct>=100){clearInterval(longTimer);longActive=true;longCount=0;
-     markDrag(p.tile.x,p.tile.z);ring.textContent=longCount+"/10";}
-   },30);
+     markDrag(p.tile.x,p.tile.z);ring.textContent=longCount+"/5";}
+   },16);
   }
  }
 });
 function markDrag(x,z){
  const t=G.tiles[z]&&G.tiles[z][x];
  if(!t||(t.t!=="rock"&&t.t!=="silver"))return;
- if(digVisited.has(key(x,z))||longCount>=10)return;
+ if(digVisited.has(key(x,z))||longCount>=5)return;
  digVisited.add(key(x,z));
  if(digPaint==="mark")G.marked.set(key(x,z),true);else G.marked.delete(key(x,z));
  longCount++;rebuildTiles();
- $("longring").textContent=longCount+"/10";
+  $("longring").textContent=longCount+"/5";
 }
 function clearLong(){if(longTimer)clearInterval(longTimer);longTimer=null;$("longring").style.display="none";}
 canvas.addEventListener("pointermove",ev=>{
@@ -2433,7 +2434,7 @@ canvas.addEventListener("pointermove",ev=>{
   if(d>0&&gesture.d>0)cam.dist=Math.max(13,Math.min(52,cam.dist*gesture.d/d));
   let da=ang-gesture.ang;
   while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
-  cam.yaw+=da;
+  cam.yaw+=da*0.5;camVel.yaw=da*0.5*60;
   const sc=cam.dist/900;
   cam.tx=Math.max(2,Math.min(27,cam.tx-((mx-gesture.mx)*Math.cos(cam.yaw)-(my-gesture.my)*Math.sin(cam.yaw))*sc));
   cam.tz=Math.max(0,Math.min(19,cam.tz+((mx-gesture.mx)*Math.sin(cam.yaw)+(my-gesture.my)*Math.cos(cam.yaw))*sc));
@@ -2443,7 +2444,7 @@ canvas.addEventListener("pointermove",ev=>{
  if(downInfo&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>16)clearLong();
  if(painting&&(tool==="build"||tool==="demo")){tapAction(ev);return;}
  if(camMode||spaceDown||(downInfo&&downInfo.button!==0)){
-  cam.yaw-=dx*0.0055;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+dy*0.004));
+  cam.yaw-=dx*0.0026;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+dy*0.0019));camVel.yaw=-dx*0.0026*60;camVel.pitch=dy*0.0019*60;
   camGoal=null;applyCam();
  }
 });
@@ -2468,8 +2469,11 @@ canvas.addEventListener("pointercancel",ev=>{pointers.delete(ev.pointerId);if(po
 canvas.addEventListener("wheel",ev=>{ev.preventDefault();
  cam.dist=Math.max(13,Math.min(52,cam.dist*Math.exp(ev.deltaY*0.0012)));camGoal=null;applyCam();},{passive:false});
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
-addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))spaceDown=true;});
-addEventListener("keyup",e=>{if(e.code==="Space")spaceDown=false;});
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.code==="Space"){spaceDown=true;e.preventDefault();}
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)){keysDown.add(e.code);e.preventDefault();}});
+addEventListener("keyup",e=>{if(e.code==="Space")spaceDown=false;keysDown.delete(e.code);});
+addEventListener("blur",()=>{keysDown.clear();spaceDown=false;});
 $("camL").onclick=()=>{camGoal={...cam,yaw:cam.yaw-Math.PI/6};};
 $("camR").onclick=()=>{camGoal={...cam,yaw:cam.yaw+Math.PI/6};};
 $("camIn").onclick=()=>{camGoal={...cam,dist:Math.max(13,cam.dist*0.76)};};
@@ -2561,6 +2565,13 @@ function restart(){
  particles.forEach(pr=>scene.remove(pr.m));particles=[];
  floaters.forEach(f=>f.el.remove());floaters=[];
  heldUnit=null;
+ // reset ALL input state: stale camMode/tool/pointers after death made
+ // the new game ignore dig taps (bug fix v2026.12.31c)
+ tool="dig";camMode=false;pointers.clear();downInfo=null;painting=false;
+ longActive=false;clearLong();gesture=null;spaceDown=false;keysDown.clear();
+ camVel={yaw:0,pitch:0};
+ document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("on",x.dataset.tool==="dig"));
+ $("rooms").style.display="none";$("camMode").classList.remove("on");setToolHint();
  newGame();G.started=true;curTrack=null;unlockMusic();
  spawnInitial();rebuildTiles();updateHUD();
  $("endbox").style.display="none";$("selected").textContent="";
@@ -2652,6 +2663,17 @@ function loop(now){
   hudT+=dt;if(hudT>0.4){hudT=0;updateHUD();}
  }else if(G.started){updateDayNight(0,musicDt);}
  // visuals always
+ if(keysDown.size&&G.started){const sp=dt*cam.dist*0.55;
+  let fx=0,fz=0;
+  if(keysDown.has("ArrowUp"))fz-=1;if(keysDown.has("ArrowDown"))fz+=1;
+  if(keysDown.has("ArrowLeft"))fx-=1;if(keysDown.has("ArrowRight"))fx+=1;
+  const sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw);
+  cam.tx=Math.max(2,Math.min(27,cam.tx+(fx*cy+fz*sy)*sp));
+  cam.tz=Math.max(0,Math.min(19,cam.tz+(-fx*sy+fz*cy)*sp));
+  camGoal=null;applyCam();}
+ if(!pointers.size&&(Math.abs(camVel.yaw)>0.001||Math.abs(camVel.pitch)>0.001)){
+  cam.yaw+=camVel.yaw*dt;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+camVel.pitch*dt));
+  const damp=Math.exp(-dt*6);camVel.yaw*=damp;camVel.pitch*=damp;applyCam();}
  if(camGoal){
   const k=Math.min(1,dt*3.2);
   ["yaw","pitch","dist","tx","tz"].forEach(key2=>{cam[key2]+=(camGoal[key2]-cam[key2])*k;});
@@ -2739,6 +2761,7 @@ function loop(now){
    const tile=tileAt(Math.floor(u.x),Math.floor(u.z));
    if(u.held||u.spinT>0)want="idle";
    else if(u.animT>0)want=ud.actions.attack?"attack":(ud.actions.mineswing?"mineswing":"idle");
+   else if(ud.animState==="attack"&&ud.curAction&&!moving&&ud.curAction.time<ud.curAction.getClip().duration-0.03)want="attack"; // let draw/slash/sheathe finish (animT is only 0.35s)
    else if(u.goalAction==="dig"&&u.digTarget)want=ud.actions.mineswing?"mineswing":(ud.actions.attack?"attack":"idle");
    else if(moving)want="walk";
    else if(u.goalAction==="eat")want="eat";
@@ -2746,9 +2769,15 @@ function loop(now){
    else if(u.goalAction==="train")want="train";
    else if(tile&&tile.room==="library"&&ud.actions.read)want="read";
    if(!ud.actions[want])want="idle";
+   // fresh hit while previous attack clip still playing: restart the clip
+   if(want==="attack"&&u.animT>0.3&&ud.animState==="attack"&&ud.curAction&&ud.curAction.time>0.25)ud.animState=null;
    if(ud.animState!==want&&ud.actions[want]){
     const nxt=ud.actions[want];
-    nxt.reset();nxt.setLoop(THREE.LoopRepeat,Infinity);nxt.fadeIn(0.2);nxt.play();
+    nxt.reset();
+    if(want==="attack"){nxt.setLoop(THREE.LoopOnce,1);nxt.clampWhenFinished=true;
+     nxt.setEffectiveTimeScale(Math.max(1,nxt.getClip().duration/1.0));} // full clip in ~1s = attack cooldown
+    else{nxt.setLoop(THREE.LoopRepeat,Infinity);nxt.setEffectiveTimeScale(1);}
+    nxt.fadeIn(0.2);nxt.play();
     if(ud.curAction&&ud.curAction!==nxt)ud.curAction.fadeOut(0.2);
     ud.curAction=nxt;ud.animState=want;
    }
@@ -2820,7 +2849,7 @@ requestAnimationFrame(loop);
 // Module scope no longer leaks globals; expose handles the orientation
 // script and screenshot/test hooks rely on.
 window.resize=resize;window.applyCam=applyCam;window.renderer=renderer;
-window.spawnUnit=spawnUnit;window.scene=scene;window.camera=camera;window.sun=sun;window.restart=restart;
+window.spawnUnit=spawnUnit;window.rebuildTiles=rebuildTiles;window.scene=scene;window.camera=camera;window.sun=sun;window.restart=restart;
 Object.defineProperty(window,"G",{get:()=>G,set:v=>{G=v;}});
 Object.defineProperty(window,"cam",{get:()=>cam,set:v=>{cam=v;}});
 Object.defineProperty(window,"camGoal",{get:()=>camGoal,set:v=>{camGoal=v;}});
