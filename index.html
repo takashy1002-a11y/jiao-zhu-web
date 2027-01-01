@@ -238,7 +238,7 @@ body:not(.landscape) .grid2{order:9}body:not(.landscape) .panel{order:10}
 .tool{line-height:1.25}
 .hbtn{line-height:1.25}
 .sbtn{line-height:1.25}
-#cambtns button{line-height:1.2}
+#cambtns button{line-height:1.2;min-width:44px;min-height:44px}
 #summonBtn{line-height:1.3}
 #startBtn{line-height:1.2}
 @media(max-width:640px){
@@ -326,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.01d</div>
+  <div class="vermark">v2027.01.01f</div>
 </div>
 
 <div id="hud">
@@ -344,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.01d</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
+  <div id="verhud">v2027.01.01f</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -368,7 +368,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div class="panel"><h3>玩法說明</h3>
 <div style="line-height:1.8;font-size:14px">
 輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 5 格。<br>
-弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
+弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。拒馬牆 15 銀/格擋敵人：敵人會繞路，堵死時改攻擊拒馬牆（HP60），弟子可通過。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
 挖礦有 5% 挖到寶箱，點寶箱自己開；敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
 </div></div>
 
@@ -409,8 +409,10 @@ const ROOMS={
  vault:{name:"藏寶閣",cost:35,color:0xf2b705,css:"#f2b705",glyph:"銀",desc:"銀子上限+150/格"},
  train:{name:"練功場",cost:40,color:0x12b886,css:"#12b886",glyph:"練",desc:"練功升級變強"},
  library:{name:"藏經閣",cost:60,color:0x2f7fe0,css:"#2f7fe0",glyph:"經",desc:"招刀客・毒師・聖女"},
- mine:{name:"挖礦廠",cost:45,color:0x455a64,css:"#455a64",glyph:"礦",desc:"挖速+12%/格・上限+120%"}
+ mine:{name:"挖礦廠",cost:45,color:0x455a64,css:"#455a64",glyph:"礦",desc:"挖速+12%/格・上限+120%"},
+ wall:{name:"拒馬牆",cost:15,color:0x5a5148,css:"#6b5d4f",glyph:"牆",desc:"擋敵人・繞路或攻擊・HP60"}
 };
+const WALL_HP=60; // bukuai atk6, cd1s, dmg 5.1-6.9 avg6 -> ~10 hits / ~10s solo
 const TYPES={
  zayi:{name:"雜役弟子",hp:70,atk:5,spd:1.9,range:0.95,cd:1,salary:2,body:0x7a5230,hat:"巾"},
  waimen:{name:"外門弟子",hp:105,atk:11,spd:1.8,range:0.95,cd:1,salary:4,body:0x4a2028,hat:"帶"},
@@ -446,7 +448,14 @@ function newGame(){
  summonUsed:false,leader:null,leaderT:0,summonNotified:false,
  stats:{minedSilver:0},over:false,forcedDay:false,uid:1};
  for(let z=0;z<H;z++){G.tiles[z]=[];for(let x=0;x<W;x++)G.tiles[z][x]={t:"rock",room:null};}
- for(let z=10;z<=15;z++)for(let x=11;x<=18;x++){G.tiles[z][x].t="hall";G.playerOpen.add(x+","+z);}
+ // Main hall no-build core shrunk one ring: hall is now x12-17,z11-14
+ // (6x4=24, was 8x6=48). The old outer hall ring plus one more ring
+ // outside it (x10-19,z9-16 perimeter) start dug open and buildable,
+ // so players begin with 24+32=56 buildable tiles around the altar.
+ // No silver tile falls in that ring, so no mine is lost.
+ for(let z=9;z<=16;z++)for(let x=10;x<=19;x++){
+  const core=x>=12&&x<=17&&z>=11&&z<=14;
+  G.tiles[z][x].t=core?"hall":"open";G.playerOpen.add(x+","+z);}
  for(let z=0;z<=1;z++)for(let x=13;x<=16;x++)G.tiles[z][x].t="gate";
  [[9,11],[9,12],[8,12],[8,13],[9,13],[7,12],[8,11],[8,14],
   [20,11],[20,12],[21,12],[21,13],[20,13],[22,12],[21,11],[21,14],
@@ -461,6 +470,7 @@ const canvas=$("gl"),wrap=$("wrap");
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap; // PCFSoftShadowMap removed in r188
+renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true; // shadow pass re-renders ~900 casters; refresh every 2nd frame (30Hz shadows, imperceptible) instead of every frame
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 if(THREE.ACESFilmicToneMapping)renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.18;
@@ -482,7 +492,8 @@ function applyCam(){
 function resize(){const w=wrap.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener("resize",resize);
 
-function renderGame(){renderer.render(scene,camera);}
+let _frameNo=0;
+function renderGame(){if((_frameNo++&1)===0)renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);}
 
 
 // ---- detailed model helpers (shared geometry/material caches for mobile perf) ----
@@ -639,11 +650,11 @@ ground.receiveShadow=true;scene.add(ground);
   if(x>-1.5&&x<30.5&&z>-1.5&&z<20.5)continue;
   const kind=rnd();
   if(kind<0.34){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(0.45+rnd()*0.85),inkRockMat(i%3));
-   put(r,x,0.35,z,scene,rnd()*3,rnd()*3,rnd()*3);}
+   put(r,x,0.35,z,scene,rnd()*3,rnd()*3,rnd()*3);r.castShadow=false;}
   else if(kind<0.68){for(let b=0;b<4;b++){const bx=x+(rnd()-0.5)*0.7,bz=z+(rnd()-0.5)*0.7,bh=1.7+rnd()*1.3;
-    cyl(0.045,0.06,bh,0x3e7d46,bx,bh/2,bz,scene,7);
-    for(let l=0;l<3;l++)cone(0.16,0.62,0x4c9455,bx+(rnd()-0.5)*0.5,bh-0.25-l*0.4,bz+(rnd()-0.5)*0.5,scene,6,0.9,0,(rnd()-0.5)*1.6);}}
-  else{cyl(0.09,0.17,1.15,0x4e3826,x,0.57,z,scene,8);
+    cyl(0.045,0.06,bh,0x3e7d46,bx,bh/2,bz,scene,7).castShadow=false;
+    for(let l=0;l<3;l++)cone(0.16,0.62,0x4c9455,bx+(rnd()-0.5)*0.5,bh-0.25-l*0.4,bz+(rnd()-0.5)*0.5,scene,6,0.9,0,(rnd()-0.5)*1.6).castShadow=false;}}
+  else{cyl(0.09,0.17,1.15,0x4e3826,x,0.57,z,scene,8).castShadow=false;
    [[1.05,1.25],[0.82,1.62],[0.56,1.96]].forEach((L,li)=>{
     const c=cone(L[0]*1.25,0.72,li%2?0x2f7d4f:0x27734a,x,L[1],z,scene,9);c.scale.z=0.82;c.castShadow=false;});}}
 })();
@@ -846,6 +857,7 @@ const BUILDING_GLB={dorm:"assets/models/buildings/dizifang.glb",
  mine:"assets/models/buildings/wakuangchang.glb"};
 const _buildingTpl={};window.__buildingLoaded=0;window.__buildingBlocks=0;
 function placeBuildings(roomList,g){
+ roomList=roomList.filter(r=>r.type!=="wall");
  window.__buildingBlocks=0;
  const byType={};
  roomList.forEach(r=>{(byType[r.type]=byType[r.type]||[]).push(r);});
@@ -876,6 +888,101 @@ function placeBuildings(roomList,g){
    g.add(m);window.__buildingBlocks++;
   });
  });
+}
+let wallGroup=null;
+function buildWalls(roomList){
+ if(wallGroup){scene.remove(wallGroup);
+  wallGroup.traverse(o=>{if(o.isInstancedMesh)o.dispose();
+   if(o.isSprite)o.material.dispose();});}
+ wallGroup=new THREE.Group();scene.add(wallGroup);
+ const walls=roomList.filter(r=>r.type==="wall");
+ if(!walls.length)return;
+ const cells=new Set(walls.map(r=>r.x+","+r.z));
+ // parts: [geo,mat,px,py,pz,rx,ry,rz] local, front = -z (stakes point out)
+ const wood=0x5a4028,woodD=0x45301e,iron=0x4c545c,stone=0x6e6a63;
+ const parts=[
+  [geoBox(0.34,0.42,0.5),MAT(stone),-0.32,0.21,0.12,0,0,0],      // stone墩 L
+  [geoBox(0.34,0.42,0.5),MAT(stone),0.32,0.21,0.12,0,0,0],       // stone墩 R
+  [geoCyl(0.075,0.085,1.0,9),MAT(wood),0,0.58,0.05,0,0,Math.PI/2], // main log
+  [geoCyl(0.06,0.07,1.0,9),MAT(woodD),0,0.3,0.22,0,0,Math.PI/2],  // low log
+  [geoCyl(0.012,0.055,0.95,8),MAT(wood),-0.3,0.52,-0.12,0.85,0,0.12], // stake
+  [geoCyl(0.012,0.055,0.95,8),MAT(wood),0,0.55,-0.14,0.85,0,0],
+  [geoCyl(0.012,0.055,0.95,8),MAT(wood),0.3,0.52,-0.12,0.85,0,-0.12],
+  [geoCyl(0.04,0.05,0.8,8),MAT(woodD),-0.34,0.34,0.18,-0.7,0,0.15], // rear brace
+  [geoCyl(0.04,0.05,0.8,8),MAT(woodD),0.34,0.34,0.18,-0.7,0,-0.15],
+  [geoBox(0.1,0.2,0.2),MAT(iron),-0.32,0.58,0.05,0,0,0],         // iron band
+  [geoBox(0.1,0.2,0.2),MAT(iron),0.32,0.58,0.05,0,0,0],
+ ];
+ const dummy=new THREE.Object3D(),partM=new THREE.Matrix4(),wallM=new THREE.Matrix4();
+ parts.forEach(([geo,mat,px,py,pz,rx,ry,rz])=>{
+  const im=new THREE.InstancedMesh(geo,mat,walls.length);
+  walls.forEach((r,i)=>{
+   const horiz=cells.has((r.x-1)+","+r.z)||cells.has((r.x+1)+","+r.z);
+   const vert=cells.has(r.x+","+(r.z-1))||cells.has(r.x+","+(r.z+1));
+   const rotY=(vert&&!horiz)?Math.PI/2:0;
+   const hp=G.tiles[r.z][r.x].wallHp??WALL_HP,frac=Math.max(0,hp/WALL_HP);
+   // damaged: sink + tilt so wear reads at a glance
+   dummy.position.set(r.x,0.08-(1-frac)*0.1,r.z);
+   dummy.rotation.set(0,rotY,(1-frac)*0.14*((r.x+r.z)%2?1:-1));
+   dummy.scale.set(1,1.3,1);dummy.updateMatrix();wallM.copy(dummy.matrix);
+   dummy.position.set(px,py,pz);dummy.rotation.set(rx,ry,rz);
+   dummy.scale.setScalar(1);dummy.updateMatrix();partM.copy(dummy.matrix);
+   im.setMatrixAt(i,wallM.clone().multiply(partM));});
+  im.instanceMatrix.needsUpdate=true;
+  im.castShadow=true;im.receiveShadow=true;wallGroup.add(im);});
+ // HP bar only on damaged walls (2 sprites each, undamaged = 0 draws)
+ walls.forEach(r=>{
+  const hp=G.tiles[r.z][r.x].wallHp??WALL_HP;
+  if(hp>=WALL_HP)return;
+  const frac=Math.max(0,hp/WALL_HP);
+  const bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x14100c,depthTest:false,transparent:true,opacity:0.9}));
+  bg.scale.set(0.8,0.16,1);bg.position.set(r.x,1.35,r.z);wallGroup.add(bg);
+  const fg=new THREE.Sprite(new THREE.SpriteMaterial({color:frac<=0.3?0xff2a1a:0xffc21a,depthTest:false}));
+  fg.center.set(0,0.5);fg.scale.set(0.74*frac,0.1,1);
+  fg.position.set(r.x-0.37,1.35,r.z);wallGroup.add(fg);});
+}
+// KayKit CC0 decor (weaponrack/target/well/barrel/banner/bookshelf/
+// table): decoration only, no gameplay, no lights. Templates tinted
+// one shade deeper (KayKit wood is pale pink) toward dark brown;
+// red parts stay demon-cult red under the warm multiply tint.
+const DECOR_GLB={weaponrack:"assets/models/decor-weaponrack.glb",
+ target:"assets/models/decor-target.glb",well:"assets/models/decor-well.glb",
+ barrel:"assets/models/decor-barrel.glb",banner:"assets/models/decor-banner.glb",
+ bookshelf:"assets/models/decor-bookshelf.glb",table:"assets/models/decor-table.glb"};
+const _decorTpl={};window.__decorLoaded=0;
+function decorClone(name,x,y,z,sx,sy,sz,ry,parent){
+ const tpl=_decorTpl[name];if(!tpl)return null;
+ const m=tpl.clone(true);m.position.set(x,y,z);
+ m.scale.set(sx,sy,sz);if(ry)m.rotation.y=ry;
+ m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ (parent||scene).add(m);return m;
+}
+function placeRoomDecor(roomList,g){
+ const by={};roomList.forEach(r=>{(by[r.type]=by[r.type]||[]).push(r);});
+ const sort=a=>a&&a.sort((p,q)=>p.z-q.z||p.x-q.x);
+ // one set per room type (not per tile) to keep draw calls flat
+ if(sort(by.train)){const t=by.train[0];
+  decorClone("target",t.x-0.26,0.16,t.z-0.24,3,3,3,0.4,g);
+  const w=by.train[1]||t;
+  decorClone("weaponrack",w.x+0.27,0.16,w.z+0.26,3.2,3.2,3.2,-0.5,g);}
+ if(sort(by.canteen)){const t=by.canteen[0];
+  decorClone("table",t.x,0.16,t.z,0.24,0.24,0.24,Math.PI/2,g);
+  const b=by.canteen[1]||t;
+  decorClone("barrel",b.x+0.3,0.16,b.z-0.3,2.2,2.2,2.2,0,g);}
+ if(sort(by.library)){const t=by.library[0];
+  decorClone("bookshelf",t.x,0.2,t.z-0.26,0.42,0.95,0.8,0,g);}
+ if(sort(by.vault)&&!by.canteen){const t=by.vault[0];
+  decorClone("barrel",t.x+0.3,0.16,t.z+0.3,2.2,2.2,2.2,0,g);}
+}
+let fixedDecorGroup=null;
+function buildFixedDecor(){
+ if(fixedDecorGroup){scene.remove(fixedDecorGroup);}
+ fixedDecorGroup=new THREE.Group();scene.add(fixedDecorGroup);
+ // well + red banners on hall-core corners (no-build tiles, off paths)
+ decorClone("well",12.35,0.1,11.35,1.5,1.5,1.5,0.4,fixedDecorGroup);
+ decorClone("banner",16.75,-0.27,11.3,0.55,0.55,0.55,-0.3,fixedDecorGroup);
+ decorClone("banner",12.3,-0.27,13.75,0.55,0.55,0.55,0.3,fixedDecorGroup);
+ decorClone("barrel",16.8,0.1,13.8,2.2,2.2,2.2,0,fixedDecorGroup);
 }
 function roomFurniture(type,x,z,g,variant){
  const R=ROOMS[type],ac=R.color;
@@ -984,16 +1091,20 @@ function roomFurniture(type,x,z,g,variant){
   torus(0.22,0.04,0x8d9299,x+0.55,0.86,z+0.28,g,Math.PI*0.95,0,0,-0.6);
  }
 }
+let tileTopCache=new Map(),markerGroup=null;
+function disposeTileGroup(g){
+ if(!g)return;
+ g.traverse(o=>{
+  if(o.isInstancedMesh){o.dispose();if(o.userData.ownGeo)o.geometry.dispose();}
+ });}
 function buildTiles(){
- if(tileGroup)scene.remove(tileGroup);
+ if(tileGroup){scene.remove(tileGroup);disposeTileGroup(tileGroup);}
  tileGroup=new THREE.Group();scene.add(tileGroup);pickMeshes=[];
  const roomList=[];const tileTop=new Map();
  const inst={rock:[[],[],[]],cap:[[],[],[]],floor:{},crystal:[],moss:[],grass:[],chunk:[],spark:[]};
  const dummy=new THREE.Object3D();
  const pushInst=(arr,x,y,z,rx,ry,rz,sx,sy,sz,tile)=>{
-  dummy.position.set(x,y,z);dummy.rotation.set(rx||0,ry||0,rz||0);
-  dummy.scale.set(sx||1,sy||1,sz||1);dummy.updateMatrix();
-  arr.push({m:dummy.matrix.clone(),tile});};
+  arr.push(x,y,z,rx||0,ry||0,rz||0,sx||1,sy||1,sz||1,tile);}
  for(let z=0;z<H;z++)for(let x=0;x<W;x++){
   const t=G.tiles[z][x];
   if(t.t==="rock"||t.t==="silver"){
@@ -1028,31 +1139,60 @@ function buildTiles(){
    if(t.t==="hall")fk="hall";if(t.t==="gate")fk="gate";
    if(!inst.floor[fk])inst.floor[fk]=[];
    pushInst(inst.floor[fk],x,0.05,z,0,0,0,0.99,0.1,0.99,{kind:"tile",x,z});
-   if(t.t==="hall"&&(x===11||x===18))box(0.12,0.05,0.9,0xa8231c,x+(x===11?-0.4:0.4),0.12,z,tileGroup);
+   if(t.t==="hall"&&(x===12||x===17))box(0.12,0.05,0.9,0xa8231c,x+(x===12?-0.4:0.4),0.12,z,tileGroup);
    if(t.t==="hall"&&x>=14&&x<=15)box(0.98,0.035,0.98,carpetMat(0xa8231c),x,0.115,z,tileGroup).receiveShadow=true;
    if(t.room)roomList.push({type:t.room,x,z});
   }
  }
- placeBuildings(roomList,tileGroup);
+ placeBuildings(roomList,tileGroup);buildWalls(roomList);placeRoomDecor(roomList,tileGroup);
  // instanced tile meshes (one draw call per material group)
- const makeInst=(list,geo,mat,shadow)=>{
-  if(!list.length)return;
-  const im=new THREE.InstancedMesh(geo,mat,list.length);
-  list.forEach((e,i)=>im.setMatrixAt(i,e.m));
+ const makeInst=(list,geo,mat,shadow,ownGeo)=>{
+  const count=list.length/10;if(!count)return;
+  const im=new THREE.InstancedMesh(geo,mat,count);
+  const pickList=new Array(count);
+  for(let i=0;i<count;i++){const o=i*10;
+   dummy.position.set(list[o],list[o+1],list[o+2]);
+   dummy.rotation.set(list[o+3],list[o+4],list[o+5]);
+   dummy.scale.set(list[o+6],list[o+7],list[o+8]);
+   dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);pickList[i]=list[o+9];}
   im.instanceMatrix.needsUpdate=true;
   im.castShadow=!!shadow;im.receiveShadow=true;
-  im.userData.pickList=list.map(e=>e.tile);
+  im.userData.pickList=pickList;im.userData.ownGeo=!!ownGeo;
   tileGroup.add(im);pickMeshes.push(im);};
  for(let v=0;v<3;v++){makeInst(inst.rock[v],geoBox(1,1,1),inkRockMat(v),true);
   makeInst(inst.cap[v],geoBox(1,1,1),MAT([0x4c657e,0x425c74,0x57738c][v]),false);}
  makeInst(inst.floor.floor||[],geoBox(1,1,1),brickMat(0xffffff),false);
  makeInst(inst.floor.hall||[],geoBox(1,1,1),brickMat(0xe9dcbc),false);
  makeInst(inst.floor.gate||[],geoBox(1,1,1),brickMat(0xf2e8cc),false);
- makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb8dc,0x2a4a6e),false);
+ makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb8dc,0x2a4a6e),false,true);
  makeInst(inst.moss,geoSph(0.17),MAT(0x5d9a5e),false);
- makeInst(inst.grass,new THREE.ConeGeometry(0.07,0.42,6),MAT(0x5d9a5e),false);
- makeInst(inst.chunk,new THREE.DodecahedronGeometry(0.15),inkRockMat(1),true);
- makeInst(inst.spark,new THREE.OctahedronGeometry(0.09),MAT(0xffffff,0x99bbdd),false);
+ makeInst(inst.grass,new THREE.ConeGeometry(0.07,0.42,6),MAT(0x5d9a5e),false,true);
+ makeInst(inst.chunk,new THREE.DodecahedronGeometry(0.15),inkRockMat(1),true,true);
+ makeInst(inst.spark,new THREE.OctahedronGeometry(0.09),MAT(0xffffff,0x99bbdd),false,true);
+ tileTopCache=tileTop;
+ buildMarkers();
+}
+let _pickGlowMat=null;
+function pickGlowMat(){
+ if(_pickGlowMat)return _pickGlowMat;
+ const c=document.createElement("canvas");c.width=c.height=128;
+ const ctx=c.getContext("2d");
+ const gr=ctx.createRadialGradient(64,64,2,64,64,64);
+ gr.addColorStop(0,"rgba(255,90,50,0.85)");
+ gr.addColorStop(0.35,"rgba(255,40,14,0.42)");
+ gr.addColorStop(1,"rgba(255,30,8,0)");
+ ctx.fillStyle=gr;ctx.fillRect(0,0,128,128);
+ const tex=new THREE.CanvasTexture(c);
+ _pickGlowMat=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0.42,
+  blending:THREE.AdditiveBlending,depthWrite:false});
+ return _pickGlowMat;
+}
+function buildMarkers(){
+ if(markerGroup){scene.remove(markerGroup);
+  markers.forEach(m=>{(m.userData.mats||[]).forEach(mt=>mt.dispose());});
+  markerGroup.traverse(o=>{if(o.userData.ownMat)o.material.dispose();
+   if(o.userData.ownGeo)o.geometry.dispose();});}
+ markerGroup=new THREE.Group();scene.add(markerGroup);markers=[];
  // dig markers: real pickaxe GLB (CC0, 2k faces) floating/rotating with red
  // emissive glow for readability; procedural red pickaxe placeholder until loaded
  G.marked.forEach((v,k)=>{const[x,z]=k.split(",").map(Number);
@@ -1062,27 +1202,33 @@ function buildTiles(){
   // ~0.73 (night scale), so centre offset 0.90 with +-0.12 bob keeps its
   // lowest point clear of the tile/crystal even at night (0.90-0.12-0.73
   // = 0.05), and in daytime the tip stays ~0.10 above the ring.
-  const topY=tileTop.has(k)?tileTop.get(k):0.1,pickY=0.90;
+  const topY=tileTopCache.has(k)?tileTopCache.get(k):0.1,pickY=0.90;
   const g=new THREE.Group();g.position.set(x,topY,z);g.userData.marker=true;
-  g.userData.topY=topY;tileGroup.add(g);
+  g.userData.topY=topY;markerGroup.add(g);
   // fixed red glow ring hugging the tile top (does not bob or rotate)
-  const haloMat=new THREE.MeshBasicMaterial({color:0xe02a12,transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false});
+  const haloMat=new THREE.MeshBasicMaterial({color:0xff1e06,transparent:true,opacity:0.65,side:THREE.DoubleSide,depthWrite:false});
   const halo=new THREE.Mesh(new THREE.RingGeometry(0.21,0.285,28),haloMat);
-  halo.rotation.x=-Math.PI/2;halo.position.y=0.08;g.add(halo);
+  halo.rotation.x=-Math.PI/2;halo.position.y=0.08;halo.userData.ownMat=true;halo.userData.ownGeo=true;g.add(halo);
   g.userData.haloMat=haloMat;g.userData.halo=halo;
   const pick=new THREE.Group();pick.position.y=pickY;g.add(pick);
   g.userData.pick=pick;g.userData.pickY=pickY;
+  // soft red glow sprite (shared material/texture, additive; NO new
+  // PointLight - light count must stay constant to avoid shader
+  // recompile freezes). Pulses gently with the bob in updateDayNight.
+  const glow=new THREE.Sprite(pickGlowMat());glow.scale.set(1.9,1.9,1);
+  glow.position.y=0.05;pick.add(glow);g.userData.glow=glow;
   if(_pickTpl){
    const body=_pickTpl.clone(true);const mats=[];
    body.traverse(o=>{if(o.isMesh){o.castShadow=true;o.material=o.material.clone();
-    if(o.material.emissive){o.material.emissive=new THREE.Color(0x8f1408);o.material.emissiveIntensity=0.45;}
+    if(o.material.color)o.material.color.lerp(new THREE.Color(0xff2a10),0.55);
+    if(o.material.emissive){o.material.emissive=new THREE.Color(0xd81a04);o.material.emissiveIntensity=0.85;}
     mats.push(o.material);}});
    body.rotation.z=-0.5;pick.add(body);
    g.userData.mats=mats;
   }else{
-  const headMat=new THREE.MeshStandardMaterial({color:0xd81a0c,emissive:0x7a0d03,emissiveIntensity:0.35,roughness:0.55,metalness:0.08});
-  const handleMat=new THREE.MeshStandardMaterial({color:0xb81a0e,emissive:0x5f0a03,emissiveIntensity:0.4,roughness:0.7,metalness:0.05});
-  const gripMat=new THREE.MeshStandardMaterial({color:0xf0441e,emissive:0x8f1c05,emissiveIntensity:0.4,roughness:0.6});
+  const headMat=new THREE.MeshStandardMaterial({color:0xf4240c,emissive:0xc21603,emissiveIntensity:0.85,roughness:0.55,metalness:0.08});
+  const handleMat=new THREE.MeshStandardMaterial({color:0xe01e0a,emissive:0xa81202,emissiveIntensity:0.85,roughness:0.7,metalness:0.05});
+  const gripMat=new THREE.MeshStandardMaterial({color:0xff3812,emissive:0xd81f04,emissiveIntensity:0.85,roughness:0.6});
   const hs=new THREE.Shape();
   hs.moveTo(-0.92,0.18);
   hs.quadraticCurveTo(-0.45,0.86,0.12,0.92);
@@ -1092,7 +1238,7 @@ function buildTiles(){
   const headGeo=new THREE.ExtrudeGeometry(hs,{depth:0.34,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.035,bevelSegments:1,curveSegments:14});
   headGeo.translate(0,0,-0.17);
   const head=new THREE.Mesh(headGeo,headMat);
-  head.position.set(0.18,0.34,0);head.rotation.z=-0.14;head.castShadow=true;pick.add(head);
+  head.position.set(0.18,0.34,0);head.rotation.z=-0.14;head.castShadow=true;head.userData.ownGeo=true;pick.add(head);
   addOutline(head,1.045);
   const handle=cyl(0.135,0.155,1.62,handleMat,-0.14,-0.12,0,pick,12);
   handle.rotation.z=-0.62;addOutline(handle,1.06);
@@ -1106,7 +1252,10 @@ function buildTiles(){
   g.userData.baseY=topY+pickY;markers.push(g);});
 }
 let markers=[];let _pickTpl=null;window.__pickLoaded=0;
-function rebuildTiles(){markers=[];buildTiles();}
+function rebuildTiles(){buildTiles();}
+// Marking/unmarking only changes markers: rebuild just those instead of the
+// whole 600-tile board + buildings (full rebuild was a visible freeze).
+function refreshMarkers(){buildMarkers();}
 
 // detailed ink-wash semi-realistic anime units (~3.5 heads), procedural parts
 function weaponMesh(kind,accent){
@@ -1300,7 +1449,7 @@ function loadGLBModels(){
    const wrap=new THREE.Group();wrap.add(m);
    wrap.userData.animations=gltf.animations||[];
    if(wrap.userData.animations.length)window.__animLoaded=(window.__animLoaded||0)+1;
-   _glbTemplates[type]=wrap;window.__glbLoaded++;
+   _glbTemplates[type]=wrap;window.__glbLoaded++;precompileShaders();
    (_glbPending[type]||[]).forEach(g=>applyGLB(type,g));
    _glbPending[type]=[];
   },undefined,err=>{console.warn("GLB load failed",type,err);});
@@ -1325,12 +1474,12 @@ function loadGLBModels(){
  window.__gateLoaded=0;window.__altarLoaded=0;
  loader.load("assets/models/gate.glb",gltf=>{
   const m=gltf.scene;m.scale.setScalar(0.88);m.position.set(14.5,0,-0.55);
-  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}});
   m.userData.gateGLB=true;scene.add(m);gatePlaceholder.visible=false;window.__gateLoaded=1;
  },undefined,err=>{console.warn("gate GLB load failed",err);});
  loader.load("assets/models/flame-altar.glb",gltf=>{
   const m=gltf.scene;m.scale.setScalar(0.92);m.position.set(FIREX,0,FIREZ);
-  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}});
   m.userData.altarGLB=true;scene.add(m);if(altarPlaceholder)altarPlaceholder.visible=false;
   if(flame)flame.position.y=1.62; // brazier rim 1.75*0.92=1.61, flame sits in bowl
   window.__altarLoaded=1;
@@ -1347,10 +1496,23 @@ function loadGLBModels(){
   const sc=2.7/Math.max(0.001,size.y);m.scale.set(sc*1.2,sc,sc*1.35); // chunkier cross-section
   m.position.set(-center.x*sc*1.2,-center.y*sc,-center.z*sc*1.35);
   const wrap=new THREE.Group();wrap.add(m);_pickTpl=wrap;window.__pickLoaded=1;
-  if(G.marked&&G.marked.size)rebuildTiles();
+  if(G.marked&&G.marked.size)refreshMarkers();
  },undefined,err=>{console.warn("pickaxe GLB load failed",err);});
+ Object.entries(DECOR_GLB).forEach(([name,url])=>{
+  loader.load(url,gltf=>{
+   const m=gltf.scene;
+   m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();
+    if(o.material.color)o.material.color.setHex(0xc79b78);}});
+   const wrap=new THREE.Group();wrap.add(m);
+   _decorTpl[name]=wrap;window.__decorLoaded++;
+   buildFixedDecor();rebuildTiles();
+  },undefined,err=>{console.warn("decor GLB load failed",name,err);});
+ });
 }
 loadGLBModels();
+function precompileShaders(){try{
+ if(renderer.compileAsync)renderer.compileAsync(scene,camera).catch(()=>{});
+ else renderer.compile(scene,camera);}catch(e){}}
 function makeUnitMesh(type){
  const T=TYPES[type],g=new THREE.Group();
  const vary=0.9+Math.random()*0.2;
@@ -1595,7 +1757,10 @@ const tileAt=(x,z)=>inB(x,z)?G.tiles[z][x]:null;
 const isOpen=(x,z)=>{const t=tileAt(x,z);return t&&!["rock","silver"].includes(t.t);};
 const dist2=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function msg(t){$("msg").textContent=t;}
-function roomCount(r){let n=0;for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(G.tiles[z][x].room===r)n++;return n;}
+let _roomCounts=null;
+function roomCount(r){
+ if(_roomCounts)return _roomCounts[r]||0;
+ let n=0;for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(G.tiles[z][x].room===r)n++;return n;}
 const BASE_DIG_COEF=0.8; // 銀礦 3.0/0.8=3.75秒/格、岩壁 2.0/0.8=2.5秒/格（舊係數0.55）
 function digSpeedMul(){return 1+Math.min(1.2,roomCount("mine")*0.12);}
 function digSeconds(silver){return (silver?3.0:2.0)/(BASE_DIG_COEF*digSpeedMul());}
@@ -1605,21 +1770,41 @@ function floatText(x,y,z,text,color,big){
  floaters.push({el,x,y,z,t:0});
 }
 let floaters=[];
-function bfs(sx,sz,tx,tz,throughRock){
- // Dijkstra; rock cost high if throughRock
- const dist={},prev={},q=[[0,sx,sz]];dist[key(sx,sz)]=0;
- while(q.length){q.sort((a,b)=>a[0]-b[0]);const[d,x,z]=q.shift();
-  if(x===tx&&z===tz)break;
-  if(d>dist[key(x,z)])continue;
-  for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,nz=z+dz;
+function bfs(sx,sz,tx,tz,throughRock,wallCost){
+ // Dijkstra (rock cost 26, open 1) with binary heap + typed arrays.
+ // Old version sorted and shift()ed the queue every step with string keys:
+ // O(n^2 log n) on 600 tiles, re-run per unit every 0.6-0.9s = freeze spike.
+ const dist=new Float32Array(W*H).fill(Infinity),prev=new Int16Array(W*H).fill(-1);
+ const heapD=[],heapI=[];
+ const push=(d,i)=>{heapD.push(d);heapI.push(i);let c=heapD.length-1;
+  while(c>0){const par=(c-1)>>1;if(heapD[par]<=heapD[c])break;
+   [heapD[par],heapD[c]]=[heapD[c],heapD[par]];[heapI[par],heapI[c]]=[heapI[c],heapI[par]];c=par;}};
+ const pop=()=>{const topD=heapD[0],topI=heapI[0],ld=heapD.pop(),li=heapI.pop();
+  if(heapD.length){heapD[0]=ld;heapI[0]=li;let c=0;
+   for(;;){let l=c*2+1,r=l+1,m=c;
+    if(l<heapD.length&&heapD[l]<heapD[m])m=l;
+    if(r<heapD.length&&heapD[r]<heapD[m])m=r;
+    if(m===c)break;
+    [heapD[m],heapD[c]]=[heapD[c],heapD[m]];[heapI[m],heapI[c]]=[heapI[c],heapI[m]];c=m;}}
+  return[topD,topI];};
+ const si=sz*W+sx,ti=tz*W+tx;dist[si]=0;push(0,si);
+ while(heapD.length){const[d,i]=pop();
+  if(i===ti)break;
+  if(d>dist[i])continue;
+  const x=i%W,z=(i/W)|0;
+  for(let dir=0;dir<4;dir++){const nx=x+(dir===0?1:dir===1?-1:0),nz=z+(dir===2?1:dir===3?-1:0);
    if(!inB(nx,nz))continue;
    const rock=!isOpen(nx,nz);
    if(rock&&!throughRock)continue;
-   const nd=d+(rock?26:1);
-   if(dist[key(nx,nz)]===undefined||nd<dist[key(nx,nz)]){dist[key(nx,nz)]=nd;prev[key(nx,nz)]=[x,z];q.push([nd,nx,nz]);}}}
- if(dist[key(tx,tz)]===undefined)return null;
- const path=[];let cur=[tx,tz];
- while(cur){path.unshift(cur);cur=prev[key(cur[0],cur[1])];}
+   // Cheval-de-frise: enemies pay 60 (detour unless sealed, then they
+   // attack it in enemyAdvance); disciples pay 8 (prefer detour, can
+   // still slip through own wall so they never get stuck outside)
+   const isWall=G.tiles[nz][nx].room==="wall";
+   const nd=d+(rock?26:isWall?(wallCost||8):1),ni=nz*W+nx;
+   if(nd<dist[ni]){dist[ni]=nd;prev[ni]=i;push(nd,ni);}}}
+ if(dist[ti]===Infinity)return null;
+ const path=[];let cur=ti;
+ while(cur!==-1){path.unshift([cur%W,(cur/W)|0]);cur=prev[cur];}
  if(path.length>1)path.shift();
  return path;
 }
@@ -1644,7 +1829,7 @@ function unlockedWaimen(){return roomCount("dorm")>=4&&roomCount("canteen")>=4;}
 function say(u,text){floatText(u.x,2.9,u.z,text,"#3a342a");}
 function describeUnit(u){if(!u)return;const T=TYPES[u.type];
  $("selected").textContent=u.name+"（"+T.name+" Lv"+u.level+"）血量 "+Math.ceil(u.hp)+"/"+u.maxhp+"・飽食 "+Math.round(u.hunger)+"・體力 "+Math.round(u.energy)+(u.carry?"・揹著 "+u.carry+" 銀":"");}
-function hallTile(){return[11+Math.floor(Math.random()*8),10+Math.floor(Math.random()*6)];}
+function hallTile(){return[12+Math.floor(Math.random()*6),11+Math.floor(Math.random()*4)];}
 function roomTiles(r){const a=[];for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(G.tiles[z][x].room===r)a.push([x,z]);return a;}
 function addDisciple(fromReward){
  const type=unlockedWaimen()?"waimen":"zayi";
@@ -1662,24 +1847,28 @@ const GOALS=[
  {t:"守住聖火，打退全部五波",check:()=>G.wave>=5&&G.waveState==="done"}
 ];
 function goalsDone(){return GOALS.slice(0,7).filter(g=>g.check()).length;}
+const _hudCache={};
+function setText(id,v){if(_hudCache[id]!==v){_hudCache[id]=v;$(id).textContent=v;}}
+function setHTML(id,v){if(_hudCache[id]!==v){_hudCache[id]=v;$(id).innerHTML=v;}}
 function updateHUD(){
+ _roomCounts={};for(let z=0;z<H;z++)for(let x=0;x<W;x++){const r=G.tiles[z][x].room;if(r)_roomCounts[r]=(_roomCounts[r]||0)+1;}
  G.silverCap=700+roomCount("vault")*150;
- $("silver").textContent="銀子 "+Math.floor(G.silver)+" / "+G.silverCap;
+ setText("silver","銀子 "+Math.floor(G.silver)+" / "+G.silverCap);
  const c=t=>countType(t);
- $("dcount").textContent=innerWidth<900?("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人"):("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）");
- $("waveinfo").textContent=G.waveState==="fight"?("第 "+G.wave+" 波交戰中・正派剩 "+(G.enemies.length+G.spawnQueue.length)+" 人"):
-  G.waveState==="done"?"五波全數打退":("下一波（第 "+(G.wave+1)+" 波）"+Math.ceil(G.waveTimer)+" 秒");
- $("diginfo").textContent=innerWidth<900?("⛏ 挖速 "+Math.round(digSpeedMul()*100)+"%・銀礦"+digSeconds(true).toFixed(1)+"秒"):("⛏ 挖礦速度 "+Math.round(digSpeedMul()*100)+"%（挖礦廠 "+roomCount("mine")+" 格・銀礦 "+digSeconds(true).toFixed(1)+" 秒/格・岩壁 "+digSeconds(false).toFixed(1)+" 秒/格）");
- $("firehp").textContent=Math.ceil(G.fire)+" / "+G.fireMax;
+ setText("dcount",innerWidth<900?("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人"):("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）"));
+ setText("waveinfo",G.waveState==="fight"?("第 "+G.wave+" 波交戰中・正派剩 "+(G.enemies.length+G.spawnQueue.length)+" 人"):
+  G.waveState==="done"?"五波全數打退":("下一波（第 "+(G.wave+1)+" 波）"+Math.ceil(G.waveTimer)+" 秒"));
+ setText("diginfo",innerWidth<900?("⛏ 挖速 "+Math.round(digSpeedMul()*100)+"%・銀礦"+digSeconds(true).toFixed(1)+"秒"):("⛏ 挖礦速度 "+Math.round(digSpeedMul()*100)+"%（挖礦廠 "+roomCount("mine")+" 格・銀礦 "+digSeconds(true).toFixed(1)+" 秒/格・岩壁 "+digSeconds(false).toFixed(1)+" 秒/格）"));
+ setText("firehp",Math.ceil(G.fire)+" / "+G.fireMax);
  $("firefill").style.width=Math.max(0,G.fire/G.fireMax*100)+"%";
- $("goals").innerHTML=GOALS.map((g,i)=>'<li class="'+(g.check()?"done":"")+'">'+(g.check()?"☑ ":"☐ ")+g.t+"</li>").join("");
- $("recruit").innerHTML=
+ setHTML("goals",GOALS.map((g,i)=>'<li class="'+(g.check()?"done":"")+'">'+(g.check()?"☑ ":"☐ ")+g.t+"</li>").join(""));
+ setHTML("recruit",
   "<li>外門弟子（"+c("waimen")+"/4）：弟子房 "+roomCount("dorm")+"/4 格＋膳堂 "+roomCount("canteen")+"/4 格</li>"+
   "<li>刀客（"+c("daoke")+"/3）：藏經閣 "+roomCount("library")+"/4 格＋練功場 "+roomCount("train")+"/4 格</li>"+
   "<li>毒師（"+c("dushi")+"/2）：藏經閣 "+roomCount("library")+"/8 格＋練功場 "+roomCount("train")+"/4 格（遠程放毒）</li>"+
   "<li>毒醫聖女（"+c("shengnv")+"/2）：藏經閣 "+roomCount("library")+"/6 格＋練功場 "+roomCount("train")+"/4 格（不主攻，自動治療受傷弟子）</li>"+
   "<li>雜役（"+c("zayi")+"/5）：弟子房 "+roomCount("dorm")+"/8 格＋膳堂 "+roomCount("canteen")+"/4 格</li>"+
-  "<li>⛏ 挖礦廠（已有 "+roomCount("mine")+" 格）：每格全體挖礦速度 +12%、上限 +120%（10 格封頂），目前挖礦速度 "+Math.round(digSpeedMul()*100)+"%（銀礦 "+digSeconds(true).toFixed(1)+" 秒/格、岩壁 "+digSeconds(false).toFixed(1)+" 秒/格）</li>";
+  "<li>⛏ 挖礦廠（已有 "+roomCount("mine")+" 格）：每格全體挖礦速度 +12%、上限 +120%（10 格封頂），目前挖礦速度 "+Math.round(digSpeedMul()*100)+"%（銀礦 "+digSeconds(true).toFixed(1)+" 秒/格、岩壁 "+digSeconds(false).toFixed(1)+" 秒/格）</li>");
  const sb=$("summonBtn"),done=goalsDone();
  if(G.leader){sb.disabled=true;sb.textContent="👑 教主本尊降臨中…剩 "+Math.ceil(G.leaderT)+" 秒";}
  else if(G.summonUsed){sb.disabled=true;sb.textContent="👑 召喚教主（已使用）";}
@@ -1688,6 +1877,7 @@ function updateHUD(){
  $("earlyBtn").style.display=(G.started&&G.waveState==="prep"&&!G.over)?"":"none";
  document.querySelectorAll("[data-room]").forEach(b=>{
   const el=b.querySelector("[data-roomcount]");if(el)el.textContent=roomCount(b.dataset.room);});
+ _roomCounts=null;
 }
 // ---------- sfx (dev: default off, separate toggle) ----------
 let sfxOn=false,audioCtx=null;
@@ -1746,10 +1936,11 @@ function rollChestRewards(){
   for(const d of defs){r-=d[1];if(r<=0){got=[d[0]];break;}}}
  return got;
 }
-let particles=[];
+let particles=[];const _burstMats={};
 function burst(x,z,color,n){
- for(let i=0;i<(n||16);i++){const m=sph(0.09,color,x,1.2,z);
-  m.material=new THREE.MeshBasicMaterial({color});
+ if(!_burstMats[color])_burstMats[color]=new THREE.MeshBasicMaterial({color});
+ for(let i=0;i<(n||16);i++){const m=sph(0.09,_burstMats[color],x,1.2,z);
+  m.castShadow=false;
   particles.push({m,vx:(Math.random()-0.5)*4,vy:2.5+Math.random()*3,vz:(Math.random()-0.5)*4,t:0});}
 }
 function spawnChest(x,z){
@@ -1758,7 +1949,10 @@ function spawnChest(x,z){
  const lid=box(0.9,0.22,0.7,0xa85a1c,0,0.38,0,g);
  box(0.18,0.3,0.08,0xf2c94c,0,0.18,0.36,g);
  const label=textSprite("🎁 點我開箱","#b8860b",0.8);label.position.y=1.15;g.add(label);
- const light=new THREE.PointLight(0xffcc44,3,5,2);light.position.y=0.8;g.add(light);
+ // No PointLight here: adding/removing a light changes the light count and
+ // forces every material's shader to recompile = whole-screen freeze.
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.85,depthWrite:false}));
+ glow.scale.set(2.2,2.2,1);glow.position.y=0.8;g.add(glow);
  const chest={x,z,mesh:g,lid,t:Math.random()*6};
  g.traverse(o=>{o.userData.chestRef=chest;});
  G.chests.push(chest);msg("挖到寶箱！點寶箱開箱，裡面有 1~2 種獎勵。");floatText(x,2.6,z,"🎁 挖到寶箱！","#b8860b");sfx("coin");
@@ -1802,7 +1996,7 @@ function pickupDrop(drop){
 // ---------- AI ----------
 function setPath(u,tx,tz,throughRock){
  const sx=Math.round(u.x),sz=Math.round(u.z);
- u.path=bfs(sx,sz,tx,tz,throughRock);u.pathI=0;
+ u.path=bfs(sx,sz,tx,tz,throughRock,u.side==="enemy"?60:8);u.pathI=0;
  return !!u.path;
 }
 function moveAlong(u,dt){
@@ -1848,7 +2042,8 @@ function attackUnit(u,target){
 function spawnProjectile(from,target,amt,opts){
  opts=opts||{};
  const color=opts.heal?(from.side==="player"?0x37d67a:0xf2c94c):(opts.poison?0x9b30d9:0xd7dee8);
- const m=sph(opts.heal?0.16:0.11,new THREE.MeshBasicMaterial({color}),from.x,1.45,from.z);
+ if(!_burstMats[color])_burstMats[color]=new THREE.MeshBasicMaterial({color});
+ const m=sph(opts.heal?0.16:0.11,_burstMats[color],from.x,1.45,from.z);
  m.castShadow=false;
  G.projectiles.push({mesh:m,x:from.x,z:from.z,target,amt,poison:!!opts.poison,heal:!!opts.heal,from});
 }
@@ -2061,6 +2256,25 @@ function enemyAdvance(u,tx,tz,dt){
   u.repathT=0.9;setPath(u,tx,tz,true);
  }
  const next=u.path&&u.path[u.pathI];
+ if(next&&G.tiles[next[1]][next[0]].room==="wall"){
+  const d=Math.hypot(next[0]-u.x,next[1]-u.z);
+  const reach=Math.max(1.25,TYPES[u.type].range);
+  if(d<=reach){
+   u.mesh.rotation.y=Math.atan2(next[0]-u.x,next[1]-u.z);
+   if(u.cd<=0){u.cd=1;u.animT=0.35;
+    const t=G.tiles[next[1]][next[0]];
+    const dmg=u.atk*(0.85+Math.random()*0.3);
+    t.wallHp=(t.wallHp??WALL_HP)-dmg;
+    floatText(next[0],1.7,next[1],"拒馬牆 -"+Math.round(dmg),"#8a6d4b");
+    burst(next[0],next[1],0x8a6d4b,6);sfx("hit");
+    if(t.wallHp<=0){t.room=null;delete t.wallHp;
+     floatText(next[0],2.2,next[1],"拒馬牆被攻破！","#c0392b",true);
+     msg("拒馬牆被攻破了！");rebuildTiles();}
+    else buildWalls(roomTiles("wall").map(([x,z])=>({type:"wall",x,z})));
+    u.path=null;}
+  }else moveAlong(u,dt);
+  return;
+ }
  if(next&&!isOpen(next[0],next[1])){
   const d=Math.hypot(next[0]-u.x,next[1]-u.z);
   if(d<1.4){
@@ -2194,6 +2408,7 @@ function salaryTick(dt){
 const tracks={day:new Audio("assets/Jianghu_Main_Theme.mp3"),
  battle:new Audio("assets/Jianghu_Battle.mp3"),night:new Audio("assets/Ink_Jianghu_Night.mp3")};
 Object.values(tracks).forEach(a=>{a.loop=true;a.volume=1;a.preload="auto";try{a.load();}catch(e){}});
+const _trackList=Object.entries(tracks);
 let musicOn=true,curTrack=null,musicGraphReady=false,lastMusicTry=0;
 const musicGain={},musicPlayPending={},musicPriming={};
 const TRACK_NAMES={day:"江湖主題曲",battle:"戰鬥曲",night:"水墨夜晚曲"};
@@ -2254,6 +2469,10 @@ function dayPhase(){
  if(t<220)return{name:"🌙 晚上",night:1,pos:t};
  return{name:"🌅 黎明",night:1-sm((t-220)/20),pos:t};
 }
+const _dayBg=new THREE.Color(0xdcecf2),_nightBg=new THREE.Color(0x1b2a3d),_duskBg=new THREE.Color(0xf0a868);
+const _hemiDay=new THREE.Color(0xfff4dc),_hemiNight=new THREE.Color(0x7e97b8);
+const _sunDay=new THREE.Color(0xfff0d4),_sunNight=new THREE.Color(0x8fb4e8),_sunDusk=new THREE.Color(0xff9a4d);
+const _tmpColor=new THREE.Color();
 function updateDayNight(dt,realDt){
  if(G.waveState!=="fight")G.dayT+=dt;
  const inTerritory=G.enemies.some(e=>G.playerOpen.has(key(Math.floor(e.x),Math.floor(e.z))));
@@ -2262,12 +2481,12 @@ function updateDayNight(dt,realDt){
   floatText(FIREX,4.4,FIREZ,"☀️ 敵入勢力範圍，天亮了！","#b8860b",true);}
  if(!inTerritory)G.forcedDay=false;
  const ph=dayPhase();let night=G.forcedDay?0:ph.night;
- $("dayinfo").textContent=G.forcedDay?"☀️ 白天（敵入勢力範圍）":ph.name;
- $("dayfill").style.width=(ph.pos/240*100)+"%";
- const dayBg=new THREE.Color(0xdcecf2),nightBg=new THREE.Color(0x1b2a3d),duskBg=new THREE.Color(0xf0a868);
- let bg=dayBg.clone().lerp(nightBg,night);
+ setText("dayinfo",G.forcedDay?"☀️ 白天（敵入勢力範圍）":ph.name);
+ const dayPct=Math.round(ph.pos/240*200)/2;
+ if(_hudCache.dayfill!==dayPct){_hudCache.dayfill=dayPct;$("dayfill").style.width=dayPct+"%";}
+ const bg=_tmpColor.copy(_dayBg).lerp(_nightBg,night);
  const duskF=(ph.name.includes("黃昏")||ph.name.includes("黎明"))&&!G.forcedDay?Math.sin(Math.PI*night):0;
- if(duskF>0)bg.lerp(duskBg,0.55*duskF);
+ if(duskF>0)bg.lerp(_duskBg,0.55*duskF);
  scene.background.copy(bg);scene.fog.color.copy(bg);
  scene.fog.near=62-night*20;scene.fog.far=142-night*37;
  if(moonSprite)moonSprite.material.opacity=night*0.95;
@@ -2275,9 +2494,8 @@ function updateDayNight(dt,realDt){
  if(backdropMat)backdropMat.opacity=0.55+night*0.35;
  fill.intensity=0.45-night*0.25;
  hemi.intensity=0.95-night*0.53;sun.intensity=2.25-night*1.9;
- hemi.color.copy(new THREE.Color(0xfff4dc).lerp(new THREE.Color(0x7e97b8),night));
- sun.color.copy(new THREE.Color(0xfff0d4).lerp(new THREE.Color(0x8fb4e8),night)
-   .lerp(new THREE.Color(0xff9a4d),0.65*duskF));
+ hemi.color.copy(_hemiDay).lerp(_hemiNight,night);
+ sun.color.copy(_sunDay).lerp(_sunNight,night).lerp(_sunDusk,0.65*duskF);
  renderer.toneMappingExposure=1.18-night*0.16;
  fireLight.intensity=24+night*22+Math.sin(G.time*9)*4;
  // red ring stays fixed on the tile top; only the pickaxe floats above it
@@ -2288,20 +2506,23 @@ function updateDayNight(dt,realDt){
    p.rotation.y=Math.sin(G.time*1.7+i*1.7)*0.38;
    p.rotation.z=Math.sin(G.time*2.1+i*1.7)*0.07;
    p.scale.setScalar(0.38*(1+night*0.22));}
-  (m.userData.mats||[]).forEach(mt=>mt.emissiveIntensity=0.45+night*1.5);if(m.userData.haloMat)m.userData.haloMat.opacity=0.5+night*0.45;});
+  (m.userData.mats||[]).forEach(mt=>mt.emissiveIntensity=0.85+night*1.35);
+  if(m.userData.haloMat)m.userData.haloMat.opacity=0.62+night*0.33;
+  if(m.userData.glow){const gs=1.9+Math.sin(G.time*3.49+i*1.7)*0.1;m.userData.glow.scale.set(gs,gs,1);}});
+ if(_pickGlowMat)_pickGlowMat.opacity=0.42+night*0.3;
  // music desired（淡入淡出用真實時間，不受暫停/結算/2倍速影響）
  // 預載 play() 若在 iOS 上長時間不回應，priming 旗標會卡住並阻止舊曲暫停，
  // 造成時段已切換、舊曲卻還在播；超過 3 秒視為失效並清除。
  const nowMs=performance.now();
- Object.keys(musicPriming).forEach(k=>{
-  if(musicPriming[k]&&nowMs-musicPriming[k]>3000)musicPriming[k]=false;});
+ for(const k in musicPriming)
+  if(musicPriming[k]&&nowMs-musicPriming[k]>3000)musicPriming[k]=false;
  const want=desiredTrack(night);
  if(want!==curTrack){curTrack=want;if(musicOn)tryPlayTrack(want,true);
   Object.entries(tracks).forEach(([k,a])=>{if(k!==want)
    setTimeout(()=>{if(k!==curTrack&&!musicPriming[k])a.pause();},1200);});}
  else if(want&&musicOn&&tracks[want].paused)tryPlayTrack(want,false); // play() 被擋下時節流重試，不再永久無聲
  const fdt=Math.max(0,Math.min(0.1,realDt!==undefined?realDt:dt));
- Object.entries(tracks).forEach(([k,a])=>{
+ for(const[k,a]of _trackList){
   const target=(musicOn&&k===curTrack)?0.8:0; // 音量固定預設值（滑桿已移除）
   if(musicGain[k]){
    const g=musicGain[k];
@@ -2311,9 +2532,9 @@ function updateDayNight(dt,realDt){
    a.volume=target;
    if(k!==curTrack&&!a.paused)a.pause();
   }
- });
- $("trackinfo").textContent=!G.started?"🎵 音樂待開始":
-  (!musicOn?"🎵 音樂關（"+(TRACK_NAMES[curTrack]||"")+"）":"🎵 "+(TRACK_NAMES[curTrack]||""));
+ }
+ setText("trackinfo",!G.started?"🎵 音樂待開始":
+  (!musicOn?"🎵 音樂關（"+(TRACK_NAMES[curTrack]||"")+"）":"🎵 "+(TRACK_NAMES[curTrack]||"")));
 }
 // ---------- input ----------
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
@@ -2393,7 +2614,7 @@ function tapAction(ev){
   if(t.t==="rock"||t.t==="silver"){
    if(G.marked.has(key(x,z))){G.marked.delete(key(x,z));msg("取消挖掘標記。");}
    else{G.marked.set(key(x,z),true);msg("標記挖掘，雜役出發！");}
-   rebuildTiles();
+   refreshMarkers();
   }else msg(t.t==="hall"||t.t==="gate"?"這裡是大廳／山門，點旁邊的岩壁或銀礦挖掘。":"這裡已經挖通了，點岩壁或銀礦標記挖掘。");
  }
  if(tool==="build"){
@@ -2401,21 +2622,36 @@ function tapAction(ev){
   if(Math.abs(x+0.5-FIREX)<1&&Math.abs(z+0.5-FIREZ)<1)return;
   const R=ROOMS[G.roomSel];
   if(G.silver<R.cost){msg("銀子不夠蓋"+R.name+"（每格 "+R.cost+" 銀）！先挖銀礦。");return;}
-  G.silver-=R.cost;t.room=G.roomSel;G.playerOpen.add(key(x,z));
+  G.silver-=R.cost;t.room=G.roomSel;if(G.roomSel==="wall")t.wallHp=WALL_HP;
+  G.playerOpen.add(key(x,z));
   sfx("coin");rebuildTiles();updateHUD();
  }
  if(tool==="demo"){
   if(t.room){const refund=Math.floor(ROOMS[t.room].cost/2);G.silver+=refund;
    floatText(x,2.2,z,"拆除 +"+refund+" 銀","#7a6f5c");
-   t.room=null;rebuildTiles();updateHUD();}
+   t.room=null;delete t.wallHp;rebuildTiles();updateHUD();}
  }
 }
 let pointers=new Map(),downInfo=null,longTimer=null,longActive=false,longCount=0,pinchD=0,gesture=null,digPaint="mark",digVisited=new Set(),spaceDown=false,painting=false;
 let camVel={yaw:0,pitch:0},keysDown=new Set();
+let panDrag=false,panVel={x:0,z:0},lastMoveT=0;
+// Screen-drag -> ground pan, scene follows the finger. World-per-pixel
+// from camera distance/FOV so panning tracks the finger at any zoom;
+// vertical term divided by sin(pitch) for ground foreshortening.
+function panBy(dx,dy){
+ const h=Math.max(200,canvas.clientHeight);
+ const wpp=2*cam.dist*Math.tan(camera.fov*Math.PI/360)/h*0.62;
+ const sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw);
+ const sp=Math.max(0.45,Math.sin(Math.max(0.25,Math.min(1.45,cam.pitch))));
+ const mx=(-cy*dx+sy*dy/sp)*wpp,mz=(sy*dx+cy*dy/sp)*wpp;
+ cam.tx=Math.max(1,Math.min(28,cam.tx+mx));
+ cam.tz=Math.max(-1,Math.min(20,cam.tz+mz));
+ camGoal=null;applyCam();return[mx,mz];
+}
 canvas.addEventListener("pointerdown",ev=>{
  canvas.setPointerCapture(ev.pointerId);
  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
- if(pointers.size===2){const a=[...pointers.values()];
+ if(pointers.size===2){panDrag=false;const a=[...pointers.values()];
   gesture={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),ang:Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x),
    mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2};
   longActive=false;clearLong();downInfo=null;return;}
@@ -2447,7 +2683,7 @@ function markDrag(x,z){
  if(digVisited.has(key(x,z))||longCount>=5)return;
  digVisited.add(key(x,z));
  if(digPaint==="mark")G.marked.set(key(x,z),true);else G.marked.delete(key(x,z));
- longCount++;rebuildTiles();
+ longCount++;refreshMarkers();
   $("longring").textContent=longCount+"/5";
 }
 function clearLong(){if(longTimer)clearInterval(longTimer);longTimer=null;$("longring").style.display="none";}
@@ -2460,20 +2696,37 @@ canvas.addEventListener("pointermove",ev=>{
   const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
   const ang=Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x);
   const mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2;
-  if(d>0&&gesture.d>0)cam.dist=Math.max(13,Math.min(52,cam.dist*gesture.d/d));
+  if(d>0&&gesture.d>0)cam.dist=Math.max(13,Math.min(52,cam.dist*Math.pow(gesture.d/d,0.92)));
   let da=ang-gesture.ang;
   while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
-  cam.yaw+=da*0.5;camVel.yaw=da*0.5*60;
-  const sc=cam.dist/900;
-  cam.tx=Math.max(2,Math.min(27,cam.tx-((mx-gesture.mx)*Math.cos(cam.yaw)-(my-gesture.my)*Math.sin(cam.yaw))*sc));
-  cam.tz=Math.max(0,Math.min(19,cam.tz+((mx-gesture.mx)*Math.sin(cam.yaw)+(my-gesture.my)*Math.cos(cam.yaw))*sc));
+  // twist rotates 1:1 with the fingers (was 0.5x, felt stuck); tiny
+  // jitter below ~0.15deg/event is ignored so pinch/pan stay stable
+  const nowT=performance.now(),dtEv=Math.max(8,nowT-(lastMoveT||nowT-16))/1000;lastMoveT=nowT;
+  if(Math.abs(da)>0.0026){cam.yaw+=da;
+   camVel.yaw=camVel.yaw*0.55+Math.max(-3.2,Math.min(3.2,da/dtEv))*0.45;}
+  panBy(mx-gesture.mx,my-gesture.my);
   gesture={d,ang,mx,my};camGoal=null;applyCam();return;
  }
  if(longActive){const p=pick(ev);if(p.tile)markDrag(p.tile.x,p.tile.z);return;}
- if(downInfo&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>16)clearLong();
  if(painting&&(tool==="build"||tool==="demo")){tapAction(ev);return;}
- if(camMode||spaceDown||(downInfo&&downInfo.button!==0)){
-  cam.yaw-=dx*0.0026;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+dy*0.0019));camVel.yaw=-dx*0.0026*60;camVel.pitch=dy*0.0019*60;
+ // Quick single-finger drag pans the map (dig tool or camera mode).
+ // Hold 0.2s first and drag = dig-marking (longActive above), so the
+ // two never fight: movement before the ring fills means "move map".
+ if(downInfo&&downInfo.button===0&&(camMode||tool==="dig")){
+  if(!panDrag&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>12){
+   panDrag=true;clearLong();}
+  if(panDrag){
+   const nowT=performance.now(),dtEv=Math.max(8,nowT-(lastMoveT||nowT-16))/1000;lastMoveT=nowT;
+   const[mx,mz]=panBy(dx,dy);
+   panVel.x=panVel.x*0.55+(mx/dtEv)*0.45;
+   panVel.z=panVel.z*0.55+(mz/dtEv)*0.45;
+   return;}
+ }
+ if(spaceDown||(downInfo&&downInfo.button!==0)){
+  cam.yaw-=dx*0.0042;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+dy*0.003));
+  const nowT=performance.now(),dtEv=Math.max(8,nowT-(lastMoveT||nowT-16))/1000;lastMoveT=nowT;
+  camVel.yaw=camVel.yaw*0.55+Math.max(-3.2,Math.min(3.2,-dx*0.0042/dtEv))*0.45;
+  camVel.pitch=dy*0.003/dtEv;
   camGoal=null;applyCam();
  }
 });
@@ -2482,11 +2735,13 @@ function endPointer(ev){
  if(pointers.size<2)gesture=null;
  const wasLong=longActive;longActive=false;clearLong();
  const wasPainting=painting;painting=false;
+ const wasPan=panDrag;panDrag=false;
+ if(performance.now()-lastMoveT>90){panVel={x:0,z:0};camVel.yaw*=0.25;}
  if(wasLong){
   if(longCount>0)msg(digPaint==="mark"?"已標記 "+longCount+" 格挖掘，雜役會依序去挖。":"已取消 "+longCount+" 格挖掘標記。");
   downInfo=null;return;
  }
- if(wasPainting){downInfo=null;return;}
+ if(wasPainting||wasPan){downInfo=null;return;}
  if(downInfo&&ev.button===0&&!camMode){
   const moved=Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y);
   if(moved<=16&&G.started&&!G.over)tapAction(ev);
@@ -2494,7 +2749,7 @@ function endPointer(ev){
  downInfo=null;
 }
 canvas.addEventListener("pointerup",endPointer);
-canvas.addEventListener("pointercancel",ev=>{pointers.delete(ev.pointerId);if(pointers.size<2)gesture=null;longActive=false;clearLong();painting=false;downInfo=null;});
+canvas.addEventListener("pointercancel",ev=>{pointers.delete(ev.pointerId);if(pointers.size<2)gesture=null;longActive=false;clearLong();painting=false;panDrag=false;downInfo=null;});
 canvas.addEventListener("wheel",ev=>{ev.preventDefault();
  cam.dist=Math.max(13,Math.min(52,cam.dist*Math.exp(ev.deltaY*0.0012)));camGoal=null;applyCam();},{passive:false});
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
@@ -2514,7 +2769,7 @@ $("camIn").onclick=()=>{camGoal={...cam,dist:Math.max(13,cam.dist*0.76)};};
 $("camOut").onclick=()=>{camGoal={...cam,dist:Math.min(52,cam.dist*1.3)};};
 $("camFull").onclick=()=>{camGoal={yaw:-Math.PI/4,pitch:0.73,dist:38,tx:14.5,tz:9.5};};
 $("camMode").onclick=e=>{camMode=!camMode;e.target.classList.toggle("on",camMode);
- msg(camMode?"鏡頭模式：單指拖曳旋轉視角。":"操作模式：點格子下指令。");};
+ msg(camMode?"鏡頭模式：單指拖曳移動畫面，雙指扭轉旋轉、開合縮放。":"操作模式：點格子下指令，快速拖曳也可移動畫面。");};
 
 // ---------- comments (localStorage) ----------
 const LS_N="jiaozhu_notes",LS_H="jiaozhu_history";
@@ -2638,7 +2893,7 @@ $("startBtn").onclick=()=>{
  updateHUD();
 };
 // ---------- main loop ----------
-let last=performance.now(),hudT=0;
+let last=performance.now(),hudT=0;const _tmpVec=new THREE.Vector3();
 function loop(now){
  requestAnimationFrame(loop);
  let elapsed=(now-last)/1000,rawDt=Math.min(0.05,elapsed),musicDt=Math.min(0.5,elapsed),dt=rawDt;last=now;
@@ -2696,7 +2951,7 @@ function loop(now){
   hudT+=dt;if(hudT>0.4){hudT=0;updateHUD();}
  }else if(G.started){updateDayNight(0,musicDt);}
  // visuals always
- if(keysDown.size&&G.started){const sp=dt*cam.dist*0.55;
+ if(keysDown.size&&G.started){const sp=dt*cam.dist*0.8;
   let fx=0,fz=0;
   if(keysDown.has("ArrowUp"))fz-=1;if(keysDown.has("ArrowDown"))fz+=1;
   if(keysDown.has("ArrowLeft"))fx-=1;if(keysDown.has("ArrowRight"))fx+=1;
@@ -2704,9 +2959,13 @@ function loop(now){
   cam.tx=Math.max(2,Math.min(27,cam.tx+(fx*cy+fz*sy)*sp));
   cam.tz=Math.max(0,Math.min(19,cam.tz+(-fx*sy+fz*cy)*sp));
   camGoal=null;applyCam();}
- if(!pointers.size&&(Math.abs(camVel.yaw)>0.001||Math.abs(camVel.pitch)>0.001)){
+ if(!pointers.size&&(Math.abs(camVel.yaw)>0.001||Math.abs(camVel.pitch)>0.001||
+    Math.abs(panVel.x)>0.02||Math.abs(panVel.z)>0.02)){
   cam.yaw+=camVel.yaw*dt;cam.pitch=Math.max(0.3,Math.min(1.45,cam.pitch+camVel.pitch*dt));
-  const damp=Math.exp(-dt*6);camVel.yaw*=damp;camVel.pitch*=damp;applyCam();}
+  cam.tx=Math.max(1,Math.min(28,cam.tx+panVel.x*dt));
+  cam.tz=Math.max(-1,Math.min(20,cam.tz+panVel.z*dt));
+  const damp=Math.exp(-dt*3.2);camVel.yaw*=damp;camVel.pitch*=damp;
+  panVel.x*=Math.exp(-dt*4.5);panVel.z*=Math.exp(-dt*4.5);applyCam();}
  if(camGoal){
   const k=Math.min(1,dt*3.2);
   ["yaw","pitch","dist","tx","tz"].forEach(key2=>{cam[key2]+=(camGoal[key2]-cam[key2])*k;});
@@ -2839,17 +3098,17 @@ function loop(now){
  particles=particles.filter(p=>{p.t+=dt;p.vy-=7*dt;
   p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;
   if(p.t>0.9){scene.remove(p.m);return false;}return true;});
+ const _fr=floaters.length?wrap.getBoundingClientRect():null,_fh=canvas.clientHeight;
  floaters=floaters.filter(f=>{f.t+=dt;f.y+=dt*0.9;
-  const v=new THREE.Vector3(f.x,f.y,f.z).project(camera);
-  const r=wrap.getBoundingClientRect();
-  f.el.style.left=((v.x*0.5+0.5)*r.width)+"px";
-  f.el.style.top=((-v.y*0.5+0.5)*canvas.clientHeight)+"px";
+  const v=_tmpVec.set(f.x,f.y,f.z).project(camera);
+  f.el.style.left=((v.x*0.5+0.5)*_fr.width)+"px";
+  f.el.style.top=((-v.y*0.5+0.5)*_fh)+"px";
   f.el.style.opacity=String(Math.max(0,1-f.t/2.2));
   if(f.t>2.2){f.el.remove();return false;}return true;});
  renderGame();
 }
 // init
-spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();setToolHint();
+spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();setToolHint();precompileShaders();
 // screenshot showcase (?shot=close|full|battle) — visual check only, no gameplay change
 (function(){const shot=new URLSearchParams(location.search).get("shot");
  if(!shot)return;
@@ -2871,7 +3130,7 @@ spawnInitial();rebuildTiles();resize();applyCam();updateHUD();renderNotes();setT
   rebuildTiles();
   cam={yaw:-Math.PI/4,pitch:0.73,dist:38,tx:14.5,tz:9.5};camGoal=null;applyCam();
  }else if(shot==="pickaxe"){
-  [[10,11],[10,13],[19,12]].forEach(p=>G.marked.set(p[0]+","+p[1],true));
+  [[9,11],[9,13],[20,12]].forEach(p=>G.marked.set(p[0]+","+p[1],true));
   rebuildTiles();
   cam={yaw:0,pitch:0.62,dist:11.5,tx:14.5,tz:12.4};camGoal=null;applyCam();
  }
