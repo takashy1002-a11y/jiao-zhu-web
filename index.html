@@ -326,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.01c</div>
+  <div class="vermark">v2027.01.01d</div>
 </div>
 
 <div id="hud">
@@ -344,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.01c</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
+  <div id="verhud">v2027.01.01d</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -987,7 +987,7 @@ function roomFurniture(type,x,z,g,variant){
 function buildTiles(){
  if(tileGroup)scene.remove(tileGroup);
  tileGroup=new THREE.Group();scene.add(tileGroup);pickMeshes=[];
- const roomList=[];
+ const roomList=[];const tileTop=new Map();
  const inst={rock:[[],[],[]],cap:[[],[],[]],floor:{},crystal:[],moss:[],grass:[],chunk:[],spark:[]};
  const dummy=new THREE.Object3D();
  const pushInst=(arr,x,y,z,rx,ry,rz,sx,sy,sz,tile)=>{
@@ -1007,14 +1007,22 @@ function buildTiles(){
     pushInst(inst.grass,x-0.3+gi*0.22,hgt+0.2,z+0.32,0.25-gi*0.2,gi*1.1,(gi-1)*0.35,1,1,1,tileRef);
    if((x*13+z*29)%5===0)pushInst(inst.chunk,
      x-0.26+((x*7)%40)/100,hgt+0.16,z-0.2+((z*11)%40)/100,(x%5)*0.6,(z%7)*0.5,(x+z)%3*0.4,1,1.25,1,tileRef);
+   // actual top of this tile (cap + decorations); rock height varies per
+   // tile, so dig markers must float relative to this, not a fixed Y
+   let topY=hgt+0.14; // cap top
+   if((x*17+z*5)%6===0)topY=Math.max(topY,hgt+0.41); // grass tufts
+   if((x*13+z*29)%5===0)topY=Math.max(topY,hgt+0.35); // rock chunk
    if(t.t==="silver"){
     for(let i=0;i<4;i++){const cx=x-0.32+((x*13+z*7+i*29)%64)/100,
        cz=z-0.32+((x*7+z*17+i*23)%64)/100,ch=0.34+((i*37+x)%22)/100;
+     topY=Math.max(topY,hgt+ch-0.02); // crystal tip
      pushInst(inst.crystal,cx,hgt+ch/2-0.02,cz,((i*23)%10-5)/14,0,((i*31)%10-5)/14,
        1.1,ch/0.4,1.1,{kind:"tile",x,z});}
+    topY=Math.max(topY,hgt+0.58); // sparkle above crystals
     pushInst(inst.spark,x+0.2,hgt+0.42,z-0.14,0.6,0.8,0,1,1.7,1,{kind:"tile",x,z});
     pushInst(inst.spark,x-0.24,hgt+0.3,z+0.22,0.2,1.9,0.5,0.7,1.2,0.7,{kind:"tile",x,z});
    }
+   tileTop.set(x+","+z,topY);
   }else{
    let fk="floor";
    if(t.t==="hall")fk="hall";if(t.t==="gate")fk="gate";
@@ -1048,18 +1056,29 @@ function buildTiles(){
  // dig markers: real pickaxe GLB (CC0, 2k faces) floating/rotating with red
  // emissive glow for readability; procedural red pickaxe placeholder until loaded
  G.marked.forEach((v,k)=>{const[x,z]=k.split(",").map(Number);
-  const g=new THREE.Group();g.position.set(x,2.1,z);g.userData.marker=true;tileGroup.add(g);
+  // Marker group sits on THIS tile's top and never moves. The red ring is
+  // fixed just above the tile top; the pickaxe floats above the ring with
+  // a clear gap. Pickaxe half-height after tilt is ~0.60 (day scale) /
+  // ~0.73 (night scale), so centre offset 0.90 with +-0.12 bob keeps its
+  // lowest point clear of the tile/crystal even at night (0.90-0.12-0.73
+  // = 0.05), and in daytime the tip stays ~0.10 above the ring.
+  const topY=tileTop.has(k)?tileTop.get(k):0.1,pickY=0.90;
+  const g=new THREE.Group();g.position.set(x,topY,z);g.userData.marker=true;
+  g.userData.topY=topY;tileGroup.add(g);
+  // fixed red glow ring hugging the tile top (does not bob or rotate)
+  const haloMat=new THREE.MeshBasicMaterial({color:0xe02a12,transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false});
+  const halo=new THREE.Mesh(new THREE.RingGeometry(0.21,0.285,28),haloMat);
+  halo.rotation.x=-Math.PI/2;halo.position.y=0.08;g.add(halo);
+  g.userData.haloMat=haloMat;g.userData.halo=halo;
+  const pick=new THREE.Group();pick.position.y=pickY;g.add(pick);
+  g.userData.pick=pick;g.userData.pickY=pickY;
   if(_pickTpl){
    const body=_pickTpl.clone(true);const mats=[];
    body.traverse(o=>{if(o.isMesh){o.castShadow=true;o.material=o.material.clone();
     if(o.material.emissive){o.material.emissive=new THREE.Color(0x8f1408);o.material.emissiveIntensity=0.45;}
     mats.push(o.material);}});
-   body.rotation.z=-0.5;g.add(body);
-   // red glow halo ring under pickaxe for marker readability
-   const haloMat=new THREE.MeshBasicMaterial({color:0xe02a12,transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false});
-   const halo=new THREE.Mesh(new THREE.RingGeometry(0.55,0.75,28),haloMat);
-   halo.rotation.x=-Math.PI/2;halo.position.y=-1.25;g.add(halo);
-   g.userData.mats=mats;g.userData.haloMat=haloMat;
+   body.rotation.z=-0.5;pick.add(body);
+   g.userData.mats=mats;
   }else{
   const headMat=new THREE.MeshStandardMaterial({color:0xd81a0c,emissive:0x7a0d03,emissiveIntensity:0.35,roughness:0.55,metalness:0.08});
   const handleMat=new THREE.MeshStandardMaterial({color:0xb81a0e,emissive:0x5f0a03,emissiveIntensity:0.4,roughness:0.7,metalness:0.05});
@@ -1073,18 +1092,18 @@ function buildTiles(){
   const headGeo=new THREE.ExtrudeGeometry(hs,{depth:0.34,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.035,bevelSegments:1,curveSegments:14});
   headGeo.translate(0,0,-0.17);
   const head=new THREE.Mesh(headGeo,headMat);
-  head.position.set(0.18,0.34,0);head.rotation.z=-0.14;head.castShadow=true;g.add(head);
+  head.position.set(0.18,0.34,0);head.rotation.z=-0.14;head.castShadow=true;pick.add(head);
   addOutline(head,1.045);
-  const handle=cyl(0.135,0.155,1.62,handleMat,-0.14,-0.12,0,g,12);
+  const handle=cyl(0.135,0.155,1.62,handleMat,-0.14,-0.12,0,pick,12);
   handle.rotation.z=-0.62;addOutline(handle,1.06);
-  const collar=cyl(0.21,0.21,0.3,gripMat,0.3,0.62,0,g,12);collar.rotation.z=-0.62;
+  const collar=cyl(0.21,0.21,0.3,gripMat,0.3,0.62,0,pick,12);collar.rotation.z=-0.62;
   [-0.58,-0.4,-0.22].forEach(t=>{
-   const band=cyl(0.17,0.17,0.09,gripMat,-0.14+Math.sin(0.62)*t,-0.12+Math.cos(0.62)*t,0,g,12);
+   const band=cyl(0.17,0.17,0.09,gripMat,-0.14+Math.sin(0.62)*t,-0.12+Math.cos(0.62)*t,0,pick,12);
    band.rotation.z=-0.62;});
-  sph(0.14,gripMat,-0.62,-0.78,0,g);
+  sph(0.14,gripMat,-0.62,-0.78,0,pick);
   g.userData.mats=[headMat,handleMat,gripMat];
   }
-  g.userData.baseY=2.1;markers.push(g);});
+  g.userData.baseY=topY+pickY;markers.push(g);});
 }
 let markers=[];let _pickTpl=null;window.__pickLoaded=0;
 function rebuildTiles(){markers=[];buildTiles();}
@@ -2261,10 +2280,14 @@ function updateDayNight(dt,realDt){
    .lerp(new THREE.Color(0xff9a4d),0.65*duskF));
  renderer.toneMappingExposure=1.18-night*0.16;
  fireLight.intensity=24+night*22+Math.sin(G.time*9)*4;
- markers.forEach((m,i)=>{m.position.y=m.userData.baseY+Math.sin(G.time*2.6+i*1.3)*0.1;
-  m.rotation.y=Math.sin(G.time*1.7+i*1.3)*0.38;
-  m.rotation.z=Math.sin(G.time*2.1+i*1.3)*0.07;
-  m.scale.setScalar(0.38*(1+night*0.22));
+ // red ring stays fixed on the tile top; only the pickaxe floats above it
+ // (sine bob +-0.12, ~1.8s period, phase staggered per marker) with a
+ // gentle sway. Marker group itself never moves/rotates/scales.
+ markers.forEach((m,i)=>{const p=m.userData.pick;
+  if(p){p.position.y=m.userData.pickY+Math.sin(G.time*3.49+i*1.7)*0.12;
+   p.rotation.y=Math.sin(G.time*1.7+i*1.7)*0.38;
+   p.rotation.z=Math.sin(G.time*2.1+i*1.7)*0.07;
+   p.scale.setScalar(0.38*(1+night*0.22));}
   (m.userData.mats||[]).forEach(mt=>mt.emissiveIntensity=0.45+night*1.5);if(m.userData.haloMat)m.userData.haloMat.opacity=0.5+night*0.45;});
  // music desired（淡入淡出用真實時間，不受暫停/結算/2倍速影響）
  // 預載 play() 若在 iOS 上長時間不回應，priming 旗標會卡住並阻止舊曲暫停，
