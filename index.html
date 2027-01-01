@@ -82,7 +82,6 @@ input[type=range]{width:90px;vertical-align:middle}
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .hbtn,.tool,.room,.sbtn,#cambtns button,#summonBtn,#againBtn{min-height:44px}
 .chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-#volchip{min-height:44px}input[type=range]{height:32px}
 .sbtn{padding:10px 14px;white-space:nowrap}
 textarea{font-size:16px}
 .floater{font-size:15px}
@@ -94,8 +93,7 @@ textarea{font-size:16px}
  #hud{gap:5px;padding:calc(env(safe-area-inset-top,0px) + 6px) 7px 5px}
  .chip{font-size:12.5px;padding:4px 9px;min-height:34px}
  .hbtn{font-size:13px;padding:6px 10px;min-height:44px}
- #restartBtn{order:9}#volchip{order:10;flex:1 1 100%;justify-content:center}
- #volchip input[type=range]{flex:1;max-width:190px}
+  #restartBtn{order:9}
  #dayprog{width:30px}
  #firebar{margin:2px 8px 6px;gap:6px;font-size:13.5px;white-space:nowrap}
  #firetrack{min-width:36px}#earlyBtn{font-size:13px;padding:6px 10px}
@@ -119,7 +117,6 @@ textarea{font-size:16px}
  #hud>*{flex:0 0 auto}
  .chip{font-size:12.5px;padding:4px 9px;min-height:36px}
  .hbtn{font-size:13px;padding:6px 10px;min-height:44px}
- #volchip{order:0;flex:0 0 auto}
  #firebar{margin:1px 8px 5px;font-size:13.5px;white-space:nowrap}
  #earlyBtn{font-size:13px;padding:6px 12px}
  #gl{height:54dvh}
@@ -137,7 +134,6 @@ textarea{font-size:16px}
 @media(orientation:landscape) and (max-height:540px){
  #hud{flex-wrap:wrap;overflow:visible}
  #gl{height:45dvh}
- #volchip input[type=range]{width:110px}
 }
 
 /* compact mobile pass: ~15-20% smaller UI, touch targets kept >=42px */
@@ -150,7 +146,6 @@ textarea{font-size:16px}
  #hud{gap:4px;padding:calc(env(safe-area-inset-top,0px) + 5px) 6px 4px}
  .chip{font-size:11px;padding:3px 7px;min-height:28px;border-width:1px}
  .hbtn{font-size:11.5px;padding:4px 8px;min-height:42px;border-radius:8px}
- #volchip{min-height:36px}input[type=range]{height:26px}
  #dayprog{width:24px}
  #firebar{margin:1px 7px 5px;gap:5px;font-size:11.5px}
  #firetrack{height:10px}#earlyBtn{font-size:11.5px;padding:4px 8px;min-height:42px}
@@ -213,7 +208,6 @@ textarea{font-size:16px}
  body.landscape #gl{height:100dvh}
  body.landscape #side{order:2;display:block;flex:1 1 0;min-width:248px;height:100dvh;overflow-y:auto;overflow-x:hidden;padding-right:env(safe-area-inset-right,0px);background:linear-gradient(180deg,#f6efdd,#e9d9ba);border-left:2px solid #8a6d45;-webkit-overflow-scrolling:touch}
  body.landscape #hud{flex-wrap:wrap;overflow:visible}
- body.landscape #volchip{flex:1 1 100%;justify-content:center}
  body.landscape #firebar{flex-wrap:wrap}
  body.landscape .tool{flex:1 1 30%}
  body.landscape .room{flex:1 1 46%}
@@ -284,8 +278,6 @@ body:not(.landscape) .grid2{order:9}body:not(.landscape) .panel{order:10}
 #cambtns button{font-size:11px;min-width:33px;min-height:33px;height:33px;padding:1px 4px;border-radius:7px;line-height:1.1}
 .sbtn{font-size:11px;line-height:1.15;min-height:33px;height:33px;padding:1px 8px;border-radius:7px}
 .chip{font-size:10.5px;line-height:1.15;min-height:24px;height:24px;padding:1px 6px}
-#volchip{min-height:24px;height:24px}
-#volchip input[type=range]{height:18px}
 #summonBtn{font-size:12px;line-height:1.2;min-height:34px;padding:3px 8px;border-radius:8px}
 #againBtn{font-size:14px!important;line-height:1.2;min-height:34px;height:34px;padding:3px 20px!important}
 #startBtn{padding:5px 30px}
@@ -332,7 +324,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.01a</div>
+  <div class="vermark">v2027.01.01b</div>
 </div>
 
 <div id="hud">
@@ -345,13 +337,12 @@ textarea{min-height:44px;padding:6px 8px}
   <button class="hbtn" id="speedBtn">1× 速度</button>
   <button class="hbtn on" id="musicBtn">🎵 音樂開</button>
   <button class="hbtn" id="sfxBtn">🔇 音效關</button>
-  <span class="chip" id="volchip">🔊 音量 <input type="range" id="vol" min="0" max="150" value="100"> <span id="volv">100%</span></span>
   <button class="hbtn" id="restartBtn">↻ 重開</button>
 </div>
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.01a</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
+  <div id="verhud">v2027.01.01b</div><div id="pausebadge">已暫停</div><div id="hint">單指：工具操作・雙指：旋轉 / 縮放 / 平移・方向鍵：移動畫面</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -470,13 +461,13 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap; // PCFSoftShadowMap removed in r188
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 if(THREE.ACESFilmicToneMapping)renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12;
+renderer.toneMappingExposure=1.18;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3ead8);
 scene.fog=new THREE.Fog(0xe9dcbc,48,118);
 const camera=new THREE.PerspectiveCamera(46,1.6,0.1,200);
-const hemi=new THREE.HemisphereLight(0xfff0d0,0x46525e,0.58);scene.add(hemi);
-const fill=new THREE.DirectionalLight(0xbcd2e8,0.32);fill.position.set(-20,16,-14);scene.add(fill);
-const sun=new THREE.DirectionalLight(0xffdfae,0.92);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=1;sun.shadow.bias=-0.0004;
+const hemi=new THREE.HemisphereLight(0xfff4dc,0x8a9678,0.95);scene.add(hemi);
+const fill=new THREE.DirectionalLight(0xcfe2f2,0.45);fill.position.set(-20,16,-14);scene.add(fill);
+const sun=new THREE.DirectionalLight(0xfff0d4,2.25);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=1;sun.shadow.bias=-0.0004;
 sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=20;sun.shadow.camera.bottom=-20;
 sun.shadow.camera.far=80;sun.target.position.set(14.5,0,10);scene.add(sun);scene.add(sun.target);
 const fireLight=new THREE.PointLight(0xff7722,24,16,2);fireLight.position.set(FIREX,2.2,FIREZ);scene.add(fireLight);
@@ -532,22 +523,22 @@ function canvasTex(w,h,draw){const cv=document.createElement("canvas");cv.width=
 let _inkTex=null,_brickTex=null,_woodTex=null;
 function inkRockMat(variant){
  if(!_inkTex){_inkTex=[0,1,2].map(v=>canvasTex(128,128,(g)=>{
-  g.fillStyle=["#2c3e52","#24364a","#33465c"][v];g.fillRect(0,0,128,128);
-  for(let i=0;i<14;i++){g.fillStyle=["rgba(18,30,46,.30)","rgba(150,180,205,.20)","rgba(80,120,95,.20)"][i%3];
+  g.fillStyle=["#5b748c","#506a82","#688198"][v];g.fillRect(0,0,128,128);
+  for(let i=0;i<14;i++){g.fillStyle=["rgba(38,58,78,.28)","rgba(190,214,232,.26)","rgba(110,150,118,.22)"][i%3];
    g.beginPath();const x=(i*41+v*23)%128,y=(i*59+v*11)%128;
    g.moveTo(x,y);g.lineTo(x+34,y+10);g.lineTo(x+18,y+38);g.lineTo(x-14,y+24);g.closePath();g.fill();}
   for(let i=0;i<30;i++){const x=(i*47+v*31)%128,y=(i*73+v*17)%128,r=6+(i*13)%26;
    const gr=g.createRadialGradient(x,y,1,x,y,r);
-   gr.addColorStop(0,i%2?"rgba(10,20,34,.38)":"rgba(200,220,238,.20)");
+   gr.addColorStop(0,i%2?"rgba(26,42,60,.32)":"rgba(225,238,248,.24)");
    gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
   // rock strata layers (ink-wash sedimentary bands)
   for(let i=0;i<5;i++){const y=14+i*26+(v*7)%9;
-   g.strokeStyle="rgba(8,16,28,"+(0.30+ (i%2)*0.14)+")";g.lineWidth=4.2;
+   g.strokeStyle="rgba(30,48,66,"+(0.26+ (i%2)*0.12)+")";g.lineWidth=4.2;
    g.beginPath();g.moveTo(0,y);
    g.bezierCurveTo(36,y-6,84,y+7,128,y-3);g.stroke();
-   g.strokeStyle="rgba(205,222,235,.13)";g.lineWidth=1.6;
+   g.strokeStyle="rgba(232,242,250,.20)";g.lineWidth=1.6;
    g.beginPath();g.moveTo(0,y+4);g.bezierCurveTo(40,y-2,88,y+10,128,y+1);g.stroke();}
-  g.strokeStyle="rgba(6,12,22,.45)";g.lineWidth=2.4;
+  g.strokeStyle="rgba(34,52,72,.38)";g.lineWidth=2.4;
   for(let i=0;i<5;i++){g.beginPath();let x=(i*37+v*19)%128,y=0;g.moveTo(x,y);
    while(y<128){y+=18;x+=((i*29+y)%17)-8;g.lineTo(x,y);}g.stroke();}
  }));}
@@ -556,14 +547,14 @@ function inkRockMat(variant){
  return _matCache[k];}
 function brickMat(tint){const k="brick"+tint;
  if(!_brickTex)_brickTex=canvasTex(128,128,(g)=>{
-  g.fillStyle="#5d6d7a";g.fillRect(0,0,128,128);
+  g.fillStyle="#8498a6";g.fillRect(0,0,128,128);
   for(let r=0;r<4;r++)for(let c=0;c<2;c++){const x=c*64+(r%2?32:0)-32,y=r*32;
    const grd=g.createLinearGradient(x,y,x+64,y+32);
-   grd.addColorStop(0,(r+c)%2?"#7e97ab":"#8ea6b8");grd.addColorStop(1,(r+c)%2?"#5d7488":"#6b8296");
+   grd.addColorStop(0,(r+c)%2?"#aec4d4":"#bfd2df");grd.addColorStop(1,(r+c)%2?"#8aa4b6":"#9ab2c2");
    g.fillStyle=grd;g.fillRect(x+2,y+2,60,28);
-   g.strokeStyle="rgba(34,48,62,.75)";g.lineWidth=2.5;g.strokeRect(x+2,y+2,60,28);
-   g.fillStyle="rgba(255,255,255,.16)";g.fillRect(x+4,y+4,56,5);}
-  for(let i=0;i<260;i++){g.fillStyle="rgba(30,44,58,"+(0.05+(i%5)*0.025)+")";
+   g.strokeStyle="rgba(70,92,110,.65)";g.lineWidth=2.5;g.strokeRect(x+2,y+2,60,28);
+   g.fillStyle="rgba(255,255,255,.28)";g.fillRect(x+4,y+4,56,5);}
+  for(let i=0;i<260;i++){g.fillStyle="rgba(60,80,98,"+(0.04+(i%5)*0.02)+")";
    g.fillRect((i*53)%128,(i*97)%128,3,3);}
   for(let i=0;i<26;i++){g.fillStyle="rgba(110,150,105,.35)";
    g.beginPath();g.arc((i*71)%128,(i*37)%128,2.5,0,7);g.fill();}});
@@ -629,7 +620,7 @@ function textSprite(text,color,scale){
 // ground: ink-wash paper with brick apron
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(110,80),
  new THREE.MeshStandardMaterial({map:canvasTex(256,256,(g)=>{
-  g.fillStyle="#e7dcc0";g.fillRect(0,0,256,256);
+  g.fillStyle="#f0e5c8";g.fillRect(0,0,256,256);
   for(let i=0;i<60;i++){const x=(i*67)%256,y=(i*113)%256,r=14+(i*29)%50;
    const gr=g.createRadialGradient(x,y,1,x,y,r);
    gr.addColorStop(0,i%3?"rgba(120,110,90,.13)":"rgba(70,80,70,.15)");
@@ -652,10 +643,10 @@ ground.receiveShadow=true;scene.add(ground);
     for(let l=0;l<3;l++)cone(0.16,0.62,0x4c9455,bx+(rnd()-0.5)*0.5,bh-0.25-l*0.4,bz+(rnd()-0.5)*0.5,scene,6,0.9,0,(rnd()-0.5)*1.6);}}
   else{cyl(0.09,0.17,1.15,0x4e3826,x,0.57,z,scene,8);
    [[1.05,1.25],[0.82,1.62],[0.56,1.96]].forEach((L,li)=>{
-    const c=cone(L[0]*1.25,0.72,li%2?0x256b45:0x1d5a3a,x,L[1],z,scene,9);c.scale.z=0.82;c.castShadow=false;});}}
+    const c=cone(L[0]*1.25,0.72,li%2?0x2f7d4f:0x27734a,x,L[1],z,scene,9);c.scale.z=0.82;c.castShadow=false;});}}
 })();
 // ink-wash backdrop: layered mountains, bamboo silhouettes, moon & stars
-let moonSprite,starSprite;
+let moonSprite,starSprite,backdropMat;
 (function(){
  const tex=canvasTex(1024,256,(g)=>{
   g.clearRect(0,0,1024,256);
@@ -674,7 +665,7 @@ let moonSprite,starSprite;
  });
  const bg=new THREE.Mesh(new THREE.PlaneGeometry(150,37),
   new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,fog:false}));
- bg.position.set(14.5,9,-40);bg.scale.set(1.0,0.9,1);bg.material.opacity=0.85;scene.add(bg);
+ bg.position.set(14.5,9,-40);bg.scale.set(1.0,0.9,1);bg.material.opacity=0.55;backdropMat=bg.material;scene.add(bg);
  const moonTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,8,64,64,62);
   gr.addColorStop(0,"rgba(255,246,214,1)");gr.addColorStop(0.42,"rgba(255,238,190,.95)");
   gr.addColorStop(0.55,"rgba(255,238,190,.28)");gr.addColorStop(1,"rgba(255,238,190,0)");
@@ -1043,10 +1034,10 @@ function buildTiles(){
   im.userData.pickList=list.map(e=>e.tile);
   tileGroup.add(im);pickMeshes.push(im);};
  for(let v=0;v<3;v++){makeInst(inst.rock[v],geoBox(1,1,1),inkRockMat(v),true);
-  makeInst(inst.cap[v],geoBox(1,1,1),MAT([0x22344a,0x1c2e42,0x283c54][v]),false);}
+  makeInst(inst.cap[v],geoBox(1,1,1),MAT([0x4c657e,0x425c74,0x57738c][v]),false);}
  makeInst(inst.floor.floor||[],geoBox(1,1,1),brickMat(0xffffff),false);
- makeInst(inst.floor.hall||[],geoBox(1,1,1),brickMat(0xcbb693),false);
- makeInst(inst.floor.gate||[],geoBox(1,1,1),brickMat(0xd8c8a8),false);
+ makeInst(inst.floor.hall||[],geoBox(1,1,1),brickMat(0xe9dcbc),false);
+ makeInst(inst.floor.gate||[],geoBox(1,1,1),brickMat(0xf2e8cc),false);
  makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb8dc,0x2a4a6e),false);
  makeInst(inst.moss,geoSph(0.17),MAT(0x5d9a5e),false);
  makeInst(inst.grass,new THREE.ConeGeometry(0.07,0.42,6),MAT(0x5d9a5e),false);
@@ -1692,7 +1683,7 @@ function sfx(kind){
   let t=audioCtx.currentTime;
   for(const[f,d]of notes){const o=audioCtx.createOscillator(),gn=audioCtx.createGain();
    o.type=(kind==="hit"||kind==="slap")?"square":"triangle";o.frequency.value=f;
-   gn.gain.setValueAtTime(0.08*($("vol").value/100),t);
+   gn.gain.setValueAtTime(0.08,t); // 音量固定預設值（滑桿已移除）
    gn.gain.exponentialRampToValueAtTime(0.001,t+d);
    o.connect(gn).connect(audioCtx.destination);o.start(t);o.stop(t+d);t+=d;}
  }catch(e){}
@@ -2203,8 +2194,10 @@ function desiredTrack(night){
  if(!G.started)return null;
  if(G.waveState==="fight")return "battle";
  const n=(night!==undefined?night:(G.forcedDay?0:dayPhase().night));
- const th=curTrack==="night"?0.42:0.58; // 遲滯門檻，避免黃昏/黎明臨界來回跳曲
- return n>=th?"night":"day";
+ // 單一判斷來源：曲目只由當下晝夜值決定，不依賴目前曲目（舊版遲滯門檻
+ // 讓切曲時機跟時段顯示脫節）。白天(night=0)必播主題曲、晚上(night=1)
+ // 必播夜晚曲，黃昏/黎明過半即切換，與光線同步。
+ return n>=0.5?"night":"day";
 }
 function tryPlayTrack(k,force){
  if(!k||!musicOn||!G.started)return;
@@ -2221,7 +2214,7 @@ function unlockMusic(){
  // 在使用者手勢內先「解鎖」其他曲目（gain=0 無聲、播後立刻暫停歸零），
  // 之後戰鬥/夜晚自動切換時 iOS 才不會擋下 play()。
  if(musicGraphReady)Object.entries(tracks).forEach(([k,a])=>{
-  if(k===curTrack||a.dataset.primed)return;a.dataset.primed="1";musicPriming[k]=true;
+  if(k===curTrack||a.dataset.primed)return;a.dataset.primed="1";musicPriming[k]=performance.now();
   try{const pr=a.play();
    if(pr&&pr.then)pr.then(()=>{musicPriming[k]=false;
      if(k!==curTrack){a.pause();try{a.currentTime=0;}catch(e){}}})
@@ -2250,14 +2243,21 @@ function updateDayNight(dt,realDt){
  const ph=dayPhase();let night=G.forcedDay?0:ph.night;
  $("dayinfo").textContent=G.forcedDay?"☀️ 白天（敵入勢力範圍）":ph.name;
  $("dayfill").style.width=(ph.pos/240*100)+"%";
- const dayBg=new THREE.Color(0xe9e2cc),nightBg=new THREE.Color(0x16202f),duskBg=new THREE.Color(0xe8a877);
+ const dayBg=new THREE.Color(0xdcecf2),nightBg=new THREE.Color(0x1b2a3d),duskBg=new THREE.Color(0xf0a868);
  let bg=dayBg.clone().lerp(nightBg,night);
- if(ph.name.includes("黃昏")&&!G.forcedDay)bg.lerp(duskBg,0.45);
+ const duskF=(ph.name.includes("黃昏")||ph.name.includes("黎明"))&&!G.forcedDay?Math.sin(Math.PI*night):0;
+ if(duskF>0)bg.lerp(duskBg,0.55*duskF);
  scene.background.copy(bg);scene.fog.color.copy(bg);
+ scene.fog.near=62-night*20;scene.fog.far=142-night*37;
  if(moonSprite)moonSprite.material.opacity=night*0.95;
  if(starSprite)starSprite.material.opacity=night*0.9;
- fill.intensity=0.32-night*0.14;
- hemi.intensity=0.66-night*0.34;sun.intensity=0.68-night*0.52;
+ if(backdropMat)backdropMat.opacity=0.55+night*0.35;
+ fill.intensity=0.45-night*0.25;
+ hemi.intensity=0.95-night*0.53;sun.intensity=2.25-night*1.9;
+ hemi.color.copy(new THREE.Color(0xfff4dc).lerp(new THREE.Color(0x7e97b8),night));
+ sun.color.copy(new THREE.Color(0xfff0d4).lerp(new THREE.Color(0x8fb4e8),night)
+   .lerp(new THREE.Color(0xff9a4d),0.65*duskF));
+ renderer.toneMappingExposure=1.18-night*0.16;
  fireLight.intensity=24+night*22+Math.sin(G.time*9)*4;
  markers.forEach((m,i)=>{m.position.y=m.userData.baseY+Math.sin(G.time*2.6+i*1.3)*0.1;
   m.rotation.y=Math.sin(G.time*1.7+i*1.3)*0.38;
@@ -2265,15 +2265,19 @@ function updateDayNight(dt,realDt){
   m.scale.setScalar(0.38*(1+night*0.22));
   (m.userData.mats||[]).forEach(mt=>mt.emissiveIntensity=0.45+night*1.5);if(m.userData.haloMat)m.userData.haloMat.opacity=0.5+night*0.45;});
  // music desired（淡入淡出用真實時間，不受暫停/結算/2倍速影響）
+ // 預載 play() 若在 iOS 上長時間不回應，priming 旗標會卡住並阻止舊曲暫停，
+ // 造成時段已切換、舊曲卻還在播；超過 3 秒視為失效並清除。
+ const nowMs=performance.now();
+ Object.keys(musicPriming).forEach(k=>{
+  if(musicPriming[k]&&nowMs-musicPriming[k]>3000)musicPriming[k]=false;});
  const want=desiredTrack(night);
  if(want!==curTrack){curTrack=want;if(musicOn)tryPlayTrack(want,true);
   Object.entries(tracks).forEach(([k,a])=>{if(k!==want)
    setTimeout(()=>{if(k!==curTrack&&!musicPriming[k])a.pause();},1200);});}
  else if(want&&musicOn&&tracks[want].paused)tryPlayTrack(want,false); // play() 被擋下時節流重試，不再永久無聲
- const vol=$("vol").value/100;
  const fdt=Math.max(0,Math.min(0.1,realDt!==undefined?realDt:dt));
  Object.entries(tracks).forEach(([k,a])=>{
-  const target=(musicOn&&k===curTrack)?Math.min(1,0.8*vol):0;
+  const target=(musicOn&&k===curTrack)?0.8:0; // 音量固定預設值（滑桿已移除）
   if(musicGain[k]){
    const g=musicGain[k];
    g.gain.value+=(target-g.gain.value)*Math.min(1,fdt*5);
@@ -2548,7 +2552,6 @@ $("musicBtn").onclick=e=>{musicOn=!musicOn;e.target.textContent=musicOn?"🎵 �
  if(musicOn)unlockMusic();};
 $("sfxBtn").onclick=e=>{sfxOn=!sfxOn;e.target.textContent=sfxOn?"🔊 音效開":"🔇 音效關";
  e.target.classList.toggle("on",sfxOn);if(sfxOn)sfx("level");};
-$("vol").oninput=e=>{$("volv").textContent=e.target.value+"%";};
 $("earlyBtn").onclick=()=>{if(G.waveState==="prep"&&G.started)startWave(true);};
 function restart(){
  // hpGroup (name label + hp bar) lives at scene level, not under u.mesh:
@@ -2572,7 +2575,7 @@ function restart(){
  camVel={yaw:0,pitch:0};
  document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("on",x.dataset.tool==="dig"));
  $("rooms").style.display="none";$("camMode").classList.remove("on");setToolHint();
- newGame();G.started=true;curTrack=null;unlockMusic();
+ newGame();G.started=true;curTrack=null;unlockMusic();updateDayNight(0,0); // 第一幀就同步時段/光線/曲目
  spawnInitial();rebuildTiles();updateHUD();
  $("endbox").style.display="none";$("selected").textContent="";
  $("pauseBtn").textContent="⏸ 暫停";$("speedBtn").textContent="1× 速度";
@@ -2599,7 +2602,7 @@ function spawnInitial(){
  spawnUnit("zayi","player",14.5,14.5);
 }
 $("startBtn").onclick=()=>{
- $("login").style.display="none";G.started=true;unlockMusic();
+ $("login").style.display="none";G.started=true;unlockMusic();updateDayNight(0,0); // 第一幀就同步時段/光線/曲目
  camGoal={yaw:-Math.PI/4,pitch:0.73,dist:38,tx:14.5,tz:9.5};
  msg("教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。");
  updateHUD();
@@ -2853,6 +2856,7 @@ window.spawnUnit=spawnUnit;window.rebuildTiles=rebuildTiles;window.scene=scene;w
 Object.defineProperty(window,"G",{get:()=>G,set:v=>{G=v;}});
 Object.defineProperty(window,"cam",{get:()=>cam,set:v=>{cam=v;}});
 Object.defineProperty(window,"camGoal",{get:()=>camGoal,set:v=>{camGoal=v;}});
+window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=>!a.paused).map(([k])=>k)});
 </script>
 
 <script>
