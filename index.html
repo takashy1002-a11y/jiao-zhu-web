@@ -326,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.01f</div>
+  <div class="vermark">v2027.01.01k</div>
 </div>
 
 <div id="hud">
@@ -344,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.01f</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.01k</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -369,7 +369,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div style="line-height:1.8;font-size:14px">
 輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 5 格。<br>
 弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。拒馬牆 15 銀/格擋敵人：敵人會繞路，堵死時改攻擊拒馬牆（HP60），弟子可通過。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
-挖礦有 5% 挖到寶箱，點寶箱自己開；敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
+岩層分三級：暖灰軟岩 1.5 秒、水墨灰藍中岩 2.5 秒、冷灰硬岩 3.5 秒（每局隨機分布，軟岩偏內圈、硬岩偏外圈），銀礦 3 秒；挖礦廠加速照樣套用。挖礦有 5% 挖到寶箱（硬岩 8%），點寶箱自己開；敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
 </div></div>
 
 <div class="panel" id="commentPanel"><h3>想改什麼（留言區）</h3>
@@ -457,11 +457,60 @@ function newGame(){
   const core=x>=12&&x<=17&&z>=11&&z<=14;
   G.tiles[z][x].t=core?"hall":"open";G.playerOpen.add(x+","+z);}
  for(let z=0;z<=1;z++)for(let x=13;x<=16;x++)G.tiles[z][x].t="gate";
- [[9,11],[9,12],[8,12],[8,13],[9,13],[7,12],[8,11],[8,14],
-  [20,11],[20,12],[21,12],[21,13],[20,13],[22,12],[21,11],[21,14],
-  [12,17],[13,17],[14,17],[15,17],[16,17],[17,17],
-  [4,6],[5,6],[4,7],[25,6],[24,6],[25,7],[5,16],[4,17],[24,16],[25,17],
-  [14,6],[15,6],[3,10],[26,10]].forEach(([x,z])=>G.tiles[z][x].t="silver");
+ // Random strata + silver veins every game (user pick 2027-01-01):
+ // weighted random, soft biased inner / hard biased outer, NOT rings and
+ // NOT fully scattered. Value-noise patches (same tier clumps together)
+ // + distance bias form the score; quantile assignment keeps counts
+ // stable near soft~98 / mid~136 / hard~242 rock (silver overlay below
+ // removes ~36 cells, mostly soft/mid, hence 112/148/252 pre-overlay).
+ const distRect=(x,z)=>Math.max(Math.max(10-x,0,x-19),Math.max(9-z,0,z-16));
+ const NC=3.5,NGW=Math.ceil(W/NC)+2,NGH=Math.ceil(H/NC)+2,ngrid=[];
+ for(let i=0;i<NGH;i++){ngrid[i]=[];for(let j=0;j<NGW;j++)ngrid[i][j]=Math.random();}
+ const vnoise=(x,z)=>{const fx=x/NC,fz=z/NC,ix=Math.floor(fx),iz=Math.floor(fz);
+  let tx=fx-ix,tz=fz-iz;tx=tx*tx*(3-2*tx);tz=tz*tz*(3-2*tz);
+  const a=ngrid[iz][ix],b=ngrid[iz][ix+1],c=ngrid[iz+1][ix],d=ngrid[iz+1][ix+1];
+  return a+(b-a)*tx+(c-a)*tz+(a-b-c+d)*tx*tz;};
+ const rockCells=[];
+ for(let z=0;z<H;z++)for(let x=0;x<W;x++){
+  const t=G.tiles[z][x];if(t.t!=="rock")continue;
+  const d=distRect(x,z),dn=Math.min(1,Math.max(0,(d-1)/9));
+  rockCells.push({x,z,d,score:dn*0.8+(vnoise(x,z)-0.5)*0.85+(Math.random()-0.5)*0.1});}
+ rockCells.sort((a,b)=>a.score-b.score);
+ rockCells.forEach((c,i)=>{G.tiles[c.z][c.x].rockTier=i<112?"soft":i<260?"mid":"hard";});
+ // Silver: 36 cells in random veins (clusters of 2-4); after the near
+ // guarantee below, remaining veins centre at d>=3 with mildly decaying
+ // weight so silver spreads over the whole map instead of hugging the
+ // hall; guaranteed >=4 silver within d<=2 and >=9 within d<=3 of
+ // the opening buildable rect so goal 1 (first silver) never stalls.
+ const silverSet=new Set(),skey=(x,z)=>x+","+z;
+ const pickWeighted=(pool)=>{let tot=0;const ws=pool.map(c=>{const w=Math.exp(-Math.max(0,c.d-3)/6)+0.25;tot+=w;return w;});
+  let r=Math.random()*tot;for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i];}return pool[pool.length-1];};
+ const growVein=(centre,size)=>{
+  const vein=[centre];silverSet.add(skey(centre.x,centre.z));
+  let guard=0;
+  while(vein.length<size&&guard++<60){
+   const from=vein[Math.floor(Math.random()*vein.length)];
+   const dirs=[[1,0],[-1,0],[0,1],[0,-1]].sort(()=>Math.random()-0.5);
+   let added=false;
+   for(const[dx,dz]of dirs){const nx=from.x+dx,nz=from.z+dz;
+    if(nx<0||nz<0||nx>=W||nz>=H||silverSet.has(skey(nx,nz)))continue;
+    if(G.tiles[nz][nx].t!=="rock")continue;
+    silverSet.add(skey(nx,nz));vein.push({x:nx,z:nz,d:distRect(nx,nz)});added=true;break;}
+   if(!added)break;}
+  return vein.length;};
+ const nearSilver=(maxD)=>{let n=0;silverSet.forEach(k=>{const[x,z]=k.split(",").map(Number);
+  if(distRect(x,z)<=maxD)n++;});return n;};
+ const freeCells=(maxD)=>rockCells.filter(c=>c.d<=maxD&&!silverSet.has(skey(c.x,c.z)));
+ let guard=0;
+ while(nearSilver(2)<4&&guard++<40)growVein(pickWeighted(freeCells(2)),3);
+ guard=0;
+ while(nearSilver(3)<9&&guard++<40)growVein(pickWeighted(freeCells(3)),3+Math.floor(Math.random()*2));
+ guard=0;
+ while(silverSet.size<36&&guard++<200){
+  const size=Math.min(36-silverSet.size,2+Math.floor(Math.random()*3));
+  growVein(pickWeighted(freeCells(99).filter(c=>c.d>=3)),size);}
+ while(silverSet.size<36){const c=pickWeighted(freeCells(99));silverSet.add(skey(c.x,c.z));}
+ silverSet.forEach(k=>{const[x,z]=k.split(",").map(Number);G.tiles[z][x].t="silver";});
 }
 newGame();
 
@@ -572,6 +621,26 @@ function brickMat(tint){const k="brick"+tint;
   for(let i=0;i<26;i++){g.fillStyle="rgba(110,150,105,.35)";
    g.beginPath();g.arc((i*71)%128,(i*37)%128,2.5,0,7);g.fill();}});
  if(!_matCache[k])_matCache[k]=new THREE.MeshStandardMaterial({map:_brickTex,color:tint,roughness:0.9});
+ return _matCache[k];}
+let _qingzhuanTex=null;
+function qingzhuanMat(tint){const k="qingzhuan"+tint;
+ if(!_qingzhuanTex)_qingzhuanTex=canvasTex(256,256,(g)=>{
+  // 花紋1 中式青磚方格紋 (user pick): blue-grey offset bricks, dark grout
+  g.fillStyle="#4c5866";g.fillRect(0,0,256,256);
+  const bh=42,bw=84;
+  for(let r=0;r<7;r++)for(let cI=-1;cI<4;cI++){
+   const x=cI*bw+(r%2?bw/2:0),y=r*bh;
+   const v=((r*7+cI*3)%5-2)*6;
+   g.fillStyle="rgb("+(118+v)+","+(134+v)+","+(150+v)+")";
+   g.fillRect(x+3,y+3,bw-6,bh-6);
+   g.fillStyle="rgba(255,255,255,.10)";g.fillRect(x+3,y+3,bw-6,5);
+   g.fillStyle="rgba(0,0,0,.14)";g.fillRect(x+3,y+bh-8,bw-6,5);}
+  for(let i=0;i<500;i++){g.fillStyle=["#2e3947","#c7d3de","#7d8fa3"][i%3];
+   g.globalAlpha=.05+((i*37)%10)/10*.16;
+   g.fillRect((i*73)%256,(i*131)%256,2+(i%3),2+(i%2));}
+  g.globalAlpha=1;
+  g.strokeStyle="rgba(30,38,48,.85)";g.lineWidth=6;g.strokeRect(3,3,250,250);});
+ if(!_matCache[k])_matCache[k]=new THREE.MeshStandardMaterial({map:_qingzhuanTex,color:tint,roughness:0.9});
  return _matCache[k];}
 function woodMat(tint){const k="wood"+tint;
  if(!_woodTex)_woodTex=canvasTex(128,128,(g)=>{
@@ -1092,6 +1161,40 @@ function roomFurniture(type,x,z,g,variant){
  }
 }
 let tileTopCache=new Map(),markerGroup=null;
+// Hybrid tiles (user pick): 花紋1青磚地板 (self-made canvas) + A Deepvein rock/silver
+// walls & crystal, all CC0. Loaded async; procedural tiles remain as
+// fallback until every piece is in, then buildTiles swaps to instanced GLB.
+const TILE_GLB={rockWall:"assets/models/tiles/rock-wall.glb",
+ rockWallSilver:"assets/models/tiles/rock-wall-silver.glb",
+ rockCap:"assets/models/tiles/rock-cap.glb"};
+const _tileTpl={};window.__tileLoaded=0;window.__tileTris=0;window.__tileDrawCalls=0;
+const tileHash=(x,z,s)=>{const v=Math.sin(x*127.1+z*311.7+(s||0)*74.7)*43758.5453;return v-Math.floor(v);};
+// Rock strata colours from the approved adjust previews:
+// soft=版3 warm grey, mid=版1 ink blue-grey, hard=版2 cold grey.
+const ROCK_TIER_CFG={
+ soft:{rock:{desat:.55,contrast:.58,lift:.15,tint:[1.08,1.0,.9]},
+       cap:{desat:.5,contrast:.55,lift:.21,tint:[1.1,1.02,.92]},moss:0x55684a},
+ mid:{rock:{desat:.88,contrast:.52,lift:.16,tint:[.82,.95,1.18]},
+      cap:{desat:.85,contrast:.5,lift:.22,tint:[.85,.98,1.2]},moss:0x4a6b58},
+ hard:{rock:{desat:.97,contrast:.62,lift:.13,tint:[.94,.99,1.08]},
+       cap:{desat:.95,contrast:.6,lift:.19,tint:[.96,1.0,1.1]},moss:0x3f5c4c}};
+function recolorTileTex(tex,p){
+ const img=tex.image;if(!img||!img.width)return tex;
+ const c=document.createElement("canvas");c.width=img.width;c.height=img.height;
+ const ctx=c.getContext("2d");ctx.drawImage(img,0,0);
+ const id=ctx.getImageData(0,0,c.width,c.height),d=id.data;
+ for(let i=0;i<d.length;i+=4){
+  let r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
+  const lum=.299*r+.587*g+.114*b;
+  r+=(lum-r)*p.desat;g+=(lum-g)*p.desat;b+=(lum-b)*p.desat;
+  r=(r-.5)*p.contrast+.5+p.lift;g=(g-.5)*p.contrast+.5+p.lift;b=(b-.5)*p.contrast+.5+p.lift;
+  d[i]=Math.max(0,Math.min(255,r*p.tint[0]*255));
+  d[i+1]=Math.max(0,Math.min(255,g*p.tint[1]*255));
+  d[i+2]=Math.max(0,Math.min(255,b*p.tint[2]*255));}
+ ctx.putImageData(id,0,0);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;t.flipY=tex.flipY;return t;
+}
 function disposeTileGroup(g){
  if(!g)return;
  g.traverse(o=>{
@@ -1101,26 +1204,62 @@ function buildTiles(){
  if(tileGroup){scene.remove(tileGroup);disposeTileGroup(tileGroup);}
  tileGroup=new THREE.Group();scene.add(tileGroup);pickMeshes=[];
  const roomList=[];const tileTop=new Map();
- const inst={rock:[[],[],[]],cap:[[],[],[]],floor:{},crystal:[],moss:[],grass:[],chunk:[],spark:[]};
+ const inst={rock:[[],[],[]],cap:[[],[],[]],floor:{},crystal:[],crystalSpire:[],crystalBase:[],moss:{soft:[],mid:[],hard:[]},grass:[],chunk:[],spark:[],tiles:{}};
+ const hybrid=window.__tileLoaded>=Object.keys(TILE_GLB).length;
  const dummy=new THREE.Object3D();
- const pushInst=(arr,x,y,z,rx,ry,rz,sx,sy,sz,tile)=>{
-  arr.push(x,y,z,rx||0,ry||0,rz||0,sx||1,sy||1,sz||1,tile);}
+ const pushInst=(arr,x,y,z,rx,ry,rz,sx,sy,sz,tile,tint)=>{
+  arr.push(x,y,z,rx||0,ry||0,rz||0,sx||1,sy||1,sz||1,tile,tint||null);}
+ const pushTile=(name,x,y,z,ry,sx,sy,sz,tile,tint)=>{
+  if(!inst.tiles[name])inst.tiles[name]=[];
+  pushInst(inst.tiles[name],x,y,z,0,ry,0,sx,sy,sz,tile,tint);};
  for(let z=0;z<H;z++)for(let x=0;x<W;x++){
   const t=G.tiles[z][x];
   if(t.t==="rock"||t.t==="silver"){
    const hgt=1.22+((x*31+z*47)%62)/100;
+   const tileRef={kind:"tile",x,z};
+   let topY;
+   if(hybrid){
+    // Deepvein wall panels (4m x 4m) scaled to a 1-wide, hgt-tall cell:
+    // 4 panels inset 0.42 + mine-floor cap. Tint >1 brightens the dark
+    // brown texture and cools it toward the ink-wash palette so cell
+    // borders stay readable next to the pale KayKit floors.
+    const vary=0.94+tileHash(x,z,1)*0.1;
+    const wt=[vary,vary,vary],tier=t.rockTier||"mid";
+    const panel=(t.t==="silver"?"rockWallSilver":"rockWall")+"@"+tier;
+    pushTile(panel,x,0,z+0.42,0,0.25,hgt/4,0.25,tileRef,wt);
+    pushTile(panel,x,0,z-0.42,Math.PI,0.25,hgt/4,0.25,tileRef,wt);
+    pushTile(panel,x-0.42,0,z,Math.PI/2,0.25,hgt/4,0.25,tileRef,wt);
+    pushTile(panel,x+0.42,0,z,-Math.PI/2,0.25,hgt/4,0.25,tileRef,wt);
+    pushTile("rockCap@"+tier,x,hgt,z,Math.floor(tileHash(x,z,2)*4)*Math.PI/2,0.25,0.25,0.25,
+     tileRef,wt);
+    if((x*11+z*7)%5===0){pushInst(inst.moss[tier],x+0.28,hgt+0.02,z-0.24,0,(x+z)%3,0,1.5,0.42,1.05,tileRef);
+     pushInst(inst.moss[tier],x-0.3,hgt+0.01,z+0.3,0,(x*3+z)%3,0,1.05,0.36,0.85,tileRef);}
+    // ring hugs the cap top; upright crystal cluster rises through it
+    topY=hgt+0.02;
+    if(t.t==="silver"){
+     const cry=tileHash(x,z,3)*Math.PI*2,cs=Math.cos(cry),sn=Math.sin(cry);
+     // [dx,dz,height,radius,tilt] one main spire + 3 side spires, 1 cluster/cell
+     [[0,0,0.78,0.17,0.04],[0.2,0.08,0.5,0.12,0.22],[-0.19,0.1,0.42,0.105,0.26],[0.02,-0.2,0.34,0.09,0.3]]
+      .forEach(([dx,dz,hh,rr,tilt],i)=>{
+       pushInst(inst.crystalSpire,x+dx*cs-dz*sn,hgt+0.02,z+dx*sn+dz*cs,
+        Math.sin(cry+i*2.1)*tilt,cry,Math.cos(cry+i*2.1)*tilt,rr,hh,rr,tileRef);});
+     pushInst(inst.crystalBase,x,hgt-0.04,z,0,cry,0,1.15,0.5,1.15,tileRef);
+     pushInst(inst.spark,x+0.2,hgt+0.85,z-0.14,0.6,0.8,0,0.65,1.1,0.65,tileRef);
+     pushInst(inst.spark,x-0.24,hgt+0.6,z+0.22,0.2,1.9,0.5,0.45,0.8,0.45,tileRef);
+    }
+   }else{
    pushInst(inst.rock[(x*7+z*13)%3],x,hgt/2,z,0,((x*7+z*11)%4)*Math.PI/2,0,1.0,hgt,1.0,{kind:"tile",x,z});
    pushInst(inst.cap[(x+z+1)%3],x,hgt+0.06,z,0,((x+z)%4)*Math.PI/2,0,0.82,0.16,0.82,{kind:"tile",x,z});
-   const tileRef={kind:"tile",x,z};
-   if((x*11+z*7)%5===0){pushInst(inst.moss,x+0.28,hgt+0.06,z-0.24,0,(x+z)%3,0,1.5,0.42,1.05,tileRef);
-    pushInst(inst.moss,x-0.3,hgt+0.05,z+0.3,0,(x*3+z)%3,0,1.05,0.36,0.85,tileRef);}
+   if((x*11+z*7)%5===0){const mt=inst.moss[t.rockTier||"mid"];
+    pushInst(mt,x+0.28,hgt+0.06,z-0.24,0,(x+z)%3,0,1.5,0.42,1.05,tileRef);
+    pushInst(mt,x-0.3,hgt+0.05,z+0.3,0,(x*3+z)%3,0,1.05,0.36,0.85,tileRef);}
    if((x*17+z*5)%6===0)for(let gi=0;gi<3;gi++)
     pushInst(inst.grass,x-0.3+gi*0.22,hgt+0.2,z+0.32,0.25-gi*0.2,gi*1.1,(gi-1)*0.35,1,1,1,tileRef);
    if((x*13+z*29)%5===0)pushInst(inst.chunk,
      x-0.26+((x*7)%40)/100,hgt+0.16,z-0.2+((z*11)%40)/100,(x%5)*0.6,(z%7)*0.5,(x+z)%3*0.4,1,1.25,1,tileRef);
    // actual top of this tile (cap + decorations); rock height varies per
    // tile, so dig markers must float relative to this, not a fixed Y
-   let topY=hgt+0.14; // cap top
+   topY=hgt+0.14; // cap top
    if((x*17+z*5)%6===0)topY=Math.max(topY,hgt+0.41); // grass tufts
    if((x*13+z*29)%5===0)topY=Math.max(topY,hgt+0.35); // rock chunk
    if(t.t==="silver"){
@@ -1133,12 +1272,20 @@ function buildTiles(){
     pushInst(inst.spark,x+0.2,hgt+0.42,z-0.14,0.6,0.8,0,1,1.7,1,{kind:"tile",x,z});
     pushInst(inst.spark,x-0.24,hgt+0.3,z+0.22,0.2,1.9,0.5,0.7,1.2,0.7,{kind:"tile",x,z});
    }
+   }
    tileTop.set(x+","+z,topY);
   }else{
    let fk="floor";
    if(t.t==="hall")fk="hall";if(t.t==="gate")fk="gate";
+   // 花紋1青磚方格地板: instanced slab, top y=0.10; slight per-cell tint
+   // variation, hall/gate warm tint so altar core reads apart (red carpet
+   // on hall centre below, as previewed).
    if(!inst.floor[fk])inst.floor[fk]=[];
-   pushInst(inst.floor[fk],x,0.05,z,0,0,0,0.99,0.1,0.99,{kind:"tile",x,z});
+   const vary=0.94+tileHash(x,z,5)*0.1;
+   const ft=fk==="hall"?[1.1*vary,1.02*vary,0.88*vary]:
+    fk==="gate"?[1.05*vary,1.0*vary,0.92*vary]:[vary,vary,vary];
+   pushInst(inst.floor[fk],x,0.05,z,0,Math.floor(tileHash(x,z,6)*4)*Math.PI/2,0,
+    0.99,0.1,0.99,{kind:"tile",x,z},ft);
    if(t.t==="hall"&&(x===12||x===17))box(0.12,0.05,0.9,0xa8231c,x+(x===12?-0.4:0.4),0.12,z,tileGroup);
    if(t.t==="hall"&&x>=14&&x<=15)box(0.98,0.035,0.98,carpetMat(0xa8231c),x,0.115,z,tileGroup).receiveShadow=true;
    if(t.room)roomList.push({type:t.room,x,z});
@@ -1147,28 +1294,50 @@ function buildTiles(){
  placeBuildings(roomList,tileGroup);buildWalls(roomList);placeRoomDecor(roomList,tileGroup);
  // instanced tile meshes (one draw call per material group)
  const makeInst=(list,geo,mat,shadow,ownGeo)=>{
-  const count=list.length/10;if(!count)return;
+  const count=list.length/11;if(!count)return;
   const im=new THREE.InstancedMesh(geo,mat,count);
   const pickList=new Array(count);
-  for(let i=0;i<count;i++){const o=i*10;
+  for(let i=0;i<count;i++){const o=i*11;
    dummy.position.set(list[o],list[o+1],list[o+2]);
    dummy.rotation.set(list[o+3],list[o+4],list[o+5]);
    dummy.scale.set(list[o+6],list[o+7],list[o+8]);
-   dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);pickList[i]=list[o+9];}
+   dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);pickList[i]=list[o+9];
+   if(list[o+10])im.setColorAt(i,new THREE.Color(list[o+10][0],list[o+10][1],list[o+10][2]));}
   im.instanceMatrix.needsUpdate=true;
+  if(im.instanceColor)im.instanceColor.needsUpdate=true;
   im.castShadow=!!shadow;im.receiveShadow=true;
   im.userData.pickList=pickList;im.userData.ownGeo=!!ownGeo;
   tileGroup.add(im);pickMeshes.push(im);};
+ window.__tileTris=0;window.__tileDrawCalls=0;
+ if(hybrid){
+  // one InstancedMesh per GLB part; rock caps cast the block shadow so
+  // the 4 wall panels per cell stay out of the shadow pass (perf)
+  const shadowOf={rockCap:true};
+  Object.entries(inst.tiles).forEach(([name,list])=>{
+   const [base,tier]=name.split("@");
+   (_tileTpl[base]||[]).forEach(part=>{
+    makeInst(list,part.geo,(tier&&part.mats)?part.mats[tier]:part.mat,!!shadowOf[base],false);
+    window.__tileTris+=part.tris*(list.length/11);window.__tileDrawCalls++;});});
+  // self-built upright silver crystal clusters (silver-blue, slight glow)
+  const spireGeo=new THREE.ConeGeometry(1,1,6);spireGeo.translate(0,0.5,0);
+  const spireMat=new THREE.MeshStandardMaterial({color:0xa9c8e8,emissive:0x3d6ea8,
+   emissiveIntensity:0.55,roughness:0.18,metalness:0.15,flatShading:true});
+  makeInst(inst.crystalSpire,spireGeo,spireMat,true,true);
+  makeInst(inst.crystalBase,new THREE.DodecahedronGeometry(0.24),
+   new THREE.MeshStandardMaterial({color:0x5a6672,roughness:0.95,flatShading:true}),false,true);
+  window.__tileTris+=6*inst.crystalSpire.length/11+36*inst.crystalBase.length/11;
+  window.__tileDrawCalls+=2;
+ }
  for(let v=0;v<3;v++){makeInst(inst.rock[v],geoBox(1,1,1),inkRockMat(v),true);
   makeInst(inst.cap[v],geoBox(1,1,1),MAT([0x4c657e,0x425c74,0x57738c][v]),false);}
- makeInst(inst.floor.floor||[],geoBox(1,1,1),brickMat(0xffffff),false);
- makeInst(inst.floor.hall||[],geoBox(1,1,1),brickMat(0xe9dcbc),false);
- makeInst(inst.floor.gate||[],geoBox(1,1,1),brickMat(0xf2e8cc),false);
+ makeInst(inst.floor.floor||[],geoBox(1,1,1),qingzhuanMat(0xffffff),false);
+ makeInst(inst.floor.hall||[],geoBox(1,1,1),qingzhuanMat(0xffffff),false);
+ makeInst(inst.floor.gate||[],geoBox(1,1,1),qingzhuanMat(0xffffff),false);
  makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb8dc,0x2a4a6e),false,true);
- makeInst(inst.moss,geoSph(0.17),MAT(0x5d9a5e),false);
+ Object.entries(inst.moss).forEach(([tier,list])=>makeInst(list,geoSph(0.17),MAT(ROCK_TIER_CFG[tier].moss),false));
  makeInst(inst.grass,new THREE.ConeGeometry(0.07,0.42,6),MAT(0x5d9a5e),false,true);
  makeInst(inst.chunk,new THREE.DodecahedronGeometry(0.15),inkRockMat(1),true,true);
- makeInst(inst.spark,new THREE.OctahedronGeometry(0.09),MAT(0xffffff,0x99bbdd),false,true);
+ makeInst(inst.spark,new THREE.OctahedronGeometry(0.09),MAT(0xcfe4ff,0x5577aa),false,true);
  tileTopCache=tileTop;
  buildMarkers();
 }
@@ -1498,6 +1667,71 @@ function loadGLBModels(){
   const wrap=new THREE.Group();wrap.add(m);_pickTpl=wrap;window.__pickLoaded=1;
   if(G.marked&&G.marked.size)refreshMarkers();
  },undefined,err=>{console.warn("pickaxe GLB load failed",err);});
+
+// Background scenery batch 1 (CC0: Mint pagoda/ancient-house/pavilion
+// decimated 19k->~4.2k tris, pavilion green roof recolored grey tile;
+// KayKit mine/mountain low-poly). Decoration only: all pieces sit
+// OUTSIDE the 30x20 board, so no buildable tile, enemy path or unit
+// route is blocked. No lights added; castShadow off for perf.
+const BG_GLB={pagoda:"assets/models/bg-pagoda.glb",
+ ancientHouse:"assets/models/bg-ancient-house.glb",
+ pavilion:"assets/models/bg-pavilion.glb",
+ mine:"assets/models/bg-mine.glb",
+ mountain:"assets/models/bg-mountain.glb"};
+// [x,z,scale,rotY] per instance; board spans x0-29,z0-19, gate north
+const BG_PLACE={pagoda:[[2.8,-3.4,2.8,0.3]],
+ ancientHouse:[[26.2,-3.6,2.4,-0.15]],
+ pavilion:[[-2.7,8.0,2.0,0.2]],
+ mine:[[32.2,12.5,2.0,Math.PI/2]],
+ mountain:[[-2.9,15.8,1.6,0.5],[32.3,4.2,1.35,2.2],[23.5,22.6,1.15,4.0]]};
+const BG_TINT={pagoda:0xe8ded2,ancientHouse:0xe2d8cc,pavilion:0xffffff,
+ mine:0xcbb59c,mountain:0x7d9070};
+window.__bgLoaded=0;window.__bgTris=0;
+function loadBackgroundModels(loader){
+ Object.entries(BG_GLB).forEach(([name,url])=>{
+  loader.load(url,gltf=>{
+   const tpl=gltf.scene;
+   const box=new THREE.Box3().setFromObject(tpl);
+   const center=new THREE.Vector3();box.getCenter(center);
+   tpl.position.set(-center.x,-box.min.y,-center.z);
+   let tris=0;
+   tpl.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;
+    if(o.material){o.material=o.material.clone();
+     if(o.material.color)o.material.color.setHex(BG_TINT[name]||0xffffff);
+     o.material.metalness=0;o.material.roughness=0.92;}
+    const idx=o.geometry&&o.geometry.index,pa=o.geometry&&o.geometry.attributes.position;
+    tris+=idx?idx.count/3:(pa?pa.count/3:0);}});
+   const wrap=new THREE.Group();wrap.add(tpl);
+   (BG_PLACE[name]||[]).forEach(([x,z,sc,ry])=>{
+    const m=wrap.clone(true);m.position.set(x,-0.06,z);
+    m.scale.setScalar(sc);m.rotation.y=ry;m.userData.bgModel=name;
+    scene.add(m);window.__bgTris+=Math.round(tris);
+    // soft contact shadow disc grounds the piece on the paper ground
+    const disc=new THREE.Mesh(new THREE.CircleGeometry(1.15*sc,24),
+     new THREE.MeshBasicMaterial({color:0x4a4234,transparent:true,opacity:0.16,depthWrite:false}));
+    disc.rotation.x=-Math.PI/2;disc.position.set(x,-0.04,z);scene.add(disc);});
+   window.__bgLoaded++;
+  },undefined,err=>{console.warn("bg GLB load failed",name,err);});
+ });
+}
+ Object.entries(TILE_GLB).forEach(([name,url])=>{
+  loader.load(url,gltf=>{
+   const parts=[];gltf.scene.updateMatrixWorld(true);
+   gltf.scene.traverse(o=>{if(!o.isMesh)return;
+    const geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);
+    const mat=o.material.clone();mat.metalness=0;mat.roughness=0.92;
+    let mats=null;
+    if((name==="rockWall"||name==="rockWallSilver"||name==="rockCap")&&mat.map){
+     mats={};const kind=name==="rockCap"?"cap":"rock";
+     Object.entries(ROCK_TIER_CFG).forEach(([tier,cfg])=>{
+      const m=mat.clone();m.map=recolorTileTex(mat.map,cfg[kind]);m.needsUpdate=true;mats[tier]=m;});}
+    const idx=geo.index,pa=geo.attributes.position;
+    parts.push({geo,mat,mats,tris:Math.round(idx?idx.count/3:(pa?pa.count/3:0))});});
+   _tileTpl[name]=parts;window.__tileLoaded++;
+   if(window.__tileLoaded>=Object.keys(TILE_GLB).length){rebuildTiles();precompileShaders();}
+  },undefined,err=>{console.warn("tile GLB load failed",name,err);});
+ });
+ loadBackgroundModels(loader);
  Object.entries(DECOR_GLB).forEach(([name,url])=>{
   loader.load(url,gltf=>{
    const m=gltf.scene;
@@ -1761,9 +1995,13 @@ let _roomCounts=null;
 function roomCount(r){
  if(_roomCounts)return _roomCounts[r]||0;
  let n=0;for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(G.tiles[z][x].room===r)n++;return n;}
-const BASE_DIG_COEF=0.8; // 銀礦 3.0/0.8=3.75秒/格、岩壁 2.0/0.8=2.5秒/格（舊係數0.55）
+// Rock strata dig times (user approved): soft 1.5s / mid 2.5s / hard 3.5s / silver 3s,
+// before mining-factory speed bonus.
+const ROCK_DIG_SECONDS={soft:1.5,mid:2.5,hard:3.5};
+const ROCK_TIER_NAMES={soft:"軟岩",mid:"中岩",hard:"硬岩"};
 function digSpeedMul(){return 1+Math.min(1.2,roomCount("mine")*0.12);}
-function digSeconds(silver){return (silver?3.0:2.0)/(BASE_DIG_COEF*digSpeedMul());}
+function digBaseSeconds(t){return t.t==="silver"?3.0:(ROCK_DIG_SECONDS[t.rockTier]||2.5);}
+function digSeconds(t){return digBaseSeconds(t)/digSpeedMul();}
 function floatText(x,y,z,text,color,big){
  const el=document.createElement("div");el.className="floater";el.textContent=text;
  el.style.color=color||"#b3311f";el.style.fontSize=(big?30:17)+"px";wrap.appendChild(el);
@@ -1858,7 +2096,8 @@ function updateHUD(){
  setText("dcount",innerWidth<900?("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人"):("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）"));
  setText("waveinfo",G.waveState==="fight"?("第 "+G.wave+" 波交戰中・正派剩 "+(G.enemies.length+G.spawnQueue.length)+" 人"):
   G.waveState==="done"?"五波全數打退":("下一波（第 "+(G.wave+1)+" 波）"+Math.ceil(G.waveTimer)+" 秒"));
- setText("diginfo",innerWidth<900?("⛏ 挖速 "+Math.round(digSpeedMul()*100)+"%・銀礦"+digSeconds(true).toFixed(1)+"秒"):("⛏ 挖礦速度 "+Math.round(digSpeedMul()*100)+"%（挖礦廠 "+roomCount("mine")+" 格・銀礦 "+digSeconds(true).toFixed(1)+" 秒/格・岩壁 "+digSeconds(false).toFixed(1)+" 秒/格）"));
+ const dm=digSpeedMul();
+ setText("diginfo",innerWidth<900?("⛏ 挖速 "+Math.round(dm*100)+"%・軟"+(1.5/dm).toFixed(1)+"/中"+(2.5/dm).toFixed(1)+"/硬"+(3.5/dm).toFixed(1)+"/銀"+(3/dm).toFixed(1)+"秒"):("⛏ 挖礦速度 "+Math.round(dm*100)+"%（挖礦廠 "+roomCount("mine")+" 格・軟岩 "+(1.5/dm).toFixed(1)+"・中岩 "+(2.5/dm).toFixed(1)+"・硬岩 "+(3.5/dm).toFixed(1)+"・銀礦 "+(3/dm).toFixed(1)+" 秒/格）"));
  setText("firehp",Math.ceil(G.fire)+" / "+G.fireMax);
  $("firefill").style.width=Math.max(0,G.fire/G.fireMax*100)+"%";
  setHTML("goals",GOALS.map((g,i)=>'<li class="'+(g.check()?"done":"")+'">'+(g.check()?"☑ ":"☐ ")+g.t+"</li>").join(""));
@@ -1868,7 +2107,7 @@ function updateHUD(){
   "<li>毒師（"+c("dushi")+"/2）：藏經閣 "+roomCount("library")+"/8 格＋練功場 "+roomCount("train")+"/4 格（遠程放毒）</li>"+
   "<li>毒醫聖女（"+c("shengnv")+"/2）：藏經閣 "+roomCount("library")+"/6 格＋練功場 "+roomCount("train")+"/4 格（不主攻，自動治療受傷弟子）</li>"+
   "<li>雜役（"+c("zayi")+"/5）：弟子房 "+roomCount("dorm")+"/8 格＋膳堂 "+roomCount("canteen")+"/4 格</li>"+
-  "<li>⛏ 挖礦廠（已有 "+roomCount("mine")+" 格）：每格全體挖礦速度 +12%、上限 +120%（10 格封頂），目前挖礦速度 "+Math.round(digSpeedMul()*100)+"%（銀礦 "+digSeconds(true).toFixed(1)+" 秒/格、岩壁 "+digSeconds(false).toFixed(1)+" 秒/格）</li>");
+  "<li>⛏ 挖礦廠（已有 "+roomCount("mine")+" 格）：每格全體挖礦速度 +12%、上限 +120%（10 格封頂），目前挖礦速度 "+Math.round(digSpeedMul()*100)+"%（軟岩 "+(1.5/digSpeedMul()).toFixed(1)+"・中岩 "+(2.5/digSpeedMul()).toFixed(1)+"・硬岩 "+(3.5/digSpeedMul()).toFixed(1)+"・銀礦 "+(3/digSpeedMul()).toFixed(1)+" 秒/格）</li>");
  const sb=$("summonBtn"),done=goalsDone();
  if(G.leader){sb.disabled=true;sb.textContent="👑 教主本尊降臨中…剩 "+Math.ceil(G.leaderT)+" 秒";}
  else if(G.summonUsed){sb.disabled=true;sb.textContent="👑 召喚教主（已使用）";}
@@ -2088,11 +2327,11 @@ function injuredAlly(u,list,maxD){
  return best;
 }
 function finishDig(u,x,z){
- const t=G.tiles[z][x],wasSilver=t.t==="silver";
+ const t=G.tiles[z][x],wasSilver=t.t==="silver",wasHard=!wasSilver&&t.rockTier==="hard";
  t.t="open";G.playerOpen.add(key(x,z));G.marked.delete(key(x,z));
  if(wasSilver){u.carry=50;G.stats.minedSilver+=50;say(u,"挖到銀子了！");sfx("coin");}
  burst(x,z,wasSilver?0xdfe8f2:0x8a7a5f,10);
- if(Math.random()<0.05){spawnChest(x,z);say(u,"挖到寶箱了！");}
+ if(Math.random()<(wasHard?0.08:0.05)){spawnChest(x,z);say(u,"挖到寶箱了！");}
  rebuildTiles();updateHUD();
 }
 function goGoal(u,x,z,action){
@@ -2179,8 +2418,8 @@ function updateDisciple(u,dt){
     u.goalAction=null;u.digTarget=null;u.decideT=0;
    }else{
     u.mesh.rotation.y=Math.atan2(tx-u.x,tz-u.z);
-    u.actT+=dt*BASE_DIG_COEF*digSpeedMul()*(u.slapT>0?1.8:1);
-    if(u.actT>=(t.t==="silver"?3.0:2.0)){
+    u.actT+=dt*digSpeedMul()*(u.slapT>0?1.8:1);
+    if(u.actT>=digBaseSeconds(t)){
      u.actT=0;u.goalAction=null;u.digTarget=null;u.decideT=0;finishDig(u,tx,tz);
     }
     return;
@@ -2540,7 +2779,7 @@ function updateDayNight(dt,realDt){
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 let tool="dig",camMode=false,heldUnit=null;
 const TOOL_HINTS={
- dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 5 格，放開結束。每挖完一格有 5% 機率挖到寶箱，點寶箱開箱（每箱 1~2 種獎勵）！",
+ dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 5 格，放開結束。岩層每局隨機分布（軟岩偏內圈、硬岩偏外圈）：軟岩 1.5 秒、中岩 2.5 秒、硬岩 3.5 秒、銀礦 3 秒（挖礦廠加速另計）。每挖完一格有 5% 機率挖到寶箱（硬岩 8%），點寶箱開箱（每箱 1~2 種獎勵）！",
  build:"先挖出空地，再選房間點地面建造（按格計價，可拖曳連蓋）。挖礦廠每格讓全體挖礦速度 +12%（上限 +120%）。",
  hand:"點弟子抓起來，再點地面放下——把高手丟到戰場最前線！",
  slap:"點弟子賞一巴掌：拍飛轉圈冒星星，短時間動作加快。",
@@ -2613,7 +2852,8 @@ function tapAction(ev){
  if(tool==="dig"){
   if(t.t==="rock"||t.t==="silver"){
    if(G.marked.has(key(x,z))){G.marked.delete(key(x,z));msg("取消挖掘標記。");}
-   else{G.marked.set(key(x,z),true);msg("標記挖掘，雜役出發！");}
+   else{G.marked.set(key(x,z),true);
+    msg("標記挖掘："+(t.t==="silver"?"銀礦":ROCK_TIER_NAMES[t.rockTier||"mid"])+" "+digSeconds(t).toFixed(1)+" 秒，雜役出發！");}
    refreshMarkers();
   }else msg(t.t==="hall"||t.t==="gate"?"這裡是大廳／山門，點旁邊的岩壁或銀礦挖掘。":"這裡已經挖通了，點岩壁或銀礦標記挖掘。");
  }
@@ -2682,7 +2922,8 @@ function markDrag(x,z){
  if(!t||(t.t!=="rock"&&t.t!=="silver"))return;
  if(digVisited.has(key(x,z))||longCount>=5)return;
  digVisited.add(key(x,z));
- if(digPaint==="mark")G.marked.set(key(x,z),true);else G.marked.delete(key(x,z));
+ if(digPaint==="mark"){G.marked.set(key(x,z),true);
+  msg("標記挖掘："+(t.t==="silver"?"銀礦":ROCK_TIER_NAMES[t.rockTier||"mid"])+" "+digSeconds(t).toFixed(1)+" 秒");}else G.marked.delete(key(x,z));
  longCount++;refreshMarkers();
   $("longring").textContent=longCount+"/5";
 }
@@ -3145,6 +3386,7 @@ window.spawnUnit=spawnUnit;window.rebuildTiles=rebuildTiles;window.scene=scene;w
 Object.defineProperty(window,"G",{get:()=>G,set:v=>{G=v;}});
 Object.defineProperty(window,"cam",{get:()=>cam,set:v=>{cam=v;}});
 Object.defineProperty(window,"camGoal",{get:()=>camGoal,set:v=>{camGoal=v;}});
+window.__digBaseSeconds=digBaseSeconds;window.__digSeconds=digSeconds;
 window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=>!a.paused).map(([k])=>k)});
 </script>
 
