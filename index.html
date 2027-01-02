@@ -25,7 +25,7 @@ background:radial-gradient(ellipse at 20% 0%,rgba(90,100,110,.20),transparent 55
 button{font-family:inherit;cursor:pointer}
 .hbtn{background:linear-gradient(180deg,#fffaf0,#f0dfba);border:1.5px solid #8a6d45;box-shadow:inset 0 0 0 2px #fff8ec,0 2px 4px rgba(60,40,20,.25);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:700;min-height:40px;color:#2b2118}
 .hbtn.on{background:#b3311f;color:#fff}
-#firebar{margin:0 8px 6px;display:flex;align-items:center;gap:8px;font-weight:700;color:#b3311f}
+#firebar{flex:1 1 320px;min-width:240px;margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:#b3311f;white-space:nowrap}
 #firetrack{flex:1;height:14px;background:#e4d3ae;border-radius:8px;overflow:hidden}
 #firefill{height:100%;background:linear-gradient(90deg,#b3311f,#e8862a);width:100%}
 #wrap{position:relative;margin:0 8px;border-radius:14px;overflow:hidden;border:3px solid #4a3826;box-shadow:inset 0 0 0 2px #d8c39a,0 6px 22px rgba(50,35,18,.35);background:#e9dfc9}
@@ -318,7 +318,7 @@ textarea{min-height:44px;padding:6px 8px}
 .vermark{position:absolute;right:10px;bottom:8px;z-index:3;color:#ffe9b0;font-size:12px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.9);pointer-events:none}
 #verhud{position:absolute;right:8px;top:8px;z-index:6;background:rgba(43,33,24,.72);color:#ffe9b0;border:1px solid rgba(246,217,168,.7);border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:.05em;pointer-events:none}
 
-/* v2027.01.02k UI版3 極簡HUD: portrait top ~83px, landscape fullscreen overlays */
+/* v2027.01.02l UI版3 極簡HUD: short wave label, firebar in HUD row (landscape), safe-area menu, camera buttons right */
 #uimenu{display:none}
 body.menu-open #uimenu{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 6px;align-items:center}
 #uimenu .cap{display:none}
@@ -331,17 +331,17 @@ body:not(.landscape) #tools{order:7}body:not(.landscape) #toolhint{order:8}
 body:not(.landscape) #rooms{order:9}body:not(.landscape) .grid2{order:10}
 body:not(.landscape) .panel{order:11}
 @media(max-width:640px) and (orientation:portrait){
- #hud{display:flex;flex-wrap:nowrap;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 6px) 6px 4px;align-items:stretch}
- #hud .chip{font-size:12.5px;min-height:36px;height:36px;padding:2px 8px;overflow:hidden}
- #waveinfo{flex:1;min-width:0;text-overflow:ellipsis}
- #menubtn{flex:0 0 46px;min-height:36px;height:36px;font-size:18px;padding:0}
- #firebar{margin:0 7px 5px;gap:6px;font-size:12px;flex-wrap:nowrap;white-space:nowrap}
+ #hud{display:flex;flex-wrap:wrap;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 6px) calc(env(safe-area-inset-right,0px) + 8px) 5px calc(env(safe-area-inset-left,0px) + 8px);align-items:stretch}
+ #hud .chip{font-size:12.5px;min-height:36px;height:36px;padding:2px 8px;overflow:hidden;white-space:nowrap}
+ #waveinfo{flex:0 1 auto;min-width:0;text-overflow:ellipsis}
+ #menubtn{flex:0 0 46px;min-height:36px;height:36px;font-size:18px;padding:0;margin-left:auto}
+ #firebar{flex:1 1 100%;order:5;margin:0;gap:6px;font-size:12px;flex-wrap:nowrap;white-space:nowrap;align-items:center}
  #firetrack{height:11px;min-width:28px}
  #firehp{font-size:11.5px;white-space:nowrap}
  #earlyBtn{min-height:32px;height:32px;font-size:12px;padding:1px 10px;flex:0 0 auto}
  #gl{height:62dvh}
  #hint{font-size:10px;max-width:62vw}
- body.menu-open #uimenu{position:absolute;top:calc(env(safe-area-inset-top,0px) + 44px);right:8px;z-index:30;width:196px;flex-direction:column;flex-wrap:nowrap;gap:5px;
+ body.menu-open #uimenu{position:absolute;top:calc(env(safe-area-inset-top,0px) + 44px);right:calc(env(safe-area-inset-right,0px) + 8px);z-index:30;width:196px;flex-direction:column;flex-wrap:nowrap;gap:5px;
   background:rgba(255,248,236,.97);border:1.5px solid #8a6d45;border-radius:12px;padding:8px;box-shadow:0 6px 18px rgba(50,35,18,.35)}
  #uimenu .cap{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:#8a1c10}
  #uimenu .chip{width:100%;font-size:12px;min-height:30px;height:30px;overflow:hidden}
@@ -356,22 +356,22 @@ body:not(.landscape) .panel{order:11}
  body.landscape.showSide #side{display:block;position:fixed;top:0;right:0;z-index:40;width:min(340px,86vw);height:100dvh;overflow-y:auto;overflow-x:hidden;
   padding-right:env(safe-area-inset-right,0px);background:linear-gradient(180deg,#f6efdd,#e9d9ba);border-left:2px solid #8a6d45;-webkit-overflow-scrolling:touch}
  body.landscape #hint,body.landscape #selected{display:none}
- body.landscape #hud{position:absolute;top:6px;left:6px;right:6px;z-index:20;display:flex;flex-wrap:nowrap;gap:5px;padding:0;align-items:stretch}
- body.landscape #hud .chip{font-size:12.5px;min-height:36px;height:36px;padding:2px 10px;overflow:hidden;background:rgba(255,250,240,.92)}
- body.landscape #waveinfo{flex:0 1 300px;min-width:0;text-overflow:ellipsis}
- body.landscape #menubtn{margin-left:auto;flex:0 0 48px;min-height:36px;height:36px;font-size:18px;padding:0}
- body.landscape #firebar{position:absolute;top:48px;left:8px;z-index:20;width:min(430px,calc(100% - 16px));margin:0;gap:7px;font-size:12.5px;align-items:center;
-  background:rgba(255,248,236,.9);border:1.5px solid #8a6d45;border-radius:999px;padding:4px 6px 4px 12px;flex-wrap:nowrap;white-space:nowrap}
- body.landscape #firetrack{height:12px}
+ body.landscape #hud{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);z-index:20;display:flex;flex-wrap:nowrap;gap:5px;padding:0;align-items:stretch}
+ body.landscape #hud .chip{font-size:12.5px;min-height:36px;height:36px;padding:2px 9px;overflow:hidden;white-space:nowrap;background:rgba(255,250,240,.92)}
+ body.landscape #waveinfo{flex:0 0 auto;min-width:0}
+ body.landscape #menubtn{flex:0 0 48px;min-height:36px;height:36px;font-size:18px;padding:0}
+ body.landscape #firebar{flex:1 1 240px;min-width:190px;margin:0;gap:7px;font-size:12.5px;align-items:center;
+  background:rgba(255,248,236,.92);border:1.5px solid #8a6d45;border-radius:999px;padding:2px 5px 2px 12px;flex-wrap:nowrap;white-space:nowrap}
+ body.landscape #firetrack{flex:1;height:12px;min-width:40px}
  body.landscape #earlyBtn{min-height:32px;height:32px;font-size:12px;padding:1px 12px;flex:0 0 auto}
- body.landscape.menu-open #uimenu{position:absolute;top:48px;right:8px;z-index:30;width:196px;flex-direction:column;flex-wrap:nowrap;gap:5px;
+ body.landscape.menu-open #uimenu{position:absolute;top:calc(env(safe-area-inset-top,0px) + 50px);right:calc(env(safe-area-inset-right,0px) + 10px);z-index:30;width:196px;flex-direction:column;flex-wrap:nowrap;gap:5px;
   background:rgba(255,248,236,.97);border:1.5px solid #8a6d45;border-radius:12px;padding:8px;box-shadow:0 6px 18px rgba(50,35,18,.35)}
  body.landscape #uimenu .cap{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:#8a1c10}
  body.landscape #uimenu{gap:4px;padding:7px}
  body.landscape #uimenu .chip{width:100%;font-size:11.5px;min-height:28px;height:auto;white-space:normal;line-height:1.25;overflow:hidden}
  body.landscape #uimenu .hbtn{width:100%;min-height:32px;height:32px;font-size:12.5px;text-align:left;padding:1px 10px}
  body.landscape #sideBtn{display:block}
- body.landscape #msg{position:absolute;top:96px;left:8px;z-index:19;width:min(430px,62vw);margin:0;
+ body.landscape #msg{position:absolute;top:calc(env(safe-area-inset-top,0px) + 52px);left:calc(env(safe-area-inset-left,0px) + 10px);z-index:19;width:min(430px,62vw);margin:0;
   background:rgba(255,248,236,.88);border-radius:9px;padding:4px 10px;font-size:12.5px;min-height:0}
  body.landscape #toolhint{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);z-index:19;width:min(560px,94vw);margin:0;text-align:center;
   background:rgba(255,248,236,.85);border-radius:9px;padding:2px 10px;font-size:11.5px;max-height:38px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -380,10 +380,11 @@ body:not(.landscape) .panel{order:11}
  body.landscape #rooms .room{flex:1 1 22%;min-width:0}
  body.landscape #tools{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:20;width:min(560px,94vw);display:flex;flex-wrap:nowrap;gap:5px;padding:0}
  body.landscape .tool{flex:1 1 0;min-width:0;min-height:44px;height:44px;font-size:13.5px;white-space:nowrap}
- body.landscape #cambtns{left:8px;right:auto;bottom:8px;flex-direction:column;gap:4px;max-width:none}
+ body.landscape #cambtns{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 54px);bottom:auto;flex-direction:column;gap:4px;max-width:none;z-index:20}
+ body.landscape.menu-open #cambtns{visibility:hidden}
  body.landscape #cambtns button{min-width:40px;min-height:36px;height:36px;font-size:11.5px;padding:1px 5px}
- body.landscape #verhud{top:auto;bottom:8px;right:8px}
- body.landscape #pausebadge{top:96px;right:8px}
+ body.landscape #verhud{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 10px)}
+ body.landscape #pausebadge{top:calc(env(safe-area-inset-top,0px) + 52px);right:calc(env(safe-area-inset-right,0px) + 66px)}
 }
 </style>
 </head>
@@ -394,13 +395,14 @@ body:not(.landscape) .panel{order:11}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.02k</div>
+  <div class="vermark">v2027.01.02l</div>
 </div>
 
 <div id="hud">
   <span class="chip" id="silver">銀子 105 / 700</span>
   <span class="chip" id="dcount">弟子 3 人</span>
-  <span class="chip" id="waveinfo">下一波（第 1 波）140 秒</span>
+  <span class="chip" id="waveinfo">第 1 波 140 秒</span>
+  <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
   <button class="hbtn" id="menubtn" aria-label="選單" aria-expanded="false">☰</button>
 </div>
 <div id="uimenu">
@@ -414,10 +416,9 @@ body:not(.landscape) .panel{order:11}
   <button class="hbtn" id="restartBtn">↻ 重開</button>
   <button class="hbtn" id="sideBtn">📜 目標・說明・留言</button>
 </div>
-<div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02k</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02l</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -2448,7 +2449,7 @@ function updateHUD(){
  const c=t=>countType(t);
  setText("dcount",innerWidth<900?("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人"):("弟子 "+G.units.filter(u=>u.type!=="jiaozhu").length+" 人（雜役"+c("zayi")+"・外門"+c("waimen")+"・刀客"+c("daoke")+"・毒師"+c("dushi")+"・毒醫聖女"+c("shengnv")+"）"));
  setText("waveinfo",G.waveState==="fight"?("第 "+G.wave+" 波交戰中・正派剩 "+(G.enemies.length+G.spawnQueue.length)+" 人"):
-  G.waveState==="done"?"五波全數打退":("下一波（第 "+(G.wave+1)+" 波）"+Math.ceil(G.waveTimer)+" 秒"));
+  G.waveState==="done"?"五波全數打退":("第 "+(G.wave+1)+" 波 "+Math.ceil(G.waveTimer)+" 秒"));
  const dm=digSpeedMul();
  setText("diginfo",innerWidth<900?("⛏ 挖速 "+Math.round(dm*100)+"%・軟"+(1.5/dm).toFixed(1)+"/中"+(2.5/dm).toFixed(1)+"/硬"+(3.5/dm).toFixed(1)+"/銀"+(3/dm).toFixed(1)+"秒"):("⛏ 挖礦速度 "+Math.round(dm*100)+"%（挖礦廠 "+roomCount("mine")+" 格・軟岩 "+(1.5/dm).toFixed(1)+"・中岩 "+(2.5/dm).toFixed(1)+"・硬岩 "+(3.5/dm).toFixed(1)+"・銀礦 "+(3/dm).toFixed(1)+" 秒/格）"));
  setText("firehp",Math.ceil(G.fire)+" / "+G.fireMax);
@@ -3804,13 +3805,13 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
 </script>
 
 <script>
-// v2027.01.02k UI版3: portrait stacked + menu; landscape fullscreen overlays + side drawer
+// v2027.01.02l UI版3: firebar inside hud row; portrait stacked + menu; landscape fullscreen overlays + side drawer
 (function(){
  var side=document.createElement("div");side.id="side";
  var wrap=document.getElementById("wrap");
  wrap.parentNode.insertBefore(side,wrap.nextSibling);
  document.querySelectorAll(".grid2,.panel").forEach(function(el){side.appendChild(el);});
- var floaters=["hud","firebar","uimenu","selected","msg","tools","toolhint","rooms"];
+ var floaters=["hud","uimenu","selected","msg","tools","toolhint","rooms"];
  var mq=window.matchMedia("(orientation: landscape)");
  var menubtn=document.getElementById("menubtn");
  function syncMenu(){menubtn.setAttribute("aria-expanded",document.body.classList.contains("menu-open")?"true":"false");}
