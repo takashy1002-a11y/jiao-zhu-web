@@ -326,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.02i</div>
+  <div class="vermark">v2027.01.02j</div>
 </div>
 
 <div id="hud">
@@ -344,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02i</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02j</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -531,10 +531,10 @@ if(THREE.ACESFilmicToneMapping)renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.18;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3ead8);
 scene.fog=new THREE.Fog(0xe9dcbc,48,118);
-const camera=new THREE.PerspectiveCamera(46,1.6,0.1,200);
+const camera=new THREE.PerspectiveCamera(46,1.6,1,120);
 const hemi=new THREE.HemisphereLight(0xfff4dc,0x8a9678,0.95);scene.add(hemi);
 const fill=new THREE.DirectionalLight(0xcfe2f2,0.45);fill.position.set(-20,16,-14);scene.add(fill);
-const sun=new THREE.DirectionalLight(0xfff0d4,2.25);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=1;sun.shadow.bias=-0.0004;
+const sun=new THREE.DirectionalLight(0xfff0d4,2.25);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=1;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.03;
 sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=20;sun.shadow.camera.bottom=-20;
 sun.shadow.camera.far=80;sun.target.position.set(14.5,0,10);scene.add(sun);scene.add(sun.target);
 const fireLight=new THREE.PointLight(0xff7722,24,16,2);fireLight.position.set(FIREX,2.2,FIREZ);scene.add(fireLight);
@@ -1283,10 +1283,10 @@ function buildTiles(){
     pushTile(panel,x,0,z-0.42,Math.PI,0.25,hgt/4,0.25,tileRef,wt);
     pushTile(panel,x-0.42,0,z,Math.PI/2,0.25,hgt/4,0.25,tileRef,wt);
     pushTile(panel,x+0.42,0,z,-Math.PI/2,0.25,hgt/4,0.25,tileRef,wt);
-    pushTile("rockCap@"+tier,x,hgt,z,Math.floor(tileHash(x,z,2)*4)*Math.PI/2,0.25,0.25,0.25,
+    pushTile("rockCap@"+tier,x,hgt+0.02,z,Math.floor(tileHash(x,z,2)*4)*Math.PI/2,0.25,0.25,0.25,
      tileRef,wt);
-    if((x*11+z*7)%5===0){pushInst(inst.moss[tier],x+0.28,hgt+0.02,z-0.24,0,(x+z)%3,0,1.5,0.42,1.05,tileRef);
-     pushInst(inst.moss[tier],x-0.3,hgt+0.01,z+0.3,0,(x*3+z)%3,0,1.05,0.36,0.85,tileRef);}
+    if((x*11+z*7)%5===0){pushInst(inst.moss[tier],x+0.28,hgt+0.04,z-0.24,0,(x+z)%3,0,1.5,0.42,1.05,tileRef);
+     pushInst(inst.moss[tier],x-0.3,hgt+0.03,z+0.3,0,(x*3+z)%3,0,1.05,0.36,0.85,tileRef);}
     // ring hugs the cap top; upright crystal cluster rises through it
     topY=hgt+0.02;
     if(t.t==="silver"){
@@ -1389,7 +1389,7 @@ function buildTiles(){
  // so taps still resolve to the hall tiles underneath. (v02d: altar red
  // carpet strips / side trims removed per user; bagua gold border stays.)
  const altarSlab=new THREE.Mesh(new THREE.BoxGeometry(5.98,0.12,3.98),altarFloorMat());
- altarSlab.position.set(14.5,0.06,12.5);altarSlab.receiveShadow=true;
+ altarSlab.position.set(14.5,0.08,12.5);altarSlab.receiveShadow=true;
  altarSlab.userData.ownGeo=true;tileGroup.add(altarSlab);
  window.__altarFloor="bagua2";
  makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb8dc,0x2a4a6e),false,true);
@@ -1973,6 +1973,7 @@ function loadBackgroundModels(loader){
    gltf.scene.traverse(o=>{if(!o.isMesh)return;
     const geo=o.geometry.clone();geo.applyMatrix4(o.matrixWorld);
     const mat=o.material.clone();mat.metalness=0;mat.roughness=0.92;
+    if(name==="rockCap"){mat.polygonOffset=true;mat.polygonOffsetFactor=-2;mat.polygonOffsetUnits=-2;}
     let mats=null;
     if((name==="rockWall"||name==="rockWallSilver"||name==="rockCap")&&mat.map){
      mats={};const kind=name==="rockCap"?"cap":"rock";
