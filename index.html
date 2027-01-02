@@ -566,6 +566,23 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
  #rooms,body.landscape #rooms{left:var(--safe-left);right:var(--safe-right);width:auto;transform:none;
   bottom:calc(var(--safe-bottom) + 321px);grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* v2027.01.02v firebar + earlyBtn unified pill UI */
+#firebar,body.touch-ui #firebar{height:38px;min-height:38px;padding:3px 3px 3px 12px;gap:7px;
+ background:linear-gradient(180deg,rgba(255,250,240,.94),rgba(243,230,200,.94));
+ border:1.5px solid #8a6d45;border-radius:999px;
+ box-shadow:inset 0 0 0 2px rgba(255,248,236,.9),0 1px 3px rgba(60,40,20,.25)}
+#firetrack{height:12px;border-radius:999px;background:#e4d3ae;box-shadow:inset 0 1px 2px rgba(60,40,20,.35)}
+#firefill{border-radius:999px}
+#earlyBtn{min-height:30px;height:30px;padding:0 14px;border-radius:999px;
+ border:1.5px solid #7e1f12;background:linear-gradient(180deg,#c93a24,#a82816);
+ color:#fff8ec;font-size:12.5px;font-weight:800;letter-spacing:.04em;
+ box-shadow:inset 0 1px 0 rgba(255,220,180,.55),0 1px 3px rgba(60,20,10,.35)}
+#earlyBtn:active:not(:disabled){transform:scale(.97)}
+@media(max-width:640px) and (orientation:portrait){
+ #firebar{height:36px;min-height:36px;padding:3px 3px 3px 10px}
+ #earlyBtn{min-height:28px;height:28px;font-size:12px;padding:0 11px}
+}
 </style>
 </head>
 <body>
@@ -576,7 +593,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
   <div id="fshint"><span>iPhone 全螢幕：分享 → 加入主畫面，從圖示開</span><button id="fshintClose" aria-label="關閉提示">×</button></div>
-  <div class="vermark">v2027.01.02u</div>
+  <div class="vermark">v2027.01.02v</div>
 </div>
 
 <div id="hud">
@@ -600,7 +617,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02u</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02v</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -2203,10 +2220,9 @@ function loadGLBModels(){
   if(G.marked&&G.marked.size)refreshMarkers();
  },undefined,err=>{console.warn("pickaxe GLB load failed",err);});
 
-// Background scenery batch 1 (CC0: Mint pagoda/pavilion decimated
-// 19k->~4.2k tris, pavilion green roof recolored grey tile;
-// v02u ancient-house = original full 19,844 tris + 1024 textures
-// (decimated roof artifacts obvious on iPad, same lesson as paifang);
+// Background scenery batch 1 (CC0 Mint pagoda/pavilion/ancient-house:
+// v02u/v02v = original full tris + 1024 textures, pavilion roof grey
+// tile recolor (decimated roof artifacts obvious on iPad, paifang lesson);
 // KayKit mine/mountain low-poly). Decoration only: all pieces sit
 // OUTSIDE the 30x20 board, so no buildable tile, enemy path or unit
 // route is blocked. No lights added; castShadow off for perf.
