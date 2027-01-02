@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="教主守總壇">
 <meta name="theme-color" content="#1c1712">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
@@ -513,6 +513,39 @@ body.menu-open #cambtns{visibility:hidden}
  #selected{left:auto;right:calc(var(--safe-right) + 92px);transform:none;
   max-width:calc(100% - var(--safe-left) - var(--safe-right) - 224px)}
 }
+
+/* v2027.01.02p iPad HUD scroll-lock fix: opaque status bar (meta black),
+   page cannot scroll (panels live in the menu drawer), room buttons wrap. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;--safe-top:max(env(safe-area-inset-top,0px),12px)}
+body.fs-mode{--safe-top:max(env(safe-area-inset-top,0px),30px)}
+#wrap,body.landscape #wrap{height:100%}
+#side{display:block;position:fixed;top:0;right:0;bottom:0;z-index:45;width:min(360px,88vw);
+ overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+ padding:var(--safe-top) env(safe-area-inset-right,0px) calc(env(safe-area-inset-bottom,0px) + 12px) 0;
+ background:linear-gradient(180deg,#f6efdd,#e9d9ba);border-left:2px solid #8a6d45;
+ transform:translateX(105%);visibility:hidden}
+body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgba(50,35,18,.35)}
+#sideClose{position:sticky;top:0;z-index:2;display:block;margin:4px 8px 0 auto;min-height:40px;
+ background:rgba(255,250,240,.97);border:1.5px solid #8a6d45;border-radius:10px;padding:6px 14px;
+ font-size:14px;font-weight:800;color:#7a3b12}
+#rooms,body.landscape #rooms{display:none;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px}
+.room{min-width:0;font-size:13px;line-height:1.35;padding:6px 8px;white-space:normal;
+ overflow-wrap:anywhere;word-break:break-word}
+.room .rtitle{display:block}
+.room small{font-size:11px;line-height:1.35;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:640px) and (orientation:portrait){
+ #rooms{left:auto;right:var(--safe-right);transform:none;
+  width:calc(100% - var(--safe-left) - var(--safe-right) - 132px);
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+ .room{font-size:12px;padding:5px 6px}
+ .room small{font-size:10.5px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #rooms{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .room{font-size:12px;padding:5px 6px}
+ .room small{font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -523,7 +556,7 @@ body.menu-open #cambtns{visibility:hidden}
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
   <div id="fshint"><span>iPhone 全螢幕：分享 → 加入主畫面，從圖示開</span><button id="fshintClose" aria-label="關閉提示">×</button></div>
-  <div class="vermark">v2027.01.02o</div>
+  <div class="vermark">v2027.01.02p</div>
 </div>
 
 <div id="hud">
@@ -547,7 +580,7 @@ body.menu-open #cambtns{visibility:hidden}
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02o</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02p</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -3302,14 +3335,14 @@ function setToolHint(){$("toolhint").textContent=TOOL_HINTS[tool];}
 document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>{
  tool=b.dataset.tool;G.tool=tool;
  document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("on",x===b));
- $("rooms").style.display=tool==="build"?"flex":"none";
+ $("rooms").style.display=tool==="build"?"grid":"none";
  setToolHint();
 });
 const roomsEl=$("rooms");
 Object.entries(ROOMS).forEach(([k,R])=>{
  const b=document.createElement("button");b.className="room"+(k==="dorm"?" on":"");
  b.dataset.room=k;b.style.borderTopColor=R.css;
- b.innerHTML='<span class="dot" style="background:'+R.css+'"></span>'+R.glyph+"・"+R.name+" "+R.cost+"銀/格<small>"+R.desc+"・已有<span data-roomcount>0</span>格</small>";
+ b.innerHTML='<span class="rtitle"><span class="dot" style="background:'+R.css+'"></span>'+R.glyph+"・"+R.name+" "+R.cost+"銀/格</span><small>"+R.desc+"・已有<span data-roomcount>0</span>格</small>";
  b.onclick=()=>{G.roomSel=k;document.querySelectorAll(".room").forEach(x=>x.classList.remove("on"));b.classList.add("on");};
  roomsEl.appendChild(b);
 });
@@ -3971,6 +4004,9 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
  var wrap=document.getElementById("wrap");
  wrap.parentNode.insertBefore(side,wrap.nextSibling);
  document.querySelectorAll(".grid2,.panel").forEach(function(el){side.appendChild(el);});
+ var sideClose=document.createElement("button");sideClose.id="sideClose";sideClose.textContent="✕ 關閉";
+ sideClose.addEventListener("click",function(){document.body.classList.remove("showSide");});
+ side.insertBefore(sideClose,side.firstChild);
  var floaters=["hud","uimenu","selected","msg","tools","toolhint","rooms"];
  var mq=window.matchMedia("(orientation: landscape)");
  var menubtn=document.getElementById("menubtn");
@@ -3982,19 +4018,13 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
  menubtn.addEventListener("click",function(){document.body.classList.toggle("menu-open");syncMenu();});
  document.getElementById("sideBtn").addEventListener("click",function(){
    document.body.classList.remove("menu-open");syncMenu();
-   if(document.body.classList.contains("landscape")){
-     document.body.classList.toggle("showSide");
-   }else{
-     var panel=document.querySelector(".grid2");
-     if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
-   }
+   document.body.classList.toggle("showSide");
  });
  syncMenu();
  function apply(){
    var land=mq.matches&&window.innerHeight<=600;
    document.body.classList.toggle("landscape",land);
    document.body.classList.toggle("portrait",!land);
-   if(!land)document.body.classList.remove("showSide");
    // HUD/menu/message/toolbar always live inside the game canvas wrap.
    floaters.forEach(function(id){var el=document.getElementById(id);if(el&&el.parentNode!==wrap)wrap.appendChild(el);});
    requestAnimationFrame(function(){if(typeof resize==="function")resize();});
