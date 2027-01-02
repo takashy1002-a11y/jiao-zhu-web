@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="教主守總壇">
+<meta name="theme-color" content="#1c1712">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
 <title>教主大人守總壇</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -318,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
 .vermark{position:absolute;right:10px;bottom:8px;z-index:3;color:#ffe9b0;font-size:12px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.9);pointer-events:none}
 #verhud{position:absolute;right:8px;top:8px;z-index:6;background:rgba(43,33,24,.72);color:#ffe9b0;border:1px solid rgba(246,217,168,.7);border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:.05em;pointer-events:none}
 
-/* v2027.01.02m UI版3 極簡HUD: short wave label, firebar in HUD row (landscape), safe-area menu, camera buttons right */
+/* v2027.01.02n UI版3 極簡HUD: short wave label, firebar in HUD row (landscape), safe-area menu, camera buttons right */
 #uimenu{display:none}
 body.menu-open #uimenu{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 6px;align-items:center}
 #uimenu .cap{display:none}
@@ -386,6 +394,12 @@ body:not(.landscape) .panel{order:11}
  body.landscape #verhud{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 10px)}
  body.landscape #pausebadge{top:calc(env(safe-area-inset-top,0px) + 52px);right:calc(env(safe-area-inset-right,0px) + 66px)}
 }
+
+/* v2027.01.02n fullscreen (portrait+landscape, no orientation lock) + iOS home-screen hint */
+#fshint{order:5;z-index:2;position:relative;display:none;align-items:center;gap:8px;max-width:94vw;background:rgba(28,23,18,.72);color:#ffe9b0;border:1px solid rgba(246,217,168,.55);border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px;font-weight:700;line-height:1.35;text-align:center}
+#fshint.show{display:inline-flex}
+#fshint button{flex:0 0 auto;width:26px;height:26px;min-height:26px;border-radius:50%;border:1px solid rgba(246,217,168,.7);background:transparent;color:#ffe9b0;font-size:14px;line-height:1;padding:0;cursor:pointer}
+@media(orientation:landscape) and (max-height:600px){#fshint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);font-size:11.5px;padding:4px 6px 4px 12px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -395,7 +409,8 @@ body:not(.landscape) .panel{order:11}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.02m</div>
+  <div id="fshint"><span>iPhone 全螢幕：分享 → 加入主畫面，從圖示開</span><button id="fshintClose" aria-label="關閉提示">×</button></div>
+  <div class="vermark">v2027.01.02n</div>
 </div>
 
 <div id="hud">
@@ -414,11 +429,12 @@ body:not(.landscape) .panel{order:11}
   <button class="hbtn on" id="musicBtn">🎵 音樂開</button>
   <button class="hbtn" id="sfxBtn">🔇 音效關</button>
   <button class="hbtn" id="restartBtn">↻ 重開</button>
+  <button class="hbtn" id="fsBtn">⛶ 全螢幕</button>
   <button class="hbtn" id="sideBtn">📜 目標・說明・留言</button>
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02m</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02n</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -3805,7 +3821,7 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
 </script>
 
 <script>
-// v2027.01.02m UI版3: firebar inside hud row; portrait stacked + menu; landscape fullscreen overlays + side drawer
+// v2027.01.02n UI版3: firebar inside hud row; portrait stacked + menu; landscape fullscreen overlays + side drawer
 (function(){
  var side=document.createElement("div");side.id="side";
  var wrap=document.getElementById("wrap");
@@ -3835,6 +3851,48 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
  if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);
  window.addEventListener("orientationchange",function(){setTimeout(apply,60);});
  window.addEventListener("resize",apply);
+
+ // v2027.01.02n: fullscreen both orientations, no orientation lock.
+ var fsBtn=document.getElementById("fsBtn");
+ var standalone=!!navigator.standalone||window.matchMedia("(display-mode: fullscreen)").matches||window.matchMedia("(display-mode: standalone)").matches;
+ var fsEl=document.documentElement;
+ var fsReq=fsEl.requestFullscreen||fsEl.webkitRequestFullscreen;
+ var fsExit=document.exitFullscreen||document.webkitExitFullscreen;
+ var fsSupported=!!fsReq&&!!fsExit;
+ function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+ function fsSync(){
+   if(fsBtn)fsBtn.textContent=fsActive()?"⛶ 離開全螢幕":"⛶ 全螢幕";
+   requestAnimationFrame(function(){if(typeof resize==="function")resize();});
+   setTimeout(function(){if(typeof resize==="function")resize();},120);
+ }
+ function fsEnter(){
+   if(!fsSupported||fsActive()||standalone)return;
+   try{var p=fsReq.call(fsEl);if(p&&p.catch)p.catch(function(){});}catch(e){}
+ }
+ function fsToggle(){
+   if(fsActive()){try{var p=fsExit.call(document);if(p&&p.catch)p.catch(function(){});}catch(e){}}
+   else fsEnter();
+ }
+ if(fsBtn){
+   if(!fsSupported||standalone)fsBtn.style.display="none";
+   else fsBtn.addEventListener("click",fsToggle);
+ }
+ document.getElementById("startBtn").addEventListener("click",fsEnter);
+ document.addEventListener("fullscreenchange",fsSync);
+ document.addEventListener("webkitfullscreenchange",fsSync);
+ // iOS Safari has no element fullscreen: home-screen hint on login (dismissible, remembered)
+ var fshint=document.getElementById("fshint");
+ var isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var hintDismissed=false;
+ try{hintDismissed=localStorage.getItem("jz-fshint")==="1";}catch(e){}
+ if(fshint&&isIOS&&!standalone&&!fsSupported&&!hintDismissed)fshint.classList.add("show");
+ var fshintClose=document.getElementById("fshintClose");
+ if(fshintClose)fshintClose.addEventListener("click",function(){
+   if(fshint)fshint.classList.remove("show");
+   try{localStorage.setItem("jz-fshint","1");}catch(e){}
+ });
+ window.__fsState=function(){return{supported:fsSupported,active:fsActive(),standalone:standalone,isIOS:isIOS,
+   btnVisible:!!fsBtn&&fsBtn.style.display!=="none",hintShown:!!fshint&&fshint.classList.contains("show")};};
  apply();
 })();
 </script>
