@@ -326,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.02a</div>
+  <div class="vermark">v2027.01.02g</div>
 </div>
 
 <div id="hud">
@@ -344,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02a</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02g</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -369,7 +369,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div style="line-height:1.8;font-size:14px">
 輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 5 格。<br>
 弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。拒馬牆 15 銀/格擋敵人：敵人會繞路，堵死時改攻擊拒馬牆（HP60），弟子可通過。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
-岩層分三級：暖灰軟岩 1.5 秒、水墨灰藍中岩 2.5 秒、冷灰硬岩 3.5 秒（每局隨機分布，軟岩偏內圈、硬岩偏外圈），銀礦 3 秒；挖礦廠加速照樣套用。挖礦有 5% 挖到寶箱（硬岩 8%），點寶箱自己開；挖開岩格還可能挖出弱怪（軟岩 5%・中岩 8%・硬岩 12%・銀礦 15%，同時最多 6 隻）：毒蝠、毒蜂、菇妖、大口怪、晶首怪、小毒蛛會攻擊弟子，弟子會自動反擊，打死掉銀子或療傷丹並給擊殺者經驗值（毒蜂 8・毒蝠 10・菇妖/小毒蛛 12・大口怪/晶首怪 15）。弟子累積經驗升級（每級需 50×當前等級，升級攻擊 +2、生命上限 +20 並回滿，血條下有經驗條）；打死正派敵人也給經驗（約 10~24，武林盟主 120）。敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
+岩層分三級：暖灰軟岩 1.5 秒、水墨灰藍中岩 2.5 秒、冷灰硬岩 3.5 秒（每局隨機分布，軟岩偏內圈、硬岩偏外圈），銀礦 3 秒；挖礦廠加速照樣套用。挖礦有 5% 挖到寶箱（硬岩 8%），點寶箱自己開；挖開岩格還可能挖出弱怪（軟岩 5%・中岩 8%・硬岩 12%・銀礦 15%，同時最多 6 隻）：毒蝠、毒蜂、菇妖、大口怪、晶首怪、小毒蛛會攻擊最近的人（弟子或正派，誰近打誰），弟子會自動反擊；正派進攻期間挖掘照樣會挖出弱怪，正派也會先打附近的弱怪，打死弱怪的正派直接升級一級（攻擊 +3、生命上限 +30 並回滿，每名正派最多升 2 級），要小心別在正派面前挖怪餵他們升級！弟子打死弱怪掉銀子或療傷丹並給擊殺者經驗值（毒蜂 8・毒蝠 10・菇妖/小毒蛛 12・大口怪/晶首怪 15）；正派打死弱怪掉落照舊歸總壇。弟子累積經驗升級（每級需 50×當前等級，升級攻擊 +2、生命上限 +20 並回滿，血條下有經驗條）；打死正派敵人也給經驗（約 10~24，武林盟主 120）。敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
 </div></div>
 
 <div class="panel" id="commentPanel"><h3>想改什麼（留言區）</h3>
@@ -648,6 +648,53 @@ function qingzhuanMat(tint){const k="qingzhuan"+tint;
   g.strokeStyle="rgba(30,38,48,.85)";g.lineWidth=6;g.strokeRect(3,3,250,250);});
  if(!_matCache[k])_matCache[k]=new THREE.MeshStandardMaterial({map:_qingzhuanTex,color:tint,roughness:0.9});
  return _matCache[k];}
+let _altarTex=null;
+function altarFloorMat(){ // 聖壇地板版2 金邊八卦陣 (user pick): one 6x4 canvas over hall core
+ if(!_altarTex)_altarTex=canvasTex(768,512,(g,w,h)=>{
+  g.fillStyle="#33373d";g.fillRect(0,0,w,h);
+  for(let j=0;j<4;j++)for(let i=0;i<6;i++){
+   const v=((i*5+j*3)%5-2)*5;
+   g.fillStyle="rgb("+(62+v)+","+(67+v)+","+(74+v)+")";g.fillRect(i*128+3,j*128+3,122,122);}
+  for(let i=0;i<800;i++){g.fillStyle=["#22262c","#7d858f","#4a5058"][i%3];
+   g.globalAlpha=.05+((i*37)%10)/10*.13;
+   g.fillRect((i*73)%w,(i*131)%h,2+(i%3),2+(i%2));}
+  g.globalAlpha=1;
+  g.strokeStyle="rgba(16,18,22,.9)";g.lineWidth=6;
+  for(let i=0;i<=6;i++){g.beginPath();g.moveTo(i*w/6,0);g.lineTo(i*w/6,h);g.stroke();}
+  for(let j=0;j<=4;j++){g.beginPath();g.moveTo(0,j*h/4);g.lineTo(w,j*h/4);g.stroke();}
+  const cx=w/2,cy=h/2,gold="#e3b84e",goldD="#b8862e";
+  g.strokeStyle=gold;g.lineWidth=7;g.strokeRect(14,14,w-28,h-28);
+  g.lineWidth=2.5;g.strokeRect(30,30,w-60,h-60);
+  g.lineWidth=5;
+  for(const [sx,sy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
+   g.beginPath();
+   g.moveTo(cx+sx*(w/2-58),cy+sy*(h/2-14));g.lineTo(cx+sx*(w/2-14),cy+sy*(h/2-14));
+   g.lineTo(cx+sx*(w/2-14),cy+sy*(h/2-58));g.stroke();}
+  // bagua ring pushed outward so trigrams clear the flame altar footprint
+  const RX=348,RY=224;
+  g.lineWidth=6;g.beginPath();g.ellipse(cx,cy,RX,RY,0,0,7);g.stroke();
+  g.lineWidth=2.5;g.beginPath();g.ellipse(cx,cy,RX-24,RY-24,0,0,7);g.stroke();
+  const tri=[[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];
+  g.fillStyle=gold;
+  for(let k=0;k<8;k++){
+   const a=k*Math.PI/4-Math.PI/2;
+   g.save();g.translate(cx+Math.cos(a)*(RX-44),cy+Math.sin(a)*(RY-38));g.rotate(a+Math.PI/2);
+   tri[k].forEach((solid,row)=>{
+    const y=-22+row*17;
+    if(solid)g.fillRect(-30,y,60,9);
+    else{g.fillRect(-30,y,25,9);g.fillRect(5,y,25,9);}});
+   g.restore();}
+  const r=88; // taiji centre (mostly under flame altar, accepted)
+  g.beginPath();g.arc(cx,cy,r,0,7);g.fillStyle="#ece5d4";g.fill();
+  g.beginPath();g.arc(cx,cy,r,Math.PI/2,Math.PI*1.5);g.fillStyle="#1c1e24";g.fill();
+  g.beginPath();g.arc(cx,cy-r/2,r/2,0,7);g.fillStyle="#ece5d4";g.fill();
+  g.beginPath();g.arc(cx,cy+r/2,r/2,0,7);g.fillStyle="#1c1e24";g.fill();
+  g.beginPath();g.arc(cx,cy-r/2,13,0,7);g.fillStyle="#1c1e24";g.fill();
+  g.beginPath();g.arc(cx,cy+r/2,13,0,7);g.fillStyle="#ece5d4";g.fill();
+  g.strokeStyle=goldD;g.lineWidth=5;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();});
+ const side=new THREE.MeshStandardMaterial({color:0x2a2e34,roughness:.9});
+ const top=new THREE.MeshStandardMaterial({map:_altarTex,roughness:.8});
+ return [side,side,top,side,side,side];}
 function woodMat(tint){const k="wood"+tint;
  if(!_woodTex)_woodTex=canvasTex(128,128,(g)=>{
   g.fillStyle="#9a7448";g.fillRect(0,0,128,128);
@@ -805,7 +852,6 @@ function stoneLion(x,z,flip){
 let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
 (function(){const g=new THREE.Group();g.position.set(FIREX,0,FIREZ);scene.add(g);altarGroup=g;
  const ph=new THREE.Group();g.add(ph);altarPlaceholder=ph;
- box(4.6,0.14,5.6,carpetMat(0xa8231c),0,0.1,0,ph).receiveShadow=true;
  box(3.4,0.16,3.4,brickMat(0xbfb49c),0,0.2,0,ph);
  box(2.6,0.18,2.6,brickMat(0xd8cdb2),0,0.36,0,ph);
  const bronze=0x8a6d2f,bronzeD=0x6e5622;
@@ -819,6 +865,8 @@ let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
   sph(0.075,0xd9a514,Math.cos(a)*0.82,1.3,Math.sin(a)*0.82,ph);}
  cyl(0.7,0.7,0.1,0x2b2118,0,1.56,0,ph,16);
  flame=new THREE.Group();flame.position.y=1.6;g.add(flame);
+ const FLAME_OP=0.8; // user-selected sacred-flame opacity: 80% of previous
+ flame.userData.opacityFactor=FLAME_OP;
  // E版骷髏鬼臉魔教紫紅火 (user-approved): bulbous cranium tongues +
  // dark eye sockets / nose / jagged teeth, purple-red palette.
  // Params from tools/shot-flame-c-shapes.mjs version E.
@@ -836,7 +884,7 @@ let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
   geo.computeVertexNormals();
   const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
    blending:THREE.AdditiveBlending,
-   uniforms:{cDeep:{value:new THREE.Color(o.deep)},cTip:{value:new THREE.Color(o.tip)},op:{value:o.op*0.8},h:{value:o.h}},
+   uniforms:{cDeep:{value:new THREE.Color(o.deep)},cTip:{value:new THREE.Color(o.tip)},op:{value:o.op*0.8*FLAME_OP},h:{value:o.h}},
    vertexShader:"varying float vT;varying vec3 vN;varying vec3 vV;uniform float h;void main(){vT=clamp(position.y/h,0.,1.);vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}",
    fragmentShader:"varying float vT;varying vec3 vN;varying vec3 vV;uniform vec3 cDeep;uniform vec3 cTip;uniform float op;void main(){float rim=abs(dot(normalize(vN),normalize(vV)));float a=op*pow(1.-vT,1.55)*smoothstep(0.,0.10,vT)*(0.35+0.65*rim);gl_FragColor=vec4(mix(cDeep,cTip,pow(vT,0.75)),a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}"});
   const m=new THREE.Mesh(geo,mat);m.castShadow=false;pivot.add(m);
@@ -858,14 +906,14 @@ let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
  // ghost face: dark sockets + nose + jagged teeth, built facing +Z;
  // update loop yaws this group toward the camera so the face stays visible
  const skullFace=new THREE.Group();flame.add(skullFace);flame.userData.skullFace=skullFace;
- const darkMat=new THREE.MeshBasicMaterial({color:0x12041f,transparent:true,opacity:0.88,depthWrite:false});
+ const darkMat=new THREE.MeshBasicMaterial({color:0x12041f,transparent:true,opacity:0.88*FLAME_OP,depthWrite:false});
  [-1,1].forEach(sg=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,12),darkMat);
   e.position.set(0.26*sg,1.5,0.46);e.scale.set(1,1.25,0.55);skullFace.add(e);});
  const noseM=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.3,3),darkMat);
  noseM.position.set(0,1.12,0.52);noseM.rotation.x=Math.PI;noseM.scale.z=0.5;skullFace.add(noseM);
  for(let i=0;i<5;i++){const sg=i-2;
   const tooth=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.34,6),
-   new THREE.MeshBasicMaterial({color:0xffb8e8,transparent:true,opacity:0.75,depthWrite:false,blending:THREE.AdditiveBlending}));
+   new THREE.MeshBasicMaterial({color:0xffb8e8,transparent:true,opacity:0.75*FLAME_OP,depthWrite:false,blending:THREE.AdditiveBlending}));
   tooth.position.set(0.15*sg,0.78-(Math.abs(sg)%2)*0.07,0.48);
   tooth.rotation.x=Math.PI;skullFace.add(tooth);}
  // D版火星灰燼煙: minimal smoke, sparks+ash carry the effect.
@@ -888,9 +936,9 @@ let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
   flame.add(sp);flame.userData.smoke.push(sp);}
  // spark / ash point clouds (3 Points draws, cheap on mobile)
  const cloudCfgs=[
-  {n:280,color:0xff8a30,size:0.11,opacity:0.95,additive:true,r:0.62,speed:0.16,y0:0.5,height:5.6,wind:0.7},
-  {n:120,color:0xffc46a,size:0.07,opacity:0.9,additive:true,r:0.5,speed:0.2,y0:0.6,height:6.2,wind:0.9},
-  {n:170,color:0xd8d2c4,size:0.075,opacity:0.75,additive:false,r:0.8,speed:0.085,y0:1.6,height:5.4,wind:1.1}];
+  {n:280,color:0xff8a30,size:0.11,opacity:0.95*FLAME_OP,additive:true,r:0.62,speed:0.16,y0:0.5,height:5.6,wind:0.7},
+  {n:120,color:0xffc46a,size:0.07,opacity:0.9*FLAME_OP,additive:true,r:0.5,speed:0.2,y0:0.6,height:6.2,wind:0.9},
+  {n:170,color:0xd8d2c4,size:0.075,opacity:0.75*FLAME_OP,additive:false,r:0.8,speed:0.085,y0:1.6,height:5.4,wind:1.1}];
  flame.userData.clouds=[];embers=[];
  cloudCfgs.forEach(c=>{
   const pos=new Float32Array(c.n*3),dat=[];
@@ -905,9 +953,9 @@ let flame,embers=[];let altarPlaceholder=null,altarGroup=null;
   flame.userData.clouds.push({pts,dat,c});
   if(c.additive)embers.push(...dat);}); // embers = 400 sparks
  flame.userData.sparks=flame.userData.clouds[0].pts;
- const fireGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+ const fireGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.85*FLAME_OP,depthWrite:false,blending:THREE.AdditiveBlending}));
  fireGlow.material.color.setHex(0xb02ae0);fireGlow.scale.set(6.2,6.2,1);fireGlow.position.y=3.0;g.add(fireGlow);flame.userData.glow=fireGlow;
- const coreGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending}));
+ const coreGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex(),transparent:true,opacity:0.9*FLAME_OP,depthWrite:false,blending:THREE.AdditiveBlending}));
  coreGlow.material.color.setHex(0xe02a8a);coreGlow.scale.set(2.0,2.8,1);coreGlow.position.y=2.8;g.add(coreGlow);flame.userData.coreGlow=coreGlow;
  const fireLight=new THREE.PointLight(0xc02ae0,16,12,2);
  fireLight.position.set(0,3.2,0);g.add(fireLight);flame.userData.light=fireLight;
@@ -1053,10 +1101,9 @@ let fixedDecorGroup=null;
 function buildFixedDecor(){
  if(fixedDecorGroup){scene.remove(fixedDecorGroup);}
  fixedDecorGroup=new THREE.Group();scene.add(fixedDecorGroup);
- // well + red banners on hall-core corners (no-build tiles, off paths)
- decorClone("well",12.35,0.1,11.35,1.5,1.5,1.5,0.4,fixedDecorGroup);
+ // red banner on hall-core corner (no-build tile, off paths).
+ // v02d: well and front (12.3,13.75) banner removed per user.
  decorClone("banner",16.75,-0.27,11.3,0.55,0.55,0.55,-0.3,fixedDecorGroup);
- decorClone("banner",12.3,-0.27,13.75,0.55,0.55,0.55,0.3,fixedDecorGroup);
  decorClone("barrel",16.8,0.1,13.8,2.2,2.2,2.2,0,fixedDecorGroup);
 }
 function roomFurniture(type,x,z,g,variant){
@@ -1205,6 +1252,7 @@ function disposeTileGroup(g){
  if(!g)return;
  g.traverse(o=>{
   if(o.isInstancedMesh){o.dispose();if(o.userData.ownGeo)o.geometry.dispose();}
+  else if(o.isMesh&&o.userData.ownGeo)o.geometry.dispose(); // altar slab
  });}
 function buildTiles(){
  if(tileGroup){scene.remove(tileGroup);disposeTileGroup(tileGroup);}
@@ -1292,8 +1340,6 @@ function buildTiles(){
     fk==="gate"?[1.05*vary,1.0*vary,0.92*vary]:[vary,vary,vary];
    pushInst(inst.floor[fk],x,0.05,z,0,Math.floor(tileHash(x,z,6)*4)*Math.PI/2,0,
     0.99,0.1,0.99,{kind:"tile",x,z},ft);
-   if(t.t==="hall"&&(x===12||x===17))box(0.12,0.05,0.9,0xa8231c,x+(x===12?-0.4:0.4),0.12,z,tileGroup);
-   if(t.t==="hall"&&x>=14&&x<=15)box(0.98,0.035,0.98,carpetMat(0xa8231c),x,0.115,z,tileGroup).receiveShadow=true;
    if(t.room)roomList.push({type:t.room,x,z});
   }
  }
@@ -1339,6 +1385,14 @@ function buildTiles(){
  makeInst(inst.floor.floor||[],geoBox(1,1,1),qingzhuanMat(0xffffff),false);
  makeInst(inst.floor.hall||[],geoBox(1,1,1),qingzhuanMat(0xffffff),false);
  makeInst(inst.floor.gate||[],geoBox(1,1,1),qingzhuanMat(0xffffff),false);
+ // 聖壇主殿24格專屬地板版2金邊八卦陣: single slab over hall core
+ // (x12-17,z11-14), top y=0.12 above qingzhuan slabs; not in pickMeshes
+ // so taps still resolve to the hall tiles underneath. (v02d: altar red
+ // carpet strips / side trims removed per user; bagua gold border stays.)
+ const altarSlab=new THREE.Mesh(new THREE.BoxGeometry(5.98,0.12,3.98),altarFloorMat());
+ altarSlab.position.set(14.5,0.06,12.5);altarSlab.receiveShadow=true;
+ altarSlab.userData.ownGeo=true;tileGroup.add(altarSlab);
+ window.__altarFloor="bagua2";
  makeInst(inst.crystal,new THREE.ConeGeometry(0.12,0.4,6),MAT(0x8fb8dc,0x2a4a6e),false,true);
  Object.entries(inst.moss).forEach(([tier,list])=>makeInst(list,geoSph(0.17),MAT(ROCK_TIER_CFG[tier].moss),false));
  makeInst(inst.grass,new THREE.ConeGeometry(0.07,0.42,6),MAT(0x5d9a5e),false,true);
@@ -1687,21 +1741,21 @@ function makeMonsterMesh(u){
  const placeholder=sph(0.34,TYPES[u.type].body,0,0.4,0,g);placeholder.castShadow=true;
  const hpGroup=new THREE.Group();scene.add(hpGroup);
  const border=new THREE.Sprite(new THREE.SpriteMaterial({color:0x14100c,depthTest:false,transparent:true,opacity:0.92}));
- border.scale.set(0.84,0.22,1);hpGroup.add(border);
+ border.scale.set(0.92,0.22,1);hpGroup.add(border);
  const bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x3a342c,depthTest:false}));
- bg.scale.set(0.77,0.15,1);hpGroup.add(bg);
+ bg.scale.set(0.85,0.15,1);hpGroup.add(bg);
  const fg=new THREE.Sprite(new THREE.SpriteMaterial({color:0xff4a2a,depthTest:false}));
- fg.center.set(0,0.5);fg.scale.set(0.73,0.115,1);fg.position.set(-0.365,0,0);hpGroup.add(fg);
- const labelC=document.createElement("canvas");labelC.width=256;labelC.height=64;
+ fg.center.set(0,0.5);fg.scale.set(0.81,0.115,1);fg.position.set(-0.405,0,0);hpGroup.add(fg);
+ const labelC=document.createElement("canvas");labelC.width=320;labelC.height=80;
  const lg=labelC.getContext("2d");
- lg.font="900 34px 'Jiaozhu Serif TC','Noto Serif TC','Songti TC',serif";
+ lg.font="900 44px 'Jiaozhu Serif TC','Noto Serif TC','Songti TC',serif";
  lg.textAlign="center";lg.textBaseline="middle";
- const txt=u.name,tw=Math.min(240,lg.measureText(txt).width+28);
- lg.fillStyle="rgba(90,18,12,.88)";lg.beginPath();lg.roundRect((256-tw)/2,8,tw,48,12);lg.fill();
- lg.strokeStyle="#ffb09a";lg.lineWidth=3;lg.stroke();lg.fillStyle="#fff8ec";lg.fillText(txt,128,34);
+ const txt=u.name,tw=Math.min(304,lg.measureText(txt).width+36);
+ lg.fillStyle="rgba(90,18,12,.88)";lg.beginPath();lg.roundRect((320-tw)/2,10,tw,60,14);lg.fill();
+ lg.strokeStyle="#ffb09a";lg.lineWidth=4;lg.stroke();lg.fillStyle="#fff8ec";lg.fillText(txt,160,42);
  const labelTex=new THREE.CanvasTexture(labelC);
  const label=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex,transparent:true,depthTest:false}));
- label.scale.set(1.02,0.255,1);label.position.y=0.3;hpGroup.add(label);
+ label.scale.set(1.33,0.3325,1);label.position.y=0.37;hpGroup.add(label);
  g.userData={hpfg:fg,hpGroup,labelC,labelTex,flashMats:[],placeholder,shadowBlob};
  return g;
 }
@@ -1717,7 +1771,7 @@ function spawnMonster(type,x,z){
  if(_monsterTpl[type])applyMonsterModel(u);
  else (_monsterPending[type]=_monsterPending[type]||[]).push(u);
  floatText(x,2.2,z,"⚠ 挖出"+T.name+"！","#c0392b",true);
- msg("挖出弱怪「"+T.name+"」（HP"+T.hp+"・攻"+T.atk+"）！弟子會自動反擊，打死給經驗。");
+ msg("挖出弱怪「"+T.name+"」（HP"+T.hp+"・攻"+T.atk+"）！牠會攻擊最近的人，正派打死牠會直接升級！");
  sfx("hit");
  return u;
 }
@@ -1746,7 +1800,7 @@ function updateMonster(u,dt){
  if(u.poisonT>0){u.poisonT-=dt;u.hp-=u.poisonDps*dt;
   if(u.hp<=0){u.hp=1;damage(u,2,u.poisonSrc||null);if(u.dead)return;}}
  u.cd-=dt;
- const near=nearestEnemy(u,G.units.filter(a=>!a.held&&a.type!=="jiaozhu"&&!a.dead));
+ const near=nearestEnemy(u,[...G.units,...G.enemies].filter(a=>!a.held&&a.type!=="jiaozhu"&&!a.dead));
  const target=(near.best&&near.bd<7)?near.best:null;
  u.target=target;
  if(target&&near.bd<=TYPES[u.type].range){
@@ -1790,7 +1844,20 @@ function loadGLBModels(){
    const center=new THREE.Vector3();box.getCenter(center);
    const sc=(GLB_HEIGHT[type]||2.05)/Math.max(0.001,size.y);
    m.scale.setScalar(sc);
-   m.position.set(-center.x*sc,-box.min.y*sc,-center.z*sc);
+   // Centre on the body core (vertex median), not the full bbox: weapons/
+   // backpacks extend the bbox and pushed the torso off the unit origin,
+   // so head labels looked off-centre (user 2027-01-02). Clamp for safety.
+   m.updateMatrixWorld(true);
+   const _xs=[],_zs=[],_v=new THREE.Vector3();
+   m.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.attributes.position){
+    const pa=o.geometry.attributes.position,st=Math.max(1,Math.floor(pa.count/6000));
+    for(let i=0;i<pa.count;i+=st){_v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);
+     _xs.push(_v.x);_zs.push(_v.z);}}});
+   const _med=a=>{a.sort((p,q)=>p-q);return a.length?a[a.length>>1]:0;};
+   const _clamp=(v,c,lim)=>Math.max(c-lim,Math.min(c+lim,v));
+   const medX=_clamp(_med(_xs),center.x*sc,size.x*sc*0.35);
+   const medZ=_clamp(_med(_zs),center.z*sc,size.z*sc*0.35);
+   m.position.set(-medX,-box.min.y*sc,-medZ);
    const wrap=new THREE.Group();wrap.add(m);
    wrap.userData.animations=gltf.animations||[];
    if(wrap.userData.animations.length)window.__animLoaded=(window.__animLoaded||0)+1;
@@ -1824,7 +1891,8 @@ function loadGLBModels(){
  },undefined,err=>{console.warn("gate GLB load failed",err);});
  loader.load("assets/models/flame-altar.glb",gltf=>{
   const m=gltf.scene;m.scale.setScalar(0.92);m.position.set(FIREX,0,FIREZ);
-  m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}});
+  m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}
+   if(o.name&&o.name.indexOf("carpet_runner")===0)o.visible=false;}); // v02d red runner removed
   m.userData.altarGLB=true;scene.add(m);if(altarPlaceholder)altarPlaceholder.visible=false;
   if(flame)flame.position.y=1.62; // brazier rim 1.75*0.92=1.61, flame sits in bowl
   window.__altarLoaded=1;
@@ -2137,25 +2205,25 @@ function makeUnitMesh(type){
   cyl(0.05,0.07,0.14,0x8a6d4b,-0.48,1.06,0.16,g,8);}
  if(type==="jiaozhu"){const ring=torus(0.85,0.05,MAT(0xf2c94c,0x775511),0,0.16,0,g,Math.PI*2,Math.PI/2);
   ring.castShadow=false;}
- const scale=(T.big||1)*(1.14+Math.random()*0.08);
+ const scale=(T.big||1)*(1.14+Math.random()*0.08)*0.9; // user 2027-01-02: characters 0.9x
  g.scale.setScalar(scale);
  // hp bar: thick dark-bordered slot + coloured fill, in a counter-rotated
  // group so it stays anchored over the head while the unit turns/moves
  const hpGroup=new THREE.Group();scene.add(hpGroup); // scene-level: anchored to head each frame
  const border=new THREE.Sprite(new THREE.SpriteMaterial({color:0x14100c,depthTest:false,transparent:true,opacity:0.92}));
- border.scale.set(0.84,0.22,1);border.position.y=0;hpGroup.add(border);
+ border.scale.set(0.92,0.22,1);border.position.y=0;hpGroup.add(border);
  const bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x3a342c,depthTest:false}));
- bg.scale.set(0.77,0.15,1);bg.position.y=0;hpGroup.add(bg);
+ bg.scale.set(0.85,0.15,1);bg.position.y=0;hpGroup.add(bg);
  const fg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x2ee66b,depthTest:false}));
- fg.center.set(0,0.5);fg.scale.set(0.73,0.115,1);fg.position.set(-0.365,0,0);hpGroup.add(fg);
- const labelC=document.createElement("canvas");labelC.width=256;labelC.height=64;
+ fg.center.set(0,0.5);fg.scale.set(0.81,0.115,1);fg.position.set(-0.405,0,0);hpGroup.add(fg);
+ const labelC=document.createElement("canvas");labelC.width=320;labelC.height=80;
  const labelTex=new THREE.CanvasTexture(labelC);
  const label=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex,transparent:true,depthTest:false}));
- label.scale.set(1.02,0.255,1);label.position.y=0.3;hpGroup.add(label);
- const xpbg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x241f33,depthTest:false,transparent:true,opacity:0.92}));
- xpbg.scale.set(0.77,0.09,1);xpbg.position.y=-0.17;hpGroup.add(xpbg);
- const xpfg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x9b6bff,depthTest:false}));
- xpfg.center.set(0,0.5);xpfg.scale.set(0.001,0.065,1);xpfg.position.set(-0.365,-0.17,0);hpGroup.add(xpfg);
+ label.scale.set(1.33,0.3325,1);label.position.y=0.37;hpGroup.add(label);
+ const xpbg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x3a0a6e,depthTest:false}));
+ xpbg.scale.set(0.85,0.11,1);xpbg.position.y=-0.18;hpGroup.add(xpbg);
+ const xpfg=new THREE.Sprite(new THREE.SpriteMaterial({color:0xd06bff,depthTest:false}));
+ xpfg.center.set(0,0.5);xpfg.scale.set(0.001,0.08,1);xpfg.position.set(-0.405,-0.18,0);hpGroup.add(xpfg);
  g.userData={weap,hpfg:fg,hpbg:bg,hpGroup,labelC,labelTex,labelKey:"",armL:arms[0],armR:arms[1],legL:legs[0],legR:legs[1],
   head,flashMats,baseScale:scale,sack,skirt:skirtMesh,ribbons,cape:capeMesh,shadowBlob,xpfg,xpbg};
  if(GLB_MODELS[type]){
@@ -2232,7 +2300,7 @@ function spawnUnit(type,side,x,z){
  const u={id:G.uid++,type,side,x,z,hp:T.hp,maxhp:T.hp,atk:T.atk,level:1,xp:0,cd:0,path:null,pathI:0,
   state:"idle",digTarget:null,digT:0,healCd:0,walkPhase:Math.random()*6,slapT:0,held:false,
   hunger:85,energy:90,unpaidT:0,carry:0,decideT:Math.random()*0.4,actT:0,goalAction:null,goalTile:null,
-  spinT:0,starsT:0,poisonT:0,poisonDps:0,target:null,repathT:0,wanderT:0,
+  spinT:0,starsT:0,poisonT:0,poisonDps:0,target:null,monsterTarget:null,monsterLvUps:0,repathT:0,wanderT:0,
   name:side==="player"?(type==="jiaozhu"?"教主本尊":type==="shengnv"?HEALER_NAMES[G.nameIdx++%HEALER_NAMES.length]:NAMES[G.nameIdx++%NAMES.length]):T.name};
  u.mesh=makeUnitMesh(type);u.mesh.position.set(x,0.1,z);scene.add(u.mesh);
  u.mesh.traverse(o=>{o.userData.unitRef=u;});
@@ -2248,7 +2316,7 @@ function unlockedWaimen(){return roomCount("dorm")>=4&&roomCount("canteen")>=4;}
 function say(u,text){floatText(u.x,2.9,u.z,text,"#3a342a");}
 function describeUnit(u){if(!u)return;const T=TYPES[u.type];
  if(u.side==="monster"){$("selected").textContent=T.name+"（弱怪）血量 "+Math.ceil(u.hp)+"/"+u.maxhp+"・攻擊 "+u.atk+"・打死給經驗 "+(T.xp||0)+"・掉銀子或療傷丹";return;}
- $("selected").textContent=u.name+"（"+T.name+" Lv"+u.level+"）血量 "+Math.ceil(u.hp)+"/"+u.maxhp+(u.side==="player"&&u.type!=="jiaozhu"?"・經驗 "+Math.floor(u.xp)+"/"+(50*u.level):"")+"・飽食 "+Math.round(u.hunger)+"・體力 "+Math.round(u.energy)+(u.carry?"・揹著 "+u.carry+" 銀":"");}
+ $("selected").textContent=u.name+"（"+T.name+" Lv"+u.level+"）血量 "+Math.ceil(u.hp)+"/"+u.maxhp+(u.side==="player"&&u.type!=="jiaozhu"?"・經驗 "+Math.floor(u.xp)+"/"+(50*u.level):"")+"・飽食 "+Math.round(u.hunger)+"・體力 "+Math.round(u.energy)+(u.carry?"・揹著 "+u.carry+" 銀":"")+(u.side==="enemy"&&u.monsterLvUps?"・打怪升級 "+u.monsterLvUps+"/2":"");}
 function gainXP(u,amt,show){
  if(!u||u.side!=="player"||u.type==="jiaozhu"||u.dead)return;
  u.xp+=amt;
@@ -2260,6 +2328,14 @@ function gainXP(u,amt,show){
   msg(u.name+" 升級到 Lv"+u.level+"！攻擊 +2、生命上限 +20 並回滿。");
  }
  if(u.level>=6)u.xp=Math.min(u.xp,50*u.level);
+}
+function enemyLevelUp(u){
+ if(!u||u.side!=="enemy"||u.dead||(u.monsterLvUps||0)>=2)return false;
+ u.monsterLvUps=(u.monsterLvUps||0)+1;u.level++;u.atk+=3;u.maxhp+=30;u.hp=u.maxhp;
+ floatText(u.x,3.3,u.z,"⬆ 正派升級！Lv"+u.level,"#c0392b",true);
+ say(u,"斬妖除魔，功力大增！");sfx("level");burst(u.x,u.z,0xc22e1c,18);
+ msg("正派"+u.name+"打死弱怪，直接升級到 Lv"+u.level+"！攻擊 +3、生命上限 +30 並回滿（打怪升級 "+u.monsterLvUps+"/2）。");
+ return true;
 }
 function hallTile(){return[12+Math.floor(Math.random()*6),11+Math.floor(Math.random()*4)];}
 function roomTiles(r){const a=[];for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(G.tiles[z][x].room===r)a.push([x,z]);return a;}
@@ -2451,19 +2527,21 @@ function damage(target,amt,src){
  if(target.dead||target.type==="jiaozhu")return;
  target.hp-=amt;target.flashT=0.18;
  floatText(target.x+(Math.random()-0.5)*0.4,2.3,target.z,"-"+Math.round(amt),target.side!=="player"?"#b8860b":"#c0392b");
- if(src&&target.side==="enemy"&&src.side==="player")target.target=src;
+ if(src&&target.side==="enemy"&&(src.side==="player"||src.side==="monster"))target.target=src;
  if(target.hp<=0&&!target.dead){
   target.dead=true;burst(target.x,target.z,target.side==="player"?0x8e5bb5:0xc22e1c,14);
   if(target.side==="monster"){
    target.deathT=target.deathDur||1.2;target.animT=0;
    floatText(target.x,2.6,target.z,TYPES[target.type].name+"倒下了！","#b8860b",true);
+   const byEnemy=src&&src.side==="enemy";
    if(Math.random()<0.3){const pct=(5+Math.floor(Math.random()*26))/100;
-    healAll(pct,"療傷丹");msg("打死"+TYPES[target.type].name+"，掉落療傷丹：全體回復 "+Math.round(pct*100)+"% 生命！");}
+    healAll(pct,"療傷丹");msg((byEnemy?"正派打死":"打死")+TYPES[target.type].name+"，掉落療傷丹照舊歸總壇：全體回復 "+Math.round(pct*100)+"% 生命！");}
    else{const loot=5+Math.floor(Math.random()*21);
     const gain=Math.max(0,Math.min(loot,G.silverCap-G.silver));G.silver+=gain;
     floatText(target.x,2.2,target.z,"掉落 +"+loot+" 銀","#b8860b");sfx("coin");
-    msg("打死"+TYPES[target.type].name+"，掉落 "+loot+" 銀！");}
+    msg((byEnemy?"正派打死":"打死")+TYPES[target.type].name+"，掉落 "+loot+" 銀照舊歸總壇！");}
    if(src&&src.side==="player")gainXP(src,TYPES[target.type].xp||10,true);
+   if(byEnemy)enemyLevelUp(src);
    updateHUD();return;
   }
   say(target,target.side==="enemy"?"啊——！":"教主……替我報仇……");
@@ -2754,6 +2832,18 @@ function updateEnemy(u,dt){
    return;
   }
  }
+ // three-way fight: a nearby weak monster takes priority over disciples
+ // and the sacred flame (perception ~3 tiles, sticky until 5 tiles away);
+ // killing it levels this enemy up (see enemyLevelUp, cap +2 levels).
+ const mNear=nearestEnemy(u,aliveMonsters());
+ const mLimit=(u.monsterTarget&&!u.monsterTarget.dead&&mNear.best===u.monsterTarget)?5:3;
+ if(mNear.best&&mNear.bd<=mLimit){
+  u.monsterTarget=mNear.best;u.target=mNear.best;
+  if(mNear.bd<=T.range){u.path=null;if(u.cd<=0)attackUnit(u,mNear.best);}
+  else enemyAdvance(u,Math.round(mNear.best.x),Math.round(mNear.best.z),dt);
+  return;
+ }
+ u.monsterTarget=null;
  let target=(u.target&&!u.target.dead&&G.units.includes(u.target)&&!u.target.held&&u.target.type!=="jiaozhu")?u.target:null;
  if(target&&dist2(u,target)>5)target=null;
  if(!target){
@@ -2983,7 +3073,7 @@ function updateDayNight(dt,realDt){
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 let tool="dig",camMode=false,heldUnit=null;
 const TOOL_HINTS={
- dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 5 格，放開結束。岩層每局隨機分布（軟岩偏內圈、硬岩偏外圈）：軟岩 1.5 秒、中岩 2.5 秒、硬岩 3.5 秒、銀礦 3 秒（挖礦廠加速另計）。每挖完一格有 5% 機率挖到寶箱（硬岩 8%），點寶箱開箱（每箱 1~2 種獎勵）！也可能挖出弱怪（軟 5%・中 8%・硬 12%・銀礦 15%），打死掉銀/療傷丹並給經驗，弟子會自動反擊。",
+ dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 5 格，放開結束。岩層每局隨機分布（軟岩偏內圈、硬岩偏外圈）：軟岩 1.5 秒、中岩 2.5 秒、硬岩 3.5 秒、銀礦 3 秒（挖礦廠加速另計）。每挖完一格有 5% 機率挖到寶箱（硬岩 8%），點寶箱開箱（每箱 1~2 種獎勵）！也可能挖出弱怪（軟 5%・中 8%・硬 12%・銀礦 15%），弱怪攻擊最近的人；正派進攻時挖掘照樣挖得到怪，正派打死弱怪直接升級（最多升 2 級），弟子打死掉銀/療傷丹並給經驗。",
  build:"先挖出空地，再選房間點地面建造（按格計價，可拖曳連蓋）。挖礦廠每格讓全體挖礦速度 +12%（上限 +120%）。",
  hand:"點弟子抓起來，再點地面放下——把高手丟到戰場最前線！",
  slap:"點弟子賞一巴掌：拍飛轉圈冒星星，短時間動作加快。",
@@ -3351,7 +3441,7 @@ function loop(now){
   if(G.waveState==="prep"){G.waveTimer-=dt;if(G.waveTimer<=0)startWave(false);}
   if(G.waveState==="fight"&&G.spawnQueue.length){
    G.spawnT-=dt;
-   if(G.spawnT<=0){G.spawnT=1.6;const t=G.spawnQueue.shift();
+   if(G.spawnT<=0){G.spawnT=2.4;const t=G.spawnQueue.shift(); // 正派進場間隔 2.4秒/人 (was 1.6, x1.5 user pick)
     const e=spawnUnit(t,"enemy",13.8+Math.random()*2.4,0.6);
     if(TYPES[t].shout)say(e,TYPES[t].shout);}
   }
@@ -3448,12 +3538,12 @@ function loop(now){
    2.55+t*4.4,
    u.z+Math.cos(ft*u.sway*0.8+u.ph)*0.18*t);
   const sc=1.0+(3.0-1.0)*t;sp.scale.set(sc,sc*0.88,1);
-  sp.material.opacity=0.20*Math.sin(Math.PI*Math.min(1,t*1.06));
+  sp.material.opacity=0.20*(flame.userData.opacityFactor||1)*Math.sin(Math.PI*Math.min(1,t*1.06));
   sp.material.rotation+=dt*u.rot;});
  const pulse=0.5+0.5*Math.sin(ft*2.6)+0.22*Math.sin(ft*6.85);
- if(flame.userData.glow){flame.userData.glow.material.opacity=0.16+pulse*0.10+nightF*0.22;
+ if(flame.userData.glow){flame.userData.glow.material.opacity=(0.16+pulse*0.10+nightF*0.22)*(flame.userData.opacityFactor||1);
   const gs=5.9+pulse*0.7+nightF*1.3;flame.userData.glow.scale.set(gs,gs,1);}
- if(flame.userData.coreGlow){flame.userData.coreGlow.material.opacity=0.20+pulse*0.12+nightF*0.14;
+ if(flame.userData.coreGlow){flame.userData.coreGlow.material.opacity=(0.20+pulse*0.12+nightF*0.14)*(flame.userData.opacityFactor||1);
   flame.userData.coreGlow.scale.set(1.95+pulse*0.25,2.75+pulse*0.4,1);}
  if(flame.userData.light)flame.userData.light.intensity=14+pulse*6+nightF*16;
  [...G.units,...G.enemies].forEach(u=>{
@@ -3461,7 +3551,7 @@ function loop(now){
   if(!u.held)u.mesh.position.set(u.x,0.1+(mv0?Math.abs(Math.sin(u.walkPhase))*0.075:Math.sin(G.time*2+u.id)*0.015),u.z);
   else u.mesh.position.set(u.x,1.6,u.z);
   const r=Math.max(0,u.hp/u.maxhp),fg=u.mesh.userData.hpfg;
-  fg.scale.x=Math.max(0.001,r*0.73);
+  fg.scale.x=Math.max(0.001,r*0.81);
   // anchor: cancel unit facing/tilt/spin + body scale so bar+label stay
   // exactly over the head (moving, held, slapped, sleeping, fighting)
   const hg=u.mesh.userData.hpGroup;
@@ -3470,17 +3560,17 @@ function loop(now){
   fg.material.color.setHex(r<=0.25?0xff2a1a:r<=0.5?0xffc21a:(u.side==="enemy"?0xff4a2a:0x2ee66b));
   if(u.mesh.userData.xpfg){const showXp=u.side==="player"&&u.type!=="jiaozhu";
    u.mesh.userData.xpfg.visible=showXp;u.mesh.userData.xpbg.visible=showXp;
-   if(showXp)u.mesh.userData.xpfg.scale.x=Math.max(0.001,Math.min(1,u.xp/(50*u.level))*0.73);}
+   if(showXp)u.mesh.userData.xpfg.scale.x=Math.max(0.001,Math.min(1,u.xp/(50*u.level))*0.81);}
   const lk=u.name+"|"+u.level+"|"+u.side;
   if(u.mesh.userData.labelKey!==lk){u.mesh.userData.labelKey=lk;
-   const lg=u.mesh.userData.labelC.getContext("2d");lg.clearRect(0,0,256,64);
-   lg.font="900 34px 'Jiaozhu Serif TC','Noto Serif TC','Songti TC',serif";
+   const lg=u.mesh.userData.labelC.getContext("2d");lg.clearRect(0,0,320,80);
+   lg.font="900 44px 'Jiaozhu Serif TC','Noto Serif TC','Songti TC',serif";
    lg.textAlign="center";lg.textBaseline="middle";
-   const txt=u.name+" Lv"+u.level,tw=Math.min(240,lg.measureText(txt).width+28);
+   const txt=u.name+" Lv"+u.level,tw=Math.min(304,lg.measureText(txt).width+36);
    lg.fillStyle=u.side==="enemy"?"rgba(90,18,12,.88)":"rgba(28,42,30,.88)";
-   lg.beginPath();lg.roundRect((256-tw)/2,8,tw,48,12);lg.fill();
-   lg.strokeStyle=u.side==="enemy"?"#ffb09a":"#a8f0c8";lg.lineWidth=3;lg.stroke();
-   lg.fillStyle="#fff8ec";lg.fillText(txt,128,34);
+   lg.beginPath();lg.roundRect((320-tw)/2,10,tw,60,14);lg.fill();
+   lg.strokeStyle=u.side==="enemy"?"#ffb09a":"#a8f0c8";lg.lineWidth=4;lg.stroke();
+   lg.fillStyle="#fff8ec";lg.fillText(txt,160,42);
    u.mesh.userData.labelTex.needsUpdate=true;}
   if(u.mesh.userData.weap.rotation.x<0)u.mesh.userData.weap.rotation.x+=dt*5;
   const ud=u.mesh.userData,moving=u.path&&u.pathI<u.path.length;
@@ -3551,7 +3641,7 @@ function loop(now){
   const moving=u.path&&u.pathI<u.path.length&&!u.dead;
   u.mesh.position.set(u.x,0.1+fly+(fly?Math.sin(G.time*3+u.id)*0.08:(moving?Math.abs(Math.sin(u.walkPhase))*0.05:0)),u.z);
   const r=Math.max(0,u.hp/u.maxhp),fg=u.mesh.userData.hpfg;
-  fg.scale.x=Math.max(0.001,r*0.73);
+  fg.scale.x=Math.max(0.001,r*0.81);
   fg.material.color.setHex(r<=0.25?0xff2a1a:r<=0.5?0xffc21a:0xff4a2a);
   const hg=u.mesh.userData.hpGroup;
   if(hg){hg.position.set(u.x,u.mesh.position.y+(u.barY||1.3),u.z);hg.visible=!u.dead;}
@@ -3626,7 +3716,7 @@ window.spawnUnit=spawnUnit;window.rebuildTiles=rebuildTiles;window.scene=scene;w
 Object.defineProperty(window,"G",{get:()=>G,set:v=>{G=v;}});
 Object.defineProperty(window,"cam",{get:()=>cam,set:v=>{cam=v;}});
 Object.defineProperty(window,"camGoal",{get:()=>camGoal,set:v=>{camGoal=v;}});
-window.__spawnMonster=spawnMonster;window.__gainXP=gainXP;window.__damage=damage;window.__digBaseSeconds=digBaseSeconds;window.__digSeconds=digSeconds;
+window.__spawnMonster=spawnMonster;window.__enemyLevelUp=enemyLevelUp;window.__aliveMonsters=aliveMonsters;window.__gainXP=gainXP;window.__damage=damage;window.__digBaseSeconds=digBaseSeconds;window.__digSeconds=digSeconds;
 window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=>!a.paused).map(([k])=>k)});
 </script>
 
