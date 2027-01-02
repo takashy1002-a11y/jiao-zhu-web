@@ -593,7 +593,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
   <div id="fshint"><span>iPhone 全螢幕：分享 → 加入主畫面，從圖示開</span><button id="fshintClose" aria-label="關閉提示">×</button></div>
-  <div class="vermark">v2027.01.02v</div>
+  <div class="vermark">v2027.01.02w</div>
 </div>
 
 <div id="hud">
@@ -617,7 +617,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02v</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02w</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -803,7 +803,7 @@ newGame();
 // ---------- Three.js scene ----------
 const canvas=$("gl"),wrap=$("wrap");
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+let _prCap=1.5;renderer.setPixelRatio(Math.min(devicePixelRatio,_prCap)); // perf v02w: iPad DPR2 full-res is main heat source
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap; // PCFSoftShadowMap removed in r188
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true; // shadow pass re-renders ~900 casters; refresh every 2nd frame (30Hz shadows, imperceptible) instead of every frame
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -3771,8 +3771,19 @@ $("startBtn").onclick=()=>{
 };
 // ---------- main loop ----------
 let last=performance.now(),hudT=0;const _tmpVec=new THREE.Vector3();
+let _lastRender=0,_ftAcc=0,_ftN=0,_qLevel=0;
 function loop(now){
  requestAnimationFrame(loop);
+ if(now-_lastRender<32)return; // perf v02w 30fps cap: halves GPU/CPU vs 60/120Hz
+ const _ft=now-_lastRender;_lastRender=now;
+ if(_ft>0&&_ft<200){_ftAcc+=_ft;_ftN++;
+  if(_ftN>=90){const avg=_ftAcc/_ftN;_ftAcc=0;_ftN=0;
+   if(avg>40&&_qLevel<3){_qLevel++;
+    if(_qLevel===1)_prCap=1.25;else if(_qLevel===2)_prCap=1;
+    else renderer.shadowMap.enabled=false;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,_prCap));resize();
+    scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});
+    console.log('[perf] auto quality level',_qLevel,'avg frame',avg.toFixed(1));}}}
  let elapsed=(now-last)/1000,rawDt=Math.min(0.05,elapsed),musicDt=Math.min(0.5,elapsed),dt=rawDt;last=now;
  if(G.started&&!G.paused&&!G.over){
   dt*=G.speed;G.time+=dt;
