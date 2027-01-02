@@ -326,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.02g</div>
+  <div class="vermark">v2027.01.02h</div>
 </div>
 
 <div id="hud">
@@ -344,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02g</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02h</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -1101,10 +1101,9 @@ let fixedDecorGroup=null;
 function buildFixedDecor(){
  if(fixedDecorGroup){scene.remove(fixedDecorGroup);}
  fixedDecorGroup=new THREE.Group();scene.add(fixedDecorGroup);
- // red banner on hall-core corner (no-build tile, off paths).
  // v02d: well and front (12.3,13.75) banner removed per user.
- decorClone("banner",16.75,-0.27,11.3,0.55,0.55,0.55,-0.3,fixedDecorGroup);
- decorClone("barrel",16.8,0.1,13.8,2.2,2.2,2.2,0,fixedDecorGroup);
+ // v02h: hall-core corner banner (16.75,11.3) and altar barrel
+ // (16.8,13.8) removed per user. Room barrels kept.
 }
 function roomFurniture(type,x,z,g,variant){
  const R=ROOMS[type],ac=R.color;
