@@ -400,6 +400,119 @@ body:not(.landscape) .panel{order:11}
 #fshint.show{display:inline-flex}
 #fshint button{flex:0 0 auto;width:26px;height:26px;min-height:26px;border-radius:50%;border:1px solid rgba(246,217,168,.7);background:transparent;color:#ffe9b0;font-size:14px;line-height:1;padding:0;cursor:pointer}
 @media(orientation:landscape) and (max-height:600px){#fshint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);font-size:11.5px;padding:4px 6px 4px 12px;white-space:nowrap}}
+
+/* v2027.01.02o iPad fullscreen safe area + touch compact HUD (desktop mouse layout unchanged) */
+body{--hud-pad-top:8px;--hud-pad-left:8px;--hud-pad-right:8px}
+body.fs-mode{--hud-pad-top:max(env(safe-area-inset-top,0px),30px);--hud-pad-left:max(env(safe-area-inset-left,0px),30px);--hud-pad-right:max(env(safe-area-inset-right,0px),30px)}
+@media(min-width:641px) and (min-height:601px){
+ #hud{padding:var(--hud-pad-top) var(--hud-pad-right) 6px var(--hud-pad-left)}
+ body.menu-open #uimenu{padding-left:var(--hud-pad-left);padding-right:var(--hud-pad-right)}
+ body.fs-mode #login{padding-top:calc(max(env(safe-area-inset-top,0px),30px) + 14px);padding-left:max(env(safe-area-inset-left,0px),30px);padding-right:max(env(safe-area-inset-right,0px),30px)}
+ body.touch-ui #hud{display:flex;flex-wrap:nowrap;gap:6px;align-items:stretch}
+ body.touch-ui #hud .chip{font-size:13px;min-height:38px;height:38px;padding:2px 11px;overflow:hidden;white-space:nowrap;background:rgba(255,250,240,.94)}
+ body.touch-ui #waveinfo{flex:0 0 auto;min-width:0}
+ body.touch-ui #firebar{flex:1 1 280px;min-width:220px;margin:0;gap:7px;font-size:13px;align-items:center;
+  background:rgba(255,248,236,.94);border:1.5px solid #8a6d45;border-radius:999px;padding:2px 5px 2px 12px;flex-wrap:nowrap;white-space:nowrap}
+ body.touch-ui #firetrack{flex:1;height:12px;min-width:44px}
+ body.touch-ui #earlyBtn{min-height:34px;height:34px;font-size:12.5px;padding:1px 12px;flex:0 0 auto}
+ body.touch-ui #menubtn{flex:0 0 50px;min-height:38px;height:38px;font-size:19px;padding:0;margin-left:0}
+ body.touch-ui.menu-open #uimenu{position:fixed;top:calc(var(--hud-pad-top) + 46px);right:var(--hud-pad-right);z-index:40;width:224px;flex-direction:column;flex-wrap:nowrap;gap:5px;
+  background:rgba(255,248,236,.97);border:1.5px solid #8a6d45;border-radius:12px;padding:8px;box-shadow:0 6px 18px rgba(50,35,18,.35)}
+ body.touch-ui #uimenu .cap{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:#8a1c10}
+ body.touch-ui #uimenu .chip{width:100%;font-size:12px;min-height:32px;height:auto;white-space:normal;line-height:1.3;overflow:hidden}
+ body.touch-ui #uimenu .hbtn{width:100%;min-height:40px;height:40px;font-size:13px;text-align:left;padding:2px 10px}
+ body.touch-ui #sideBtn{display:none}
+}
+
+/* v2027.01.02o HUD inside game + floating toolbar + D-pad (all orientations/devices) */
+body{--safe-top:max(env(safe-area-inset-top,0px),8px);--safe-left:max(env(safe-area-inset-left,0px),8px);
+ --safe-right:max(env(safe-area-inset-right,0px),8px);--safe-bottom:max(env(safe-area-inset-bottom,0px),8px);
+ --hud-pad-top:var(--safe-top);--hud-pad-left:var(--safe-left);--hud-pad-right:var(--safe-right);
+ padding-left:0;padding-right:0}
+body.fs-mode{--safe-top:max(env(safe-area-inset-top,0px),30px);--safe-left:max(env(safe-area-inset-left,0px),30px);
+ --safe-right:max(env(safe-area-inset-right,0px),30px);--safe-bottom:max(env(safe-area-inset-bottom,0px),12px)}
+#wrap{width:100%;height:100dvh;margin:0;border:none;border-radius:0;box-shadow:none;flex:0 0 auto}
+#gl{width:100%;height:100%}
+#hud,body.landscape #hud,body.touch-ui #hud{position:absolute;top:var(--safe-top);left:var(--safe-left);right:var(--safe-right);z-index:24;
+ display:flex;flex-wrap:nowrap;gap:6px;padding:0;align-items:stretch;pointer-events:none}
+#hud>*{pointer-events:auto}
+#hud .chip,body.touch-ui #hud .chip{font-size:13px;min-height:38px;height:38px;padding:2px 11px;overflow:hidden;white-space:nowrap;background:rgba(255,250,240,.92)}
+#silver,#waveinfo{flex:0 0 auto}#dcount{flex:0 1 auto;min-width:0;text-overflow:ellipsis}
+#hud #silver{order:1}#hud #dcount{order:2}#hud #waveinfo{order:3}#hud #firebar{order:4}#hud #menubtn{order:5}
+#firebar,body.touch-ui #firebar{order:0;flex:1 1 280px;min-width:220px;margin:0;gap:7px;font-size:13px;align-items:center;
+ background:rgba(255,248,236,.92);border:1.5px solid #8a6d45;border-radius:999px;padding:2px 5px 2px 12px;flex-wrap:nowrap;white-space:nowrap}
+#firetrack{flex:1;height:12px;min-width:44px}
+#earlyBtn{min-height:34px;height:34px;font-size:12.5px;padding:1px 12px;flex:0 0 auto}
+#menubtn,body.touch-ui #menubtn{order:1;flex:0 0 50px;min-height:38px;height:38px;font-size:19px;padding:0;margin-left:0;background:rgba(255,250,240,.94)}
+body.menu-open #uimenu,body.touch-ui.menu-open #uimenu,body.landscape.menu-open #uimenu{position:absolute;top:calc(var(--safe-top) + 46px);right:var(--safe-right);z-index:35;width:224px;
+ flex-direction:column;flex-wrap:nowrap;gap:5px;background:rgba(255,248,236,.97);border:1.5px solid #8a6d45;border-radius:12px;padding:8px;box-shadow:0 6px 18px rgba(50,35,18,.35)}
+#uimenu .cap,body.touch-ui #uimenu .cap{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:#8a1c10}
+#uimenu .chip,body.touch-ui #uimenu .chip{width:100%;font-size:12px;min-height:32px;height:auto;white-space:normal;line-height:1.3;overflow:hidden}
+#uimenu .hbtn,body.touch-ui #uimenu .hbtn{width:100%;min-height:40px;height:40px;font-size:13px;text-align:left;padding:2px 10px}
+#sideBtn,body.touch-ui #sideBtn{display:block}
+#msg,body.landscape #msg{position:absolute;top:calc(var(--safe-top) + 52px);left:var(--safe-left);z-index:19;width:min(430px,62vw);margin:0;
+ background:rgba(255,248,236,.88);border-radius:9px;padding:4px 10px;font-size:12.5px;line-height:1.35;min-height:0;pointer-events:none}
+#hint,body.landscape #hint{position:absolute;top:calc(var(--safe-top) + 52px);right:calc(var(--safe-right) + 52px);left:auto;z-index:18;max-width:min(360px,44vw);
+ background:rgba(255,248,236,.82);border-radius:8px;padding:4px 10px;font-size:11.5px;pointer-events:none}
+#selected{position:absolute;bottom:calc(var(--safe-bottom) + 96px);left:50%;transform:translateX(-50%);z-index:19;max-width:min(620px,92vw);margin:0;
+ background:rgba(255,248,236,.88);border-radius:8px;padding:3px 10px;font-size:12px;min-height:0;pointer-events:none}
+#selected:empty{display:none}
+#tools,body.landscape #tools{position:absolute;bottom:var(--safe-bottom);left:50%;transform:translateX(-50%);z-index:24;
+ width:min(640px,calc(100% - var(--safe-left) - var(--safe-right) - 16px));display:flex;flex-wrap:nowrap;gap:5px;padding:0}
+.tool,body.landscape .tool{flex:1 1 0;min-width:0;min-height:46px;height:46px;font-size:14px;white-space:nowrap;background:rgba(255,250,240,.94)}
+.tool.on{background:#b3311f;color:#fff}
+#toolhint,body.landscape #toolhint{position:absolute;bottom:calc(var(--safe-bottom) + 54px);left:50%;transform:translateX(-50%);z-index:19;
+ width:min(620px,calc(100% - var(--safe-left) - var(--safe-right) - 16px));margin:0;text-align:center;background:rgba(255,248,236,.85);
+ border-radius:9px;padding:2px 10px;font-size:11.5px;line-height:1.35;max-height:38px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;pointer-events:none}
+#rooms,body.landscape #rooms{position:absolute;bottom:calc(var(--safe-bottom) + 98px);left:50%;transform:translateX(-50%);z-index:23;
+ width:min(620px,calc(100% - var(--safe-left) - var(--safe-right) - 16px));background:rgba(255,248,236,.95);
+ border:1.5px solid #8a6d45;border-radius:12px;padding:6px}
+#cambtns,body.landscape #cambtns{position:absolute;left:auto;right:var(--safe-right);top:calc(var(--safe-top) + 52px);bottom:auto;z-index:22;
+ display:flex;flex-direction:column;gap:4px;max-width:none}
+body.menu-open #cambtns{visibility:hidden}
+#cambtns button,body.landscape #cambtns button{min-width:42px;min-height:36px;height:36px;font-size:11.5px;padding:1px 5px;background:rgba(255,248,236,.92)}
+#verhud,body.landscape #verhud{top:auto;bottom:calc(var(--safe-bottom) + 54px);right:var(--safe-right);z-index:21}
+#pausebadge,body.landscape #pausebadge{top:calc(var(--safe-top) + 52px);right:calc(var(--safe-right) + 52px);z-index:23}
+#dpad{position:absolute;left:var(--safe-left);bottom:calc(var(--safe-bottom) + 58px);z-index:24;display:grid;gap:3px;
+ grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px 38px;
+ grid-template-areas:". up ." "left center right" ". down .";pointer-events:none}
+#dpad button{pointer-events:auto;width:38px;height:38px;min-height:38px;padding:0;border:1.5px solid #8a6d45;border-radius:10px;
+ background:rgba(255,248,236,.92);color:#7a3b12;font-size:16px;font-weight:900;line-height:1;touch-action:none;box-shadow:0 2px 6px rgba(50,35,18,.25)}
+#dpad button.on,#dpad button:active{background:#b3311f;color:#fff}
+#dpad .up{grid-area:up}#dpad .left{grid-area:left}#dpad .right{grid-area:right}#dpad .down{grid-area:down}
+#dpad .center{grid-area:center;display:grid;place-items:center;border-radius:10px;background:rgba(255,248,236,.55);color:#8a6d45;font-size:13px}
+@media(max-width:640px) and (orientation:portrait){
+ #hud,body.touch-ui #hud{flex-wrap:wrap;gap:4px}
+ #hud .chip{font-size:12.5px;min-height:36px;height:36px;padding:2px 8px}
+ #waveinfo{flex:0 1 auto;min-width:0;text-overflow:ellipsis}
+ #menubtn{flex-basis:46px;min-height:36px;height:36px;margin-left:auto}
+ body.touch-ui #menubtn{flex-basis:46px;margin-left:auto}
+ #hud #menubtn{order:4}
+ #firebar{flex:1 1 100%;order:5;min-width:0;font-size:12px;gap:6px}
+ #hud #firebar{order:5}
+ #earlyBtn{min-height:32px;height:32px;font-size:12px;padding:1px 10px}
+ body.menu-open #uimenu,body.touch-ui.menu-open #uimenu{top:calc(var(--safe-top) + 90px)}
+ #msg{top:calc(var(--safe-top) + 96px);width:min(300px,calc(100vw - var(--safe-left) - var(--safe-right) - 62px));font-size:12px}
+ #hint{display:none}
+ #cambtns{top:calc(var(--safe-top) + 96px)}
+ #pausebadge{top:calc(var(--safe-top) + 96px)}
+ .tool{font-size:12.5px;min-height:44px;height:44px}
+ #toolhint{left:auto;right:var(--safe-right);transform:none;width:calc(100% - var(--safe-left) - var(--safe-right) - 132px);text-align:left}
+ #rooms{left:auto;right:var(--safe-right);transform:none;width:calc(100% - var(--safe-left) - var(--safe-right) - 132px)}
+ #selected{bottom:calc(var(--safe-bottom) + 142px);max-width:calc(100vw - 24px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #hint,body.landscape #hint{display:none}
+ #msg,body.landscape #msg{width:min(430px,58vw)}
+ #dpad{bottom:calc(var(--safe-bottom) + 54px)}
+}
+@media(max-width:900px){
+ #hint{display:none}
+ #toolhint,#rooms{left:auto;right:calc(var(--safe-right) + 92px);transform:none;
+  width:calc(100% - var(--safe-left) - var(--safe-right) - 224px)}
+ #selected{left:auto;right:calc(var(--safe-right) + 92px);transform:none;
+  max-width:calc(100% - var(--safe-left) - var(--safe-right) - 224px)}
+}
 </style>
 </head>
 <body>
@@ -410,7 +523,7 @@ body:not(.landscape) .panel{order:11}
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
   <div id="fshint"><span>iPhone 全螢幕：分享 → 加入主畫面，從圖示開</span><button id="fshintClose" aria-label="關閉提示">×</button></div>
-  <div class="vermark">v2027.01.02n</div>
+  <div class="vermark">v2027.01.02o</div>
 </div>
 
 <div id="hud">
@@ -434,10 +547,17 @@ body:not(.landscape) .panel{order:11}
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02n</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02o</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
+  </div>
+  <div id="dpad" aria-label="方向鍵">
+    <button class="up" data-dir="ArrowUp" aria-label="鏡頭往上">▲</button>
+    <button class="left" data-dir="ArrowLeft" aria-label="鏡頭往左">◀</button>
+    <span class="center">✥</span>
+    <button class="right" data-dir="ArrowRight" aria-label="鏡頭往右">▶</button>
+    <button class="down" data-dir="ArrowDown" aria-label="鏡頭往下">▼</button>
   </div>
 </div>
 <div id="selected"></div><div id="msg">教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。</div>
@@ -3398,9 +3518,33 @@ for(const type of ["contextmenu","selectstart","dragstart"])
 document.querySelectorAll("img").forEach(im=>im.draggable=false);
 addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.code==="Space"){spaceDown=true;e.preventDefault();}
- if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)){keysDown.add(e.code);e.preventDefault();}});
-addEventListener("keyup",e=>{if(e.code==="Space")spaceDown=false;keysDown.delete(e.code);});
-addEventListener("blur",()=>{keysDown.clear();spaceDown=false;});
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)){keysDown.add(e.code);
+  document.querySelector('#dpad [data-dir="'+e.code+'"]')?.classList.add("on");e.preventDefault();}});
+addEventListener("keyup",e=>{if(e.code==="Space")spaceDown=false;keysDown.delete(e.code);
+ document.querySelector('#dpad [data-dir="'+e.code+'"]')?.classList.remove("on");});
+addEventListener("blur",()=>{keysDown.clear();spaceDown=false;
+ document.querySelectorAll("#dpad button.on").forEach(b=>b.classList.remove("on"));});
+// v2027.01.02o D-pad: tap nudges once, hold keeps panning via keysDown (same as keyboard arrows).
+function nudgeCam(code){
+ let fx=0,fz=0;
+ if(code==="ArrowUp")fz-=1;if(code==="ArrowDown")fz+=1;
+ if(code==="ArrowLeft")fx-=1;if(code==="ArrowRight")fx+=1;
+ const sy=Math.sin(cam.yaw),cy=Math.cos(cam.yaw),sp=cam.dist*0.036;
+ cam.tx=Math.max(2,Math.min(27,cam.tx+(fx*cy+fz*sy)*sp));
+ cam.tz=Math.max(0,Math.min(19,cam.tz+(-fx*sy+fz*cy)*sp));
+ camGoal=null;applyCam();
+}
+document.querySelectorAll("#dpad button[data-dir]").forEach(btn=>{
+ const code=btn.dataset.dir;
+ const release=()=>{keysDown.delete(code);btn.classList.remove("on");};
+ btn.addEventListener("pointerdown",ev=>{ev.preventDefault();ev.stopPropagation();
+  try{btn.setPointerCapture(ev.pointerId);}catch(e){}
+  btn.classList.add("on");keysDown.add(code);if(G.started)nudgeCam(code);});
+ btn.addEventListener("pointerup",ev=>{ev.preventDefault();release();});
+ btn.addEventListener("pointercancel",release);
+ btn.addEventListener("lostpointercapture",release);
+ btn.addEventListener("contextmenu",ev=>ev.preventDefault());
+});
 $("camL").onclick=()=>{camGoal={...cam,yaw:cam.yaw-Math.PI/6};};
 $("camR").onclick=()=>{camGoal={...cam,yaw:cam.yaw+Math.PI/6};};
 $("camIn").onclick=()=>{camGoal={...cam,dist:Math.max(13,cam.dist*0.76)};};
@@ -3830,21 +3974,29 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
  var floaters=["hud","uimenu","selected","msg","tools","toolhint","rooms"];
  var mq=window.matchMedia("(orientation: landscape)");
  var menubtn=document.getElementById("menubtn");
+ // v2027.01.02o: compact HUD inside game on touch and desktop alike; menu starts collapsed.
+ var touchUI=window.matchMedia("(pointer: coarse)").matches||
+   (navigator.maxTouchPoints>1&&(/iPad|iPhone|iPod|Android/.test(navigator.userAgent)||navigator.platform==="MacIntel"));
+ document.body.classList.toggle("touch-ui",touchUI);
  function syncMenu(){menubtn.setAttribute("aria-expanded",document.body.classList.contains("menu-open")?"true":"false");}
  menubtn.addEventListener("click",function(){document.body.classList.toggle("menu-open");syncMenu();});
  document.getElementById("sideBtn").addEventListener("click",function(){
-   document.body.classList.toggle("showSide");
    document.body.classList.remove("menu-open");syncMenu();
+   if(document.body.classList.contains("landscape")){
+     document.body.classList.toggle("showSide");
+   }else{
+     var panel=document.querySelector(".grid2");
+     if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+   }
  });
- if(window.innerWidth>640&&window.innerHeight>600)document.body.classList.add("menu-open");
  syncMenu();
  function apply(){
    var land=mq.matches&&window.innerHeight<=600;
    document.body.classList.toggle("landscape",land);
    document.body.classList.toggle("portrait",!land);
    if(!land)document.body.classList.remove("showSide");
-   var host=land?wrap:side;
-   floaters.forEach(function(id){var el=document.getElementById(id);if(el&&el.parentNode!==host)host.appendChild(el);});
+   // HUD/menu/message/toolbar always live inside the game canvas wrap.
+   floaters.forEach(function(id){var el=document.getElementById(id);if(el&&el.parentNode!==wrap)wrap.appendChild(el);});
    requestAnimationFrame(function(){if(typeof resize==="function")resize();});
    setTimeout(function(){if(typeof resize==="function")resize();},80);
  }
@@ -3861,6 +4013,7 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
  var fsSupported=!!fsReq&&!!fsExit;
  function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
  function fsSync(){
+   document.body.classList.toggle("fs-mode",standalone||fsActive());
    if(fsBtn)fsBtn.textContent=fsActive()?"⛶ 離開全螢幕":"⛶ 全螢幕";
    requestAnimationFrame(function(){if(typeof resize==="function")resize();});
    setTimeout(function(){if(typeof resize==="function")resize();},120);
@@ -3891,8 +4044,10 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
    if(fshint)fshint.classList.remove("show");
    try{localStorage.setItem("jz-fshint","1");}catch(e){}
  });
- window.__fsState=function(){return{supported:fsSupported,active:fsActive(),standalone:standalone,isIOS:isIOS,
+ window.__fsState=function(){return{supported:fsSupported,active:fsActive(),standalone:standalone,isIOS:isIOS,touchUI:touchUI,
+   fsMode:document.body.classList.contains("fs-mode"),
    btnVisible:!!fsBtn&&fsBtn.style.display!=="none",hintShown:!!fshint&&fshint.classList.contains("show")};};
+ fsSync();
  apply();
 })();
 </script>
