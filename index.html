@@ -318,7 +318,7 @@ textarea{min-height:44px;padding:6px 8px}
 .vermark{position:absolute;right:10px;bottom:8px;z-index:3;color:#ffe9b0;font-size:12px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.9);pointer-events:none}
 #verhud{position:absolute;right:8px;top:8px;z-index:6;background:rgba(43,33,24,.72);color:#ffe9b0;border:1px solid rgba(246,217,168,.7);border-radius:7px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:.05em;pointer-events:none}
 
-/* v2027.01.02l UI版3 極簡HUD: short wave label, firebar in HUD row (landscape), safe-area menu, camera buttons right */
+/* v2027.01.02m UI版3 極簡HUD: short wave label, firebar in HUD row (landscape), safe-area menu, camera buttons right */
 #uimenu{display:none}
 body.menu-open #uimenu{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 6px;align-items:center}
 #uimenu .cap{display:none}
@@ -392,10 +392,10 @@ body:not(.landscape) .panel{order:11}
 <div id="login">
   <div class="bgblur"></div>
   <img class="main" src="assets/login.jpg" alt="教主大人守總壇">
-  <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
+  <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.02l</div>
+  <div class="vermark">v2027.01.02m</div>
 </div>
 
 <div id="hud">
@@ -418,7 +418,7 @@ body:not(.landscape) .panel{order:11}
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02l</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02m</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -443,7 +443,7 @@ body:not(.landscape) .panel{order:11}
 <div style="line-height:1.8;font-size:14px">
 輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 5 格。<br>
 弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。拒馬牆 15 銀/格擋敵人：敵人會繞路，堵死時改攻擊拒馬牆（HP60），弟子可通過。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
-岩層分三級：暖灰軟岩 1.5 秒、水墨灰藍中岩 2.5 秒、冷灰硬岩 3.5 秒（每局隨機分布，軟岩偏內圈、硬岩偏外圈），銀礦 3 秒；挖礦廠加速照樣套用。挖礦有 5% 挖到寶箱（硬岩 8%），點寶箱自己開；挖開岩格還可能挖出弱怪（軟岩 5%・中岩 8%・硬岩 12%・銀礦 15%，同時最多 6 隻）：毒蝠、毒蜂、菇妖、大口怪、晶首怪、小毒蛛會攻擊最近的人（弟子或正派，誰近打誰），弟子會自動反擊；正派進攻期間挖掘照樣會挖出弱怪，正派也會先打附近的弱怪，打死弱怪的正派直接升級一級（攻擊 +3、生命上限 +30 並回滿，每名正派最多升 2 級），要小心別在正派面前挖怪餵他們升級！弟子打死弱怪掉銀子或療傷丹並給擊殺者經驗值（毒蜂 8・毒蝠 10・菇妖/小毒蛛 12・大口怪/晶首怪 15）；正派打死弱怪掉落照舊歸總壇。弟子累積經驗升級（每級需 50×當前等級，升級攻擊 +2、生命上限 +20 並回滿，血條下有經驗條）；打死正派敵人也給經驗（約 10~24，武林盟主 120）。敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
+岩層分三級：暖灰軟岩 1.5 秒、灰藍中岩 2.5 秒、冷灰硬岩 3.5 秒（每局隨機分布，軟岩偏內圈、硬岩偏外圈），銀礦 3 秒；挖礦廠加速照樣套用。挖礦有 5% 挖到寶箱（硬岩 8%），點寶箱自己開；挖開岩格還可能挖出弱怪（軟岩 5%・中岩 8%・硬岩 12%・銀礦 15%，同時最多 6 隻）：毒蝠、毒蜂、菇妖、大口怪、晶首怪、小毒蛛會攻擊最近的人（弟子或正派，誰近打誰），弟子會自動反擊；正派進攻期間挖掘照樣會挖出弱怪，正派也會先打附近的弱怪，打死弱怪的正派直接升級一級（攻擊 +3、生命上限 +30 並回滿，每名正派最多升 2 級），要小心別在正派面前挖怪餵他們升級！弟子打死弱怪掉銀子或療傷丹並給擊殺者經驗值（毒蜂 8・毒蝠 10・菇妖/小毒蛛 12・大口怪/晶首怪 15）；正派打死弱怪掉落照舊歸總壇。弟子累積經驗升級（每級需 50×當前等級，升級攻擊 +2、生命上限 +20 並回滿，血條下有經驗條）；打死正派敵人也給經驗（約 10~24，武林盟主 120）。敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
 </div></div>
 
 <div class="panel" id="commentPanel"><h3>想改什麼（留言區）</h3>
@@ -3028,7 +3028,7 @@ Object.values(tracks).forEach(a=>{a.loop=true;a.volume=1;a.preload="auto";try{a.
 const _trackList=Object.entries(tracks);
 let musicOn=true,curTrack=null,musicGraphReady=false,lastMusicTry=0;
 const musicGain={},musicPlayPending={},musicPriming={};
-const TRACK_NAMES={day:"江湖主題曲",battle:"戰鬥曲",night:"水墨夜晚曲"};
+const TRACK_NAMES={day:"江湖主題曲",battle:"戰鬥曲",night:"夜晚曲"};
 // iPhone Safari 忽略 HTMLAudioElement.volume，舊版靠 volume 淡出永遠降不下來、舊曲不暫停而多首重疊；
 // 改用 WebAudio GainNode 控制每首音量（iOS 有效），淡出後確實 pause。
 function ensureMusicAudio(){
@@ -3805,7 +3805,7 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
 </script>
 
 <script>
-// v2027.01.02l UI版3: firebar inside hud row; portrait stacked + menu; landscape fullscreen overlays + side drawer
+// v2027.01.02m UI版3: firebar inside hud row; portrait stacked + menu; landscape fullscreen overlays + side drawer
 (function(){
  var side=document.createElement("div");side.id="side";
  var wrap=document.getElementById("wrap");
