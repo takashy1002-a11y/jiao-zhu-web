@@ -326,7 +326,7 @@ textarea{min-height:44px;padding:6px 8px}
   <div class="title"><h1>教主大人守總壇 <span class="seal">教主印</span></h1><div class="subtitle">第一關・正派圍攻・水墨 3D 總壇</div></div>
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
-  <div class="vermark">v2027.01.02h</div>
+  <div class="vermark">v2027.01.02i</div>
 </div>
 
 <div id="hud">
@@ -344,7 +344,7 @@ textarea{min-height:44px;padding:6px 8px}
 <div id="firebar">鎮教聖火<div id="firetrack"><div id="firefill"></div></div><span id="firehp">700 / 700</span><button class="hbtn" id="earlyBtn" title="提前迎戰可得獎勵銀子">提前迎戰</button></div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02h</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02i</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -1883,11 +1883,21 @@ function loadGLBModels(){
   },undefined,err=>{console.warn("building GLB load failed",type,err);});
  });
  window.__gateLoaded=0;window.__altarLoaded=0;
- loader.load("assets/models/gate.glb",gltf=>{
-  const m=gltf.scene;m.scale.setScalar(0.88);m.position.set(14.5,0,-0.55);
+ // v02i: north gate = Mint paifang, decimated 19,142->4,019 tris, red roof
+ // (user-selected). Self-made gate.glb kept on disk for rollback; the
+ // procedural placeholder stays visible until this loads / on failure.
+ loader.load("assets/models/gate-paifang.glb",gltf=>{
+  const m=gltf.scene;
+  const box=new THREE.Box3().setFromObject(m);
+  const size=new THREE.Vector3();box.getSize(size);
+  const s=5.9/Math.max(0.001,size.x); // same width as previous gate, h~4.27
+  m.scale.setScalar(s);m.position.set(14.5,-box.min.y*s,-0.55);
   m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}});
-  m.userData.gateGLB=true;scene.add(m);gatePlaceholder.visible=false;window.__gateLoaded=1;
- },undefined,err=>{console.warn("gate GLB load failed",err);});
+  m.userData.gateGLB=true;m.userData.gatePaifang=true;
+  scene.add(m);gatePlaceholder.visible=false;window.__gateLoaded=1;
+  window.__gateSize={w:size.x*s,h:size.y*s,d:size.z*s};
+  precompileShaders();
+ },undefined,err=>{console.warn("gate paifang GLB load failed",err);});
  loader.load("assets/models/flame-altar.glb",gltf=>{
   const m=gltf.scene;m.scale.setScalar(0.92);m.position.set(FIREX,0,FIREZ);
   m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;}
