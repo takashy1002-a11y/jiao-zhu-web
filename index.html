@@ -583,6 +583,115 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
  #firebar{height:36px;min-height:36px;padding:3px 3px 3px 10px}
  #earlyBtn{min-height:28px;height:28px;font-size:12px;padding:0 11px}
 }
+
+/* v2027.01.02x four fixes: rooms clear dpad, goal HUD top-left, earlyBtn flush */
+#goalhud{position:absolute;top:calc(var(--safe-top) + 52px);left:var(--safe-left);z-index:20;
+ width:min(430px,62vw);background:rgba(58,42,18,.88);color:#f6d9a8;border:1.5px solid #c9a227;
+ border-radius:9px;padding:4px 10px;font-size:12.5px;font-weight:700;line-height:1.35;pointer-events:none}
+#msg,body.landscape #msg{top:calc(var(--safe-top) + 92px)}
+@media(min-width:641px){
+ #rooms,body.landscape #rooms{left:calc(var(--safe-left) + 179px);right:var(--safe-right);transform:none;
+  width:auto;max-width:640px;margin-left:auto}
+ #toolhint,body.landscape #toolhint{left:calc(var(--safe-left) + 179px);right:var(--safe-right);transform:none;
+  width:auto;max-width:640px;margin-left:auto}
+}
+#firebar,body.touch-ui #firebar{padding:0 0 0 12px;overflow:hidden;
+ box-shadow:0 1px 3px rgba(60,40,20,.25)}
+#earlyBtn{min-height:38px;height:38px;align-self:stretch;border:none;border-radius:0 999px 999px 0;
+ margin:0;padding:0 16px;box-shadow:inset 0 1px 0 rgba(255,220,180,.55)}
+#earlyBtn:disabled{background:linear-gradient(180deg,#9a8f7d,#7d7261);color:#fff8ec;opacity:1!important;filter:none!important}
+@media(max-width:640px) and (orientation:portrait){
+ #goalhud{top:calc(var(--safe-top) + 96px);width:min(300px,calc(100vw - var(--safe-left) - var(--safe-right) - 62px));font-size:12px}
+ #msg{top:calc(var(--safe-top) + 136px)}
+ #firebar{padding:0 0 0 10px}
+ #earlyBtn{min-height:36px;height:36px;padding:0 12px}
+}
+
+/* v2027.01.02x device UI sets: ui-phone/ui-tablet x ui-portrait/ui-landscape (JS by short side) */
+body.build-open.ui-phone #toolhint{display:none!important}
+body.ui-phone #dpad{grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px 48px}
+body.ui-phone #dpad button{width:48px;height:48px;min-height:48px}
+body.ui-phone.ui-portrait #rooms{bottom:calc(var(--safe-bottom) + 224px);max-height:38dvh;overflow-y:auto}
+body.ui-phone.ui-portrait .room{font-size:11.5px;padding:4px 5px}
+body.ui-phone.ui-portrait .room small{font-size:10px}
+body.ui-phone.ui-portrait #toolhint{bottom:calc(var(--safe-bottom) + 224px)}
+body.ui-phone.ui-landscape #hud{flex-wrap:nowrap}
+body.ui-phone.ui-landscape #hud .chip{font-size:11.5px;min-height:34px;height:34px;padding:2px 7px}
+body.ui-phone.ui-landscape #firebar{height:34px;min-height:34px;flex:1 1 200px;min-width:180px;font-size:11.5px}
+body.ui-phone.ui-landscape #earlyBtn{min-height:34px;height:34px;font-size:11.5px;padding:0 10px}
+body.ui-phone.ui-landscape #menubtn{flex-basis:44px;min-height:34px;height:34px}
+body.ui-phone.ui-landscape #goalhud{top:calc(var(--safe-top) + 46px);width:min(340px,46vw);font-size:11.5px}
+body.ui-phone.ui-landscape #msg{top:calc(var(--safe-top) + 82px);width:min(340px,46vw);font-size:11.5px}
+body.ui-phone.ui-landscape #hint{display:none}
+body.ui-phone.ui-landscape #cambtns{top:calc(var(--safe-top) + 46px);width:48px}
+body.ui-phone.ui-landscape #rooms{left:calc(var(--safe-left) + 164px);right:calc(var(--safe-right) + 56px);
+ width:auto;max-width:none;transform:none;bottom:calc(var(--safe-bottom) + 92px);
+ grid-template-columns:repeat(4,minmax(0,1fr));max-height:46dvh;overflow-y:auto}
+body.ui-phone.ui-landscape .room{font-size:11px;padding:4px 5px}
+body.ui-phone.ui-landscape .room small{font-size:9.5px}
+body.ui-phone.ui-landscape #toolhint{left:calc(var(--safe-left) + 164px);right:calc(var(--safe-right) + 56px);
+ width:auto;max-width:none;transform:none}
+body.ui-tablet #rooms{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.ui-tablet.ui-portrait #goalhud,body.ui-tablet.ui-landscape #goalhud{width:min(430px,52vw)}
+
+/* v2027.01.02y build UI vertical right + transparent; tablet aligned with build button; phone UI to both edges */
+body.build-open #toolhint{display:none!important}
+/* rooms: single vertical column on the right, panel background transparent */
+body.ui-tablet #rooms,body.ui-phone #rooms,body.ui-phone.ui-portrait #rooms,body.ui-phone.ui-landscape #rooms{
+ left:auto;right:var(--safe-right);transform:none;margin:0;
+ grid-template-columns:minmax(0,1fr);gap:5px;padding:0;
+ background:transparent;border:none;box-shadow:none;
+ bottom:calc(var(--safe-bottom) + 62px);
+ max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 150px);overflow-y:auto;overflow-x:hidden;
+ scrollbar-width:thin}
+#rooms .room{background:rgba(255,250,240,.84);box-shadow:0 1px 4px rgba(50,35,18,.28)}
+#rooms .room.on{background:rgba(255,240,214,.94)}
+body.build-open #selected{left:auto;right:calc(var(--safe-right) + 206px);transform:none;
+ max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 400px)}
+/* tablet: toolbar stretches from after dpad to right edge, build button last (rightmost);
+   rooms column width = build button width, right edges aligned, sits just above it */
+body.ui-tablet #tools{left:calc(var(--safe-left) + 179px);right:var(--safe-right);width:auto;transform:none}
+body.ui-tablet #toolhint{left:calc(var(--safe-left) + 179px);right:var(--safe-right);width:auto;max-width:none;transform:none}
+body.ui-tablet .tool[data-tool="build"]{order:5}
+body.ui-tablet #rooms{width:calc((100vw - var(--safe-left) - var(--safe-right) - 179px - 20px)/5)}
+body.ui-tablet .room{font-size:13px;padding:6px 8px}
+body.ui-tablet .room small{font-size:11px}
+body.ui-tablet #verhud{right:auto;left:calc(var(--safe-left) + 179px);bottom:calc(var(--safe-bottom) + 56px)}
+/* phone: UI pushed to both edges */
+body.ui-phone:not(.fs-mode){--safe-left:max(env(safe-area-inset-left,0px),6px);--safe-right:max(env(safe-area-inset-right,0px),6px)}
+body.ui-phone #tools{left:var(--safe-left);right:var(--safe-right);width:auto;transform:none}
+body.ui-phone #toolhint{left:var(--safe-left);right:var(--safe-right);width:auto;max-width:none;transform:none}
+body.ui-phone.ui-portrait #rooms{width:min(178px,47vw);bottom:calc(var(--safe-bottom) + 92px)}
+body.ui-phone .room{font-size:12px;padding:5px 7px}
+body.ui-phone .room small{font-size:10px}
+body.ui-phone.ui-landscape #rooms{width:min(196px,30vw);bottom:calc(var(--safe-bottom) + 76px);
+ max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 112px)}
+body.ui-phone.ui-landscape .room{font-size:11.5px;padding:4px 7px;min-height:0}
+body.ui-phone.ui-landscape .room small{display:none}
+body.build-open.ui-phone.ui-landscape #cambtns{right:calc(var(--safe-right) + 204px)}
+body.build-open.ui-phone #selected{right:calc(var(--safe-right) + 186px);
+ max-width:calc(100vw - var(--safe-left) - var(--safe-right) - 380px)}
+
+/* v2027.01.02aa phone edges: fs-mode 30px safe margin made 60px empty sides on 390px phone;
+   phone uses real safe-area inset with 6px floor, canvas/wrap already full width */
+body.ui-phone.fs-mode{--safe-left:max(env(safe-area-inset-left,0px),6px);--safe-right:max(env(safe-area-inset-right,0px),6px)}
+body.ui-phone #wrap,body.ui-phone #gl{width:100vw;max-width:none;margin-left:0;margin-right:0}
+body.ui-phone #hud,body.ui-phone #tools{left:var(--safe-left);right:var(--safe-right);width:auto}
+
+/* v2027.01.02aa build flow: 90% transparent cards, build btn hides, confirm bar */
+#rooms .room{background:rgba(255,250,240,.10);box-shadow:none;text-shadow:0 1px 3px rgba(255,252,240,.95),0 0 6px rgba(255,252,240,.8)}
+#rooms .room.on{background:rgba(140,200,255,.10);outline:2px solid rgba(47,140,255,.85)}
+body.build-open .tool[data-tool="build"]{display:none!important}
+#buildconfirm{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-bottom) + 70px);z-index:40;
+ display:none;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;
+ background:rgba(240,248,255,.38);border:1.5px solid rgba(47,140,255,.8);
+ box-shadow:0 4px 18px rgba(20,80,180,.35);
+ font-weight:700;color:#123a6e;text-shadow:0 1px 2px rgba(255,255,255,.9);white-space:nowrap}
+#buildconfirm button{min-height:42px;padding:6px 16px;border-radius:10px;border:none;font:inherit;font-weight:900;cursor:pointer}
+#buildYes{background:linear-gradient(180deg,#3d9bff,#1668d8);color:#fff;box-shadow:0 2px 10px rgba(22,104,216,.55)}
+#buildNo{background:rgba(255,250,240,.55);color:#5a4632}
+body.ui-phone #buildconfirm{bottom:calc(var(--safe-bottom) + 64px);max-width:calc(100vw - 16px);font-size:13px}
+body.ui-phone #buildconfirm button{padding:6px 12px}
 </style>
 </head>
 <body>
@@ -593,7 +702,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
   <div id="fshint"><span>iPhone 全螢幕：分享 → 加入主畫面，從圖示開</span><button id="fshintClose" aria-label="關閉提示">×</button></div>
-  <div class="vermark">v2027.01.02w</div>
+  <div class="vermark">v2027.01.02ab</div>
 </div>
 
 <div id="hud">
@@ -617,7 +726,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02w</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02ab</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -630,7 +739,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
     <button class="down" data-dir="ArrowDown" aria-label="鏡頭往下"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,4 20,19 4,19"/></svg></button>
   </div>
 </div>
-<div id="selected"></div><div id="msg">教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。</div>
+<div id="goalhud">🎯 目標 1/8：標記挖掘銀礦，挖到第一筆銀子</div><div id="selected"></div><div id="msg">教主大人，正派正在集結！先點「挖掘」標記大廳旁的銀礦，讓雜役挖銀子。</div>
 <div id="tools">
   <button class="tool on" data-tool="dig">⛏️ 挖掘</button>
   <button class="tool" data-tool="build">🏮 蓋房</button>
@@ -639,6 +748,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
   <button class="tool" data-tool="demo">🧱 拆除</button>
 </div>
 <div id="toolhint"></div><div id="rooms"></div>
+<div id="buildconfirm"><span id="buildconfirmText"></span><button id="buildYes">✔ 確認建</button><button id="buildNo">取消</button></div>
 
 <div class="grid2"><div class="panel"><h3>教主目標</h3><ol id="goals"></ol>
 <button id="summonBtn" disabled>👑 召喚教主（完成目標 1~7 解鎖・一次・5 秒）</button></div>
@@ -648,7 +758,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
 <div class="panel"><h3>玩法說明</h3>
 <div style="line-height:1.8;font-size:14px">
 輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方小圓圈跑滿）再拖拉，依序標記、最多 5 格。<br>
-弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，蓋房與拆除可拖曳連續操作。拒馬牆 15 銀/格擋敵人：敵人會繞路，堵死時改攻擊拒馬牆（HP60），弟子可通過。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
+弟子房 4 格＋膳堂 4 格招外門弟子（上限4）；藏經閣 4＋練功場 4 招刀客（上限3）；藏經閣 8＋練功場 4 招毒師（上限2，遠程放毒）；藏經閣 6＋練功場 4 招毒醫聖女（上限2，自動治療）；弟子房 8＋膳堂 4 招雜役（上限5）。挖礦廠每格挖礦速度 +12%（上限 +120%）。弟子會吃飯、睡覺、練功、領俸祿；雜役挖到銀子會搬回大廳或藏寶閣。拆除房間退回一半銀子，拆除可拖曳連續操作。蓋房一次一格：選建築點空地，先出現藍色發光預覽，按「確認建」才扣銀建造，讀秒完成才算建成（拒馬牆 2 秒、弟子房 4 秒、膳堂 5 秒、藏寶閣／挖礦廠 6 秒、練功場 7 秒、藏經閣 8 秒）；建造中可用拆除取消並退回一半銀子。拒馬牆 15 銀/格擋敵人：敵人會繞路，堵死時改攻擊拒馬牆（HP60），弟子可通過。<br>晝夜一天約4分鐘，戰鬥期間光線凍結；敵人踏入大廳、房間或弟子挖通的地道就變白天。百草仙子第3波1名、第4波2名、第5波3名，血薄先集火。<br>
 岩層分三級：暖灰軟岩 1.5 秒、灰藍中岩 2.5 秒、冷灰硬岩 3.5 秒（每局隨機分布，軟岩偏內圈、硬岩偏外圈），銀礦 3 秒；挖礦廠加速照樣套用。挖礦有 5% 挖到寶箱（硬岩 8%），點寶箱自己開；挖開岩格還可能挖出弱怪（軟岩 5%・中岩 8%・硬岩 12%・銀礦 15%，同時最多 6 隻）：毒蝠、毒蜂、菇妖、大口怪、晶首怪、小毒蛛會攻擊最近的人（弟子或正派，誰近打誰），弟子會自動反擊；正派進攻期間挖掘照樣會挖出弱怪，正派也會先打附近的弱怪，打死弱怪的正派直接升級一級（攻擊 +3、生命上限 +30 並回滿，每名正派最多升 2 級），要小心別在正派面前挖怪餵他們升級！弟子打死弱怪掉銀子或療傷丹並給擊殺者經驗值（毒蜂 8・毒蝠 10・菇妖/小毒蛛 12・大口怪/晶首怪 15）；正派打死弱怪掉落照舊歸總壇。弟子累積經驗升級（每級需 50×當前等級，升級攻擊 +2、生命上限 +20 並回滿，血條下有經驗條）；打死正派敵人也給經驗（約 10~24，武林盟主 120）。敵人死亡 2.5% 掉寶，點地上寶物拾取。守住聖火、打退全部五波即勝利！
 </div></div>
 
@@ -684,13 +794,13 @@ const $=id=>document.getElementById(id);
 const W=30,H=20;
 const FIREX=14.5,FIREZ=12.5;
 const ROOMS={
- dorm:{name:"弟子房",cost:20,color:0x8b5cf6,css:"#8b5cf6",glyph:"眠",desc:"睡覺回復體力血量"},
- canteen:{name:"膳堂",cost:25,color:0xf06438,css:"#f06438",glyph:"食",desc:"吃飯回復飽食"},
- vault:{name:"藏寶閣",cost:35,color:0xf2b705,css:"#f2b705",glyph:"銀",desc:"銀子上限+150/格"},
- train:{name:"練功場",cost:40,color:0x12b886,css:"#12b886",glyph:"練",desc:"練功升級變強"},
- library:{name:"藏經閣",cost:60,color:0x2f7fe0,css:"#2f7fe0",glyph:"經",desc:"招刀客・毒師・聖女"},
- mine:{name:"挖礦廠",cost:45,color:0x455a64,css:"#455a64",glyph:"礦",desc:"挖速+12%/格・上限+120%"},
- wall:{name:"拒馬牆",cost:15,color:0x5a5148,css:"#6b5d4f",glyph:"牆",desc:"擋敵人・繞路或攻擊・HP60"}
+ dorm:{name:"弟子房",cost:20,build:4,color:0x8b5cf6,css:"#8b5cf6",glyph:"眠",desc:"睡覺回復體力血量"},
+ canteen:{name:"膳堂",cost:25,build:5,color:0xf06438,css:"#f06438",glyph:"食",desc:"吃飯回復飽食"},
+ vault:{name:"藏寶閣",cost:35,build:6,color:0xf2b705,css:"#f2b705",glyph:"銀",desc:"銀子上限+150/格"},
+ train:{name:"練功場",cost:40,build:7,color:0x12b886,css:"#12b886",glyph:"練",desc:"練功升級變強"},
+ library:{name:"藏經閣",cost:60,build:8,color:0x2f7fe0,css:"#2f7fe0",glyph:"經",desc:"招刀客・毒師・聖女"},
+ mine:{name:"挖礦廠",cost:45,build:6,color:0x455a64,css:"#455a64",glyph:"礦",desc:"挖速+12%/格・上限+120%"},
+ wall:{name:"拒馬牆",cost:15,build:2,color:0x5a5148,css:"#6b5d4f",glyph:"牆",desc:"擋敵人・繞路或攻擊・HP60"}
 };
 const WALL_HP=60; // bukuai atk6, cd1s, dmg 5.1-6.9 avg6 -> ~10 hits / ~10s solo
 const TYPES={
@@ -1941,8 +2051,11 @@ function applyGLB(type,g){
  const body=SkeletonUtils.clone(tpl);
  const mats=[];
  body.traverse(o=>{
-  if(o.isMesh){o.castShadow=true;o.receiveShadow=false;
-   o.material=o.material.clone();mats.push(o.material);}
+  if(o.isMesh){o.castShadow=!/Prop_Orb_(Glow|Surge)/.test(o.name||"");o.receiveShadow=false;
+   o.material=o.material.clone();
+   // v02ab: remember authored emissive (duyi orb glow) so hit-flash restore does not kill it
+   if(o.material.emissive)o.material.userData.origEmissive=o.material.emissive.getHex();
+   mats.push(o.material);}
   if(g.userData.unitRef)o.userData.unitRef=g.userData.unitRef;
  });
  // remove procedural parts (keep contact shadow + silver sack)
@@ -2681,6 +2794,8 @@ function updateHUD(){
  setText("firehp",Math.ceil(G.fire)+" / "+G.fireMax);
  $("firefill").style.width=Math.max(0,G.fire/G.fireMax*100)+"%";
  setHTML("goals",GOALS.map((g,i)=>'<li class="'+(g.check()?"done":"")+'">'+(g.check()?"☑ ":"☐ ")+g.t+"</li>").join(""));
+ const _gi=GOALS.findIndex(g=>!g.check());
+ setText("goalhud",_gi<0?"🎯 目標全部完成！":("🎯 目標 "+(_gi+1)+"/8："+GOALS[_gi].t+(goalsDone()>=7&&!G.summonUsed?"（可召喚教主）":"")));
  setHTML("recruit",
   "<li>外門弟子（"+c("waimen")+"/4）：弟子房 "+roomCount("dorm")+"/4 格＋膳堂 "+roomCount("canteen")+"/4 格</li>"+
   "<li>刀客（"+c("daoke")+"/3）：藏經閣 "+roomCount("library")+"/4 格＋練功場 "+roomCount("train")+"/4 格</li>"+
@@ -2697,7 +2812,7 @@ function updateHUD(){
  const eb=$("earlyBtn"),ebPrep=G.started&&G.waveState==="prep"&&!G.over;
  eb.style.display="";eb.disabled=!ebPrep;
  eb.textContent=G.waveState==="fight"?"交戰中":(G.waveState==="done"||G.over)?"已結束":"提前迎戰";
- eb.style.opacity=ebPrep?"1":"0.55";eb.style.filter=ebPrep?"":"grayscale(0.7)";
+ eb.style.opacity="1";eb.style.filter="";
  document.querySelectorAll("[data-room]").forEach(b=>{
   const el=b.querySelector("[data-roomcount]");if(el)el.textContent=roomCount(b.dataset.room);});
  _roomCounts=null;
@@ -3221,7 +3336,9 @@ function recruitTick(dt){
  G.recruitT=16;
  if(G.units.filter(u=>u.type!=="jiaozhu").length>=14)return;
  let type=null;
- if(countType("waimen")<4&&roomCount("dorm")>=4&&roomCount("canteen")>=4)type="waimen";
+ // v02x: 雜役死光/低於開局3名優先補招(不被其他招募卡住,也不需弟子房8); 第4-5名才需弟子房8+膳堂4,上限5
+ if(countType("zayi")<3)type="zayi";
+ else if(countType("waimen")<4&&roomCount("dorm")>=4&&roomCount("canteen")>=4)type="waimen";
  else if(countType("daoke")<3&&roomCount("library")>=4&&roomCount("train")>=4)type="daoke";
  else if(countType("dushi")<2&&roomCount("library")>=8&&roomCount("train")>=4)type="dushi";
  else if(countType("shengnv")<2&&roomCount("library")>=6&&roomCount("train")>=4)type="shengnv";
@@ -3388,25 +3505,134 @@ const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 let tool="dig",camMode=false,heldUnit=null;
 const TOOL_HINTS={
  dig:"輕點岩壁或銀礦、放開手指才標記一格（防誤觸），再點一次取消，雜役會自動去挖。要挖多格：先按住第一格超過 0.2 秒（上方約 2 格處的小圓圈跑滿）再拖拉，依序標記、最多 5 格，放開結束。岩層每局隨機分布（軟岩偏內圈、硬岩偏外圈）：軟岩 1.5 秒、中岩 2.5 秒、硬岩 3.5 秒、銀礦 3 秒（挖礦廠加速另計）。每挖完一格有 5% 機率挖到寶箱（硬岩 8%），點寶箱開箱（每箱 1~2 種獎勵）！也可能挖出弱怪（軟 5%・中 8%・硬 12%・銀礦 15%），弱怪攻擊最近的人；正派進攻時挖掘照樣挖得到怪，正派打死弱怪直接升級（最多升 2 級），弟子打死掉銀/療傷丹並給經驗。",
- build:"先挖出空地，再選房間點地面建造（按格計價，可拖曳連蓋）。挖礦廠每格讓全體挖礦速度 +12%（上限 +120%）。",
+ build:"選建築後點一格空地：藍色發光預覽出現，按「確認建」才建造，讀秒完成才算建成（一次一格）。挖礦廠每格讓全體挖礦速度 +12%（上限 +120%）。",
  hand:"點弟子抓起來，再點地面放下——把高手丟到戰場最前線！",
  slap:"點弟子賞一巴掌：拍飛轉圈冒星星，短時間動作加快。",
  demo:"點已蓋的房間拆除，退回一半銀子。"};
 function setToolHint(){$("toolhint").textContent=TOOL_HINTS[tool];}
 document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>{
- tool=b.dataset.tool;G.tool=tool;
+ tool=b.dataset.tool;G.tool=tool;if(tool!=="build")clearBuildPreview();
  document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("on",x===b));
- $("rooms").style.display=tool==="build"?"grid":"none";
+ $("rooms").style.display=tool==="build"?"grid":"none";document.body.classList.toggle("build-open",tool==="build");
  setToolHint();
 });
 const roomsEl=$("rooms");
+const closeBuildBtn=document.createElement("button");closeBuildBtn.className="room";
+closeBuildBtn.innerHTML='<span class="rtitle">✕ 關閉蓋房</span>';
+closeBuildBtn.onclick=()=>document.querySelector('[data-tool="dig"]').click();
+roomsEl.appendChild(closeBuildBtn);
 Object.entries(ROOMS).forEach(([k,R])=>{
  const b=document.createElement("button");b.className="room"+(k==="dorm"?" on":"");
  b.dataset.room=k;b.style.borderTopColor=R.css;
- b.innerHTML='<span class="rtitle"><span class="dot" style="background:'+R.css+'"></span>'+R.glyph+"・"+R.name+" "+R.cost+"銀/格</span><small>"+R.desc+"・已有<span data-roomcount>0</span>格</small>";
- b.onclick=()=>{G.roomSel=k;document.querySelectorAll(".room").forEach(x=>x.classList.remove("on"));b.classList.add("on");};
+ b.innerHTML='<span class="rtitle"><span class="dot" style="background:'+R.css+'"></span>'+R.glyph+"・"+R.name+" "+R.cost+"銀/格・讀秒"+R.build+"秒</span><small>"+R.desc+"・已有<span data-roomcount>0</span>格</small>";
+ b.onclick=()=>{G.roomSel=k;document.querySelectorAll(".room").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  if(buildPreview)showBuildPreview(buildPreview.x,buildPreview.z);};
  roomsEl.appendChild(b);
 });
+
+// ---------- build flow v02aa: one tile, blue glow preview, confirm, countdown ----------
+let buildPreview=null;const constructions=[];window.__constructions=constructions;window.__buildPreview=()=>buildPreview;
+function ghostGroup(type,x,z){
+ const g=new THREE.Group();g.position.set(x,0.08,z);const mats=[];
+ const inner=new THREE.Group();g.add(inner);
+ if(type==="wall"){
+  const bm=new THREE.MeshBasicMaterial({color:0x2f8cff,transparent:true,opacity:.55,depthWrite:false});
+  mats.push(bm);
+  const log=new THREE.Mesh(new THREE.CylinderGeometry(.09,.1,1,9),bm);
+  log.rotation.z=Math.PI/2;log.position.y=.62;inner.add(log);
+  [-.3,0,.3].forEach(dx=>{const st=new THREE.Mesh(new THREE.ConeGeometry(.06,.95,8),bm);
+   st.position.set(dx,.55,-.14);st.rotation.x=.85;inner.add(st);});
+  [-.32,.32].forEach(dx=>{const st=new THREE.Mesh(new THREE.BoxGeometry(.34,.42,.5),bm);
+   st.position.set(dx,.21,.12);inner.add(st);});
+ }else if(_buildingTpl[type]){
+  const m=_buildingTpl[type].clone(true);
+  m.scale.set(1.04/4.55,0.52,1.04/4.55);inner.add(m);
+ }else roomFurniture(type,0,0,inner,0);
+ inner.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;
+  const ms=Array.isArray(o.material)?o.material:[o.material];
+  const cloned=ms.map(mt=>{const c=mt.clone();c.transparent=true;c.opacity=.55;c.depthWrite=false;
+   if(c.color)c.color.lerp(new THREE.Color(0x2f8cff),.65);
+   if(c.emissive){c.emissive=new THREE.Color(0x1668d8);c.emissiveIntensity=1.1;}
+   mats.push(c);return c;});
+  o.material=Array.isArray(o.material)?cloned:cloned[0];}});
+ const ringMat=new THREE.MeshBasicMaterial({color:0x2f8cff,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false});
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.36,.49,36),ringMat);
+ ring.rotation.x=-Math.PI/2;ring.position.y=.1;g.add(ring);mats.push(ringMat);
+ const glowMat=new THREE.SpriteMaterial({map:_glowTex(),color:0x2f8cff,transparent:true,opacity:.75,
+  blending:THREE.AdditiveBlending,depthWrite:false});
+ const glow=new THREE.Sprite(glowMat);glow.scale.set(2.4,2.4,1);glow.position.y=.8;g.add(glow);mats.push(glowMat);
+ scene.add(g);
+ return{g,inner,mats,ring};
+}
+function disposeGhost(o){if(!o)return;scene.remove(o.g);o.mats.forEach(m=>m.dispose&&m.dispose());}
+function clearBuildPreview(){disposeGhost(buildPreview);buildPreview=null;$("buildconfirm").style.display="none";}
+function showBuildPreview(x,z){
+ clearBuildPreview();
+ const type=G.roomSel,R=ROOMS[type];
+ buildPreview={x,z,type,...ghostGroup(type,x,z)};
+ $("buildconfirmText").textContent="蓋"+R.name+"？"+R.cost+" 銀・讀秒 "+R.build+" 秒";
+ $("buildconfirm").style.display="flex";
+ msg("藍色預覽："+R.name+"，按「確認建」才建造，或點別格換位置。");
+}
+function startConstruction(x,z,type){
+ const R=ROOMS[type],t=G.tiles[z][x];
+ G.silver-=R.cost;t.building={type,left:R.build,total:R.build};
+ G.playerOpen.add(key(x,z));
+ const gh=ghostGroup(type,x,z);
+ const bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x10233d,transparent:true,opacity:.88,depthTest:false}));
+ bg.scale.set(.95,.2,1);bg.position.set(x,2.05,z);scene.add(bg);
+ const fg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x2f8cff,depthTest:false}));
+ fg.center.set(0,.5);fg.scale.set(.01,.13,1);fg.position.set(x-.44,2.05,z);scene.add(fg);
+ const label=textSprite("建造中 "+R.build+"秒","#bfe0ff",.62);label.position.set(x,2.42,z);scene.add(label);
+ constructions.push({x,z,type,left:R.build,total:R.build,...gh,bg,fg,label,labelSec:R.build});
+ sfx("coin");updateHUD();
+ msg(R.name+"建造中，讀秒 "+R.build+" 秒完成才算建成。");
+}
+function finishConstruction(c){
+ const t=G.tiles[c.z][c.x];delete t.building;t.room=c.type;
+ if(c.type==="wall")t.wallHp=WALL_HP;
+ disposeGhost(c);scene.remove(c.bg);scene.remove(c.fg);scene.remove(c.label);
+ floatText(c.x,2.4,c.z,ROOMS[c.type].name+" 建成！","#1668d8",true);sfx("level");
+ rebuildTiles();updateHUD();
+}
+function cancelConstructionAt(x,z){
+ const i=constructions.findIndex(c=>c.x===x&&c.z===z);if(i<0)return false;
+ const c=constructions[i];constructions.splice(i,1);
+ delete G.tiles[z][x].building;
+ disposeGhost(c);scene.remove(c.bg);scene.remove(c.fg);scene.remove(c.label);
+ const refund=Math.floor(ROOMS[c.type].cost/2);G.silver+=refund;
+ floatText(x,2.2,z,"取消建造 +"+refund+" 銀","#7a6f5c");updateHUD();return true;
+}
+function clearAllConstruction(){
+ clearBuildPreview();
+ constructions.forEach(c=>{disposeGhost(c);scene.remove(c.bg);scene.remove(c.fg);scene.remove(c.label);});
+ constructions.length=0;
+}
+function tickConstruction(dt){
+ for(let i=constructions.length-1;i>=0;i--){const c=constructions[i];c.left-=dt;
+  const tb=G.tiles[c.z][c.x].building;if(tb)tb.left=c.left;
+  if(c.left<=0){constructions.splice(i,1);finishConstruction(c);}}
+}
+function updateBuildVisuals(now){
+ if(buildPreview){const p=.5+.28*Math.sin(now/180);
+  buildPreview.mats.forEach(m=>{if(m.opacity!==undefined&&m!==buildPreview.ring.material)m.opacity=p;});
+  const sc=1+.08*Math.sin(now/180);buildPreview.ring.scale.set(sc,sc,1);}
+ constructions.forEach(c=>{const frac=Math.max(0,Math.min(1,1-c.left/c.total));
+  c.inner.scale.y=.25+.75*frac;
+  c.mats.forEach(m=>{if(m.opacity!==undefined)m.opacity=.3+.5*frac;});
+  c.fg.scale.x=Math.max(.01,.88*frac);
+  const sec=Math.max(1,Math.ceil(c.left));
+  if(sec!==c.labelSec){c.labelSec=sec;scene.remove(c.label);
+   c.label=textSprite("建造中 "+sec+"秒","#bfe0ff",.62);c.label.position.set(c.x,2.42,c.z);scene.add(c.label);}});
+}
+$("buildYes").onclick=()=>{
+ if(!buildPreview)return;
+ const{x,z,type}=buildPreview,R=ROOMS[type],t=G.tiles[z][x];
+ if(t.room||t.building||t.t==="hall"||t.t==="gate"||!isOpen(x,z)){msg("這格不能蓋了，換一格吧。");clearBuildPreview();return;}
+ if(G.silver<R.cost){msg("銀子不夠蓋"+R.name+"（每格 "+R.cost+" 銀）！先挖銀礦。");return;}
+ clearBuildPreview();startConstruction(x,z,type);
+};
+$("buildNo").onclick=()=>{clearBuildPreview();msg("取消預覽，沒有扣銀子。");};
 function pick(ev){
  const r=canvas.getBoundingClientRect();
  ptr.x=((ev.clientX-r.left)/r.width)*2-1;ptr.y=-((ev.clientY-r.top)/r.height)*2+1;
@@ -3469,16 +3695,16 @@ function tapAction(ev){
   }else msg(t.t==="hall"||t.t==="gate"?"這裡是大廳／山門，點旁邊的岩壁或銀礦挖掘。":"這裡已經挖通了，點岩壁或銀礦標記挖掘。");
  }
  if(tool==="build"){
-  if(t.room||t.t==="hall"||t.t==="gate"||!isOpen(x,z))return;
+  if(t.building){msg(ROOMS[t.building.type].name+"建造中，讀秒完成才算建成。");return;}
+  if(t.room||t.t==="hall"||t.t==="gate"||!isOpen(x,z)){msg("這格不能蓋，點一格挖通的空地。");return;}
   if(Math.abs(x+0.5-FIREX)<1&&Math.abs(z+0.5-FIREZ)<1)return;
   const R=ROOMS[G.roomSel];
   if(G.silver<R.cost){msg("銀子不夠蓋"+R.name+"（每格 "+R.cost+" 銀）！先挖銀礦。");return;}
-  G.silver-=R.cost;t.room=G.roomSel;if(G.roomSel==="wall")t.wallHp=WALL_HP;
-  G.playerOpen.add(key(x,z));
-  sfx("coin");rebuildTiles();updateHUD();
+  showBuildPreview(x,z);
  }
  if(tool==="demo"){
-  if(t.room){const refund=Math.floor(ROOMS[t.room].cost/2);G.silver+=refund;
+  if(t.building){cancelConstructionAt(x,z);}
+  else if(t.room){const refund=Math.floor(ROOMS[t.room].cost/2);G.silver+=refund;
    floatText(x,2.2,z,"拆除 +"+refund+" 銀","#7a6f5c");
    t.room=null;delete t.wallHp;rebuildTiles();updateHUD();}
  }
@@ -3507,7 +3733,7 @@ canvas.addEventListener("pointerdown",ev=>{
    mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2};
   longActive=false;clearLong();downInfo=null;return;}
  downInfo={x:ev.clientX,y:ev.clientY,t:performance.now(),button:ev.button};
- if(G.started&&!G.over&&pointers.size===1&&ev.button===0&&(tool==="build"||tool==="demo")&&!camMode){
+ if(G.started&&!G.over&&pointers.size===1&&ev.button===0&&tool==="demo"&&!camMode){
   painting=true;tapAction(ev);
  }
  if(tool==="dig"&&pointers.size===1&&ev.button===0&&!camMode){
@@ -3560,11 +3786,11 @@ canvas.addEventListener("pointermove",ev=>{
   gesture={d,ang,mx,my};camGoal=null;applyCam();return;
  }
  if(longActive){const p=pick(ev);if(p.tile)markDrag(p.tile.x,p.tile.z);return;}
- if(painting&&(tool==="build"||tool==="demo")){tapAction(ev);return;}
+ if(painting&&tool==="demo"){tapAction(ev);return;}
  // Quick single-finger drag pans the map (dig tool or camera mode).
  // Hold 0.2s first and drag = dig-marking (longActive above), so the
  // two never fight: movement before the ring fills means "move map".
- if(downInfo&&downInfo.button===0&&(camMode||tool==="dig")){
+ if(downInfo&&downInfo.button===0&&(camMode||tool==="dig"||tool==="build")){
   if(!panDrag&&Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y)>12){
    panDrag=true;clearLong();}
   if(panDrag){
@@ -3729,14 +3955,14 @@ function restart(){
  (G.projectiles||[]).forEach(pr=>scene.remove(pr.mesh));
  particles.forEach(pr=>scene.remove(pr.m));particles=[];
  floaters.forEach(f=>f.el.remove());floaters=[];
- heldUnit=null;
+ heldUnit=null;clearAllConstruction();
  // reset ALL input state: stale camMode/tool/pointers after death made
  // the new game ignore dig taps (bug fix v2026.12.31c)
  tool="dig";camMode=false;pointers.clear();downInfo=null;painting=false;
  longActive=false;clearLong();gesture=null;spaceDown=false;keysDown.clear();
  camVel={yaw:0,pitch:0};
  document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("on",x.dataset.tool==="dig"));
- $("rooms").style.display="none";$("camMode").classList.remove("on");setToolHint();
+ $("rooms").style.display="none";document.body.classList.remove("build-open");$("camMode").classList.remove("on");setToolHint();
  newGame();G.started=true;curTrack=null;unlockMusic();updateDayNight(0,0); // 第一幀就同步時段/光線/曲目
  spawnInitial();rebuildTiles();updateHUD();
  $("endbox").style.display="none";$("selected").textContent="";
@@ -3799,7 +4025,7 @@ function loop(now){
    G.summonNotified=true;sfx("win");
    msg("教主目標 1~7 全部完成！已解鎖「召喚教主」一次（降臨 5 秒），在下方教主目標區按鈕召喚！");
   }
-  recruitTick(dt);salaryTick(dt);updateProjectiles(dt);
+  recruitTick(dt);salaryTick(dt);updateProjectiles(dt);tickConstruction(dt);
   [...G.units].forEach(u=>updateDisciple(u,dt));
   [...G.enemies].forEach(u=>updateEnemy(u,dt));
   [...G.monsters].forEach(u=>updateMonster(u,dt));
@@ -3839,6 +4065,7 @@ function loop(now){
   updateDayNight(dt,musicDt);
   hudT+=dt;if(hudT>0.4){hudT=0;updateHUD();}
  }else if(G.started){updateDayNight(0,musicDt);}
+ updateBuildVisuals(now);
  // visuals always
  if(keysDown.size&&G.started){const sp=dt*cam.dist*0.8;
   let fx=0,fz=0;
@@ -3983,7 +4210,7 @@ function loop(now){
   if(ud.sack)ud.sack.visible=u.carry>0;
   if(u.goalAction==="sleep"&&Math.random()<dt*0.7)floatText(u.x,2.8,u.z,"Z z z","#3a6fd8");
   if(u.flashT>0){u.flashT-=dt;ud.flashMats.forEach(m=>{if(m.emissive)m.emissive.setHex(ud.glbBody?0x999999:0xaa2211);});}
-  else ud.flashMats.forEach(m=>{if(m.emissive)m.emissive.setHex(0x000000);});
+  else ud.flashMats.forEach(m=>{if(m.emissive)m.emissive.setHex(m.userData.origEmissive||0x000000);});
  });
  [...G.monsters].forEach(u=>{
   const fly=MONSTER_CFG[u.type].fly||0;
@@ -4061,7 +4288,7 @@ requestAnimationFrame(loop);
 // Module scope no longer leaks globals; expose handles the orientation
 // script and screenshot/test hooks rely on.
 window.resize=resize;window.applyCam=applyCam;window.renderer=renderer;
-window.spawnUnit=spawnUnit;window.rebuildTiles=rebuildTiles;window.scene=scene;window.camera=camera;window.sun=sun;window.restart=restart;
+window.__getG=()=>G;window.spawnUnit=spawnUnit;window.rebuildTiles=rebuildTiles;window.scene=scene;window.camera=camera;window.sun=sun;window.restart=restart;
 Object.defineProperty(window,"G",{get:()=>G,set:v=>{G=v;}});
 Object.defineProperty(window,"cam",{get:()=>cam,set:v=>{cam=v;}});
 Object.defineProperty(window,"camGoal",{get:()=>camGoal,set:v=>{camGoal=v;}});
@@ -4079,7 +4306,7 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
  var sideClose=document.createElement("button");sideClose.id="sideClose";sideClose.textContent="✕ 關閉";
  sideClose.addEventListener("click",function(){document.body.classList.remove("showSide");});
  side.insertBefore(sideClose,side.firstChild);
- var floaters=["hud","uimenu","selected","msg","tools","toolhint","rooms"];
+ var floaters=["hud","uimenu","selected","msg","goalhud","tools","toolhint","rooms"];
  var mq=window.matchMedia("(orientation: landscape)");
  var menubtn=document.getElementById("menubtn");
  // v2027.01.02o: compact HUD inside game on touch and desktop alike; menu starts collapsed.
@@ -4097,6 +4324,12 @@ window.__musicState=()=>({curTrack,playing:Object.entries(tracks).filter(([,a])=
    var land=mq.matches&&window.innerHeight<=600;
    document.body.classList.toggle("landscape",land);
    document.body.classList.toggle("portrait",!land);
+   // device sets by short side (portrait width / landscape height): phone <=600, tablet >600
+   var phone=Math.min(window.innerWidth,window.innerHeight)<=600;
+   document.body.classList.toggle("ui-phone",phone);
+   document.body.classList.toggle("ui-tablet",!phone);
+   document.body.classList.toggle("ui-landscape",window.innerWidth>window.innerHeight);
+   document.body.classList.toggle("ui-portrait",window.innerWidth<=window.innerHeight);
    // HUD/menu/message/toolbar always live inside the game canvas wrap.
    floaters.forEach(function(id){var el=document.getElementById(id);if(el&&el.parentNode!==wrap)wrap.appendChild(el);});
    requestAnimationFrame(function(){if(typeof resize==="function")resize();});
