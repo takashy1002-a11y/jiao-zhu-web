@@ -576,7 +576,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
   <div class="intro">挖銀礦、蓋房招弟子，守住鎮教聖火，打退五波正派！</div>
   <button id="startBtn">開始守壇</button>
   <div id="fshint"><span>iPhone 全螢幕：分享 → 加入主畫面，從圖示開</span><button id="fshintClose" aria-label="關閉提示">×</button></div>
-  <div class="vermark">v2027.01.02t</div>
+  <div class="vermark">v2027.01.02u</div>
 </div>
 
 <div id="hud">
@@ -600,7 +600,7 @@ body.showSide #side{transform:none;visibility:visible;box-shadow:-8px 0 24px rgb
 </div>
 <div id="wrap">
   <canvas id="gl"></canvas>
-  <div id="verhud">v2027.01.02t</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
+  <div id="verhud">v2027.01.02u</div><div id="pausebadge">已暫停</div><div id="hint">單指點格操作・快速拖曳移動畫面・按住拖拉標記・雙指扭轉旋轉 / 開合縮放</div>
   <div id="longring">0%</div>
   <div id="cambtns">
     <button id="camL">⟲</button><button id="camR">⟳</button><button id="camIn">＋</button><button id="camOut">－</button><button id="camFull">⌂ 全景</button><button id="camMode">🎥 鏡頭</button>
@@ -1050,6 +1050,8 @@ ground.receiveShadow=true;scene.add(ground);
   m.castShadow=false;}
  for(let i=0;i<96;i++){const x=-12+rnd()*54,z=-9+rnd()*38;
   if(x>-1.5&&x<30.5&&z>-1.5&&z<20.5)continue;
+  // v02u: 門前淨空區 (牌坊 x14.5,z-0.55; 正派進攻路線), 景物不生成擋門
+  if(x>9.5&&x<19.5&&z>-9.5&&z<0)continue;
   const kind=rnd();
   if(kind<0.34){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(0.45+rnd()*0.85),inkRockMat(i%3));
    put(r,x,0.35,z,scene,rnd()*3,rnd()*3,rnd()*3);r.castShadow=false;}
@@ -2201,8 +2203,10 @@ function loadGLBModels(){
   if(G.marked&&G.marked.size)refreshMarkers();
  },undefined,err=>{console.warn("pickaxe GLB load failed",err);});
 
-// Background scenery batch 1 (CC0: Mint pagoda/ancient-house/pavilion
-// decimated 19k->~4.2k tris, pavilion green roof recolored grey tile;
+// Background scenery batch 1 (CC0: Mint pagoda/pavilion decimated
+// 19k->~4.2k tris, pavilion green roof recolored grey tile;
+// v02u ancient-house = original full 19,844 tris + 1024 textures
+// (decimated roof artifacts obvious on iPad, same lesson as paifang);
 // KayKit mine/mountain low-poly). Decoration only: all pieces sit
 // OUTSIDE the 30x20 board, so no buildable tile, enemy path or unit
 // route is blocked. No lights added; castShadow off for perf.
@@ -2673,7 +2677,11 @@ function updateHUD(){
  else if(G.summonUsed){sb.disabled=true;sb.textContent="👑 召喚教主（已使用）";}
  else if(done>=7){sb.disabled=false;sb.textContent="👑 召喚教主！（一次・降臨 5 秒）";}
  else{sb.disabled=true;sb.textContent="👑 召喚教主（完成目標 1~7 解鎖・一次・5 秒）";}
- $("earlyBtn").style.display=(G.started&&G.waveState==="prep"&&!G.over)?"":"none";
+ // v02u: 提前迎戰鈕永遠顯示; 交戰中變灰「交戰中」不可點, 準備期恢復可點
+ const eb=$("earlyBtn"),ebPrep=G.started&&G.waveState==="prep"&&!G.over;
+ eb.style.display="";eb.disabled=!ebPrep;
+ eb.textContent=G.waveState==="fight"?"交戰中":(G.waveState==="done"||G.over)?"已結束":"提前迎戰";
+ eb.style.opacity=ebPrep?"1":"0.55";eb.style.filter=ebPrep?"":"grayscale(0.7)";
  document.querySelectorAll("[data-room]").forEach(b=>{
   const el=b.querySelector("[data-roomcount]");if(el)el.textContent=roomCount(b.dataset.room);});
  _roomCounts=null;
